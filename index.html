@@ -315,6 +315,7 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 :root[data-theme=light] .stp button,:root[data-theme=light] .qk button{background:#fff}
 :root[data-theme=light] .mseg button,:root[data-theme=light] .kchips button{background:#fff}
 :root[data-theme=light] .llogo{box-shadow:0 8px 30px rgba(153,69,255,.25)}
+#lock{display:none;position:fixed;inset:0;z-index:99999;background:var(--bg);align-items:center;justify-content:center;padding:24px}#lock.show{display:flex}.lkb{width:100%;max-width:320px;text-align:center}.lkb input{text-align:center;font-size:28px;letter-spacing:10px;margin:10px 0}.lkm{color:#ef4444;min-height:22px;font-size:14px}
 </style>
 <script>try{var _t=localStorage.getItem("tbtema")||"dark",_d=_t==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):_t;document.documentElement.dataset.theme=_d}catch(e){}</script><style>
 /* v24 dashboard: sidebar + tabel */
@@ -361,7 +362,6 @@ tr.out{opacity:0;transition:opacity .25s}
  main{padding-bottom:40px}
 }
 @media(max-width:899px){.lobtn span{display:none}.lobtn{width:44px;min-width:44px;padding:0;justify-content:center}.tw{max-height:none}.tb{font-size:14px}.tb th,.tb td{padding:9px 8px}.tb .hm{display:none}.pgh h2{font-size:21px}}
-#lg-seg{display:none!important}
 /* v28: laporan keuangan lengkap + cetak */
 #rp-bar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
 #rp-bar button{flex:none;border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
@@ -397,7 +397,7 @@ tr.out{opacity:0;transition:opacity .25s}
 </head><body>
 
 <div class="md" id="scn" aria-hidden="true"><div class="sheet"><h2>Arahkan ke barcode</h2><video id="scn-v" playsinline muted style="width:100%;max-height:48vh;border-radius:16px;background:#000;margin-bottom:14px"></video><div class="mb"><button class="btn sec" id="scn-x">Tutup</button></div></div></div>
-<div id="lg"><div class="box" id="lbox"><img class="llogo" src="icon-192.png" alt="Tipo"><h2>Tipo</h2><p class="hint" id="lg-h">Aplikasi stok dan kasir toko. Masuk dengan email dan kata sandi dari admin.</p>
+<div id="lg"><div class="box" id="lbox"><img class="llogo" src="icon-192.png" alt="Tipo"><h2>Tipo</h2><p class="hint" id="lg-h">Aplikasi stok dan kasir toko. Masuk dengan email.</p>
  <div class="lgseg" id="lg-seg"><button class="on" data-m="masuk">Masuk</button><button data-m="daftar">Daftar</button></div>
  <label>Email<input id="lm-i" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="nama@email.com"></label>
  <label>Kata sandi<input id="lp-i" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></label>
@@ -445,15 +445,20 @@ tr.out{opacity:0;transition:opacity .25s}
 </section>
 
 <section id="t-jual">
- <div class="lgseg" id="jv-seg"><button class="on" data-v="kasir">Kasir</button><button data-v="riwayat">Riwayat Nota</button></div>
+ <div class="lgseg" id="jv-seg"><button class="on" data-v="kasir">Kasir</button><button data-v="riwayat">Riwayat Nota</button><button data-v="dok">Dokumen</button></div>
  <div id="jv-kasir">
   <div class="card cl" id="cl-b" style="display:none"></div>
+  <div class="card" id="sh-bar" style="display:none;padding-top:6px;padding-bottom:6px"></div>
   <div class="pos-top"><div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="kq" placeholder="Cari nama atau kode barang" autocomplete="off"></div>
    <button class="btn sec pos-scan" id="kq-scan" type="button" aria-label="Scan barcode" data-scan="kq"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:static"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></button></div>
   <div class="lgseg" id="jh-seg"><button class="on" data-h="Eceran">Harga Eceran</button><button data-h="Grosir">Harga Grosir</button></div>
   <button class="btn sec" id="hold-btn" type="button" style="display:none;margin-bottom:12px"></button>
   <div class="chips" id="kat-chips"></div>
   <div class="pgrid" id="pgrid"></div>
+ </div>
+ <div id="jv-dok" style="display:none">
+  <div class="card"><h2 class="ct">Penawaran dan PO</h2><p class="hint">Penawaran dibuat dari keranjang kasir: tekan Bayar, lalu Tahan, lalu Simpan sebagai Penawaran. PO dibuat dari keranjang di tab Pembelian. Butuh internet.</p>
+   <div class="grid"><label>Tampilkan<select id="dok-j"><option value="">Semua</option><option value="PN">Penawaran</option><option value="PO">PO supplier</option></select></label><div style="align-self:end"><button class="btn" id="dok-go" type="button">Muat</button></div></div><div id="dok-l"></div></div>
  </div>
  <div id="jv-riwayat" style="display:none"><button class="btn sec" id="tutup-btn" type="button" style="margin-bottom:12px">Tutup Kasir (Rekap Hari Ini)</button><h2 class="sub">Nota terbaru <span class="mini" id="j-hari"></span></h2><div class="card" id="l-jual"></div></div>
 </section>
@@ -507,7 +512,7 @@ tr.out{opacity:0;transition:opacity .25s}
  <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="pq" placeholder="Cari nama pelanggan"></div><div id="l-pel"></div>
  <div id="pel-f" style="margin-top:12px;border-top:1px solid var(--bd);padding-top:16px"><h3 class="sub" id="c-t" style="margin-top:0">Ubah alamat / telepon pelanggan</h3>
   <p class="hint">Pilih pelanggan di daftar dengan tombol Ubah.</p>
-  <label>Nama<input id="c-nama" readonly></label><label>Telepon<input id="c-tel" inputmode="tel"></label><label>Alamat<input id="c-alm" maxlength="160"></label>
+  <label>Nama<input id="c-nama" readonly></label><label>Telepon<input id="c-tel" inputmode="tel"></label><label>Alamat<input id="c-alm" maxlength="160"></label><div class="grid"><label>Batas kredit (Rp)<input id="c-plf" type="number" inputmode="numeric" placeholder="0 = tanpa batas"></label><label>Tempo (hari)<input id="c-tmp" type="number" inputmode="numeric" placeholder="30"></label></div>
   <button class="btn" id="b-pel">Simpan</button></div></div>
 </section>
 
@@ -543,14 +548,22 @@ tr.out{opacity:0;transition:opacity .25s}
  <label>Alamat<input id="tk-alamat" maxlength="80"></label><label>Telepon<input id="tk-telepon" inputmode="tel" maxlength="40"></label>
  <div class="grid"><label>Bank<input id="tk-bank" maxlength="40"></label><label>Nomor rekening<input id="tk-norek" inputmode="numeric" maxlength="40"></label></div>
  <label>Atas nama<input id="tk-atasnama" maxlength="80"></label>
+ <label>PPN (%) <span class="opt">0 = tidak memakai PPN</span><input id="tk-ppn" type="number" inputmode="decimal" step="any" min="0" max="100" placeholder="0"></label>
  <label>Kode QRIS toko <span class="opt">(QRIS statis, opsional)</span><textarea id="tk-qris" class="tkq" maxlength="700" placeholder="Tempel isi kode QRIS, atau scan gambar QRIS di bawah"></textarea></label>
  <p class="info" id="tk-qst" style="font-weight:700;color:var(--tx)"></p>
  <div class="fbtn"><button class="btn sec" type="button" id="tk-qscan" data-scan="tk-qris" style="display:none">Scan QRIS dengan Kamera</button><button class="btn sec" type="button" id="tk-qfile">Pilih Gambar QRIS</button></div><input type="file" id="tk-qimg" accept="image/*" hidden>
  <button class="btn" id="tk-simpan">Simpan Data Toko</button></div>
  <div class="card" id="pr-card"><h2 class="ct">Printer Struk</h2><p class="hint" id="pr-st"></p>
- <div class="grid"><label>Lebar kertas<select id="pr-w"><option value="32">58 mm</option><option value="48">80 mm</option></select></label><label>Cetak otomatis<select id="pr-auto"><option value="0">Mati</option><option value="1">Setelah nota disimpan</option></select></label></div>
+ <div class="grid"><label>Lebar kertas<select id="pr-w"><option value="32">58 mm</option><option value="48">80 mm</option></select></label><label>Sambungan<select id="pr-mode"><option value="bt">Bluetooth</option><option value="usb">USB (kabel)</option><option value="browser">Dialog cetak browser</option></select></label><label>Cetak otomatis<select id="pr-auto"><option value="0">Mati</option><option value="1">Setelah nota disimpan</option></select></label></div>
  <div class="fbtn"><button class="btn" type="button" id="pr-conn">Hubungkan Printer</button><button class="btn sec" type="button" id="pr-test">Cetak Tes</button><button class="btn sec" type="button" id="pr-forget">Lepas Printer</button></div></div>
  <div class="card" id="bk-card" style="display:none"><h2 class="ct">Cadangan Data</h2><p class="hint">Unduh seluruh data toko (barang, penjualan, pembelian, biaya, dan lainnya) sebagai file Excel. Simpan di tempat aman secara berkala.</p><button class="btn" id="bk-btn" type="button">Unduh Cadangan (Excel)</button></div>
+ <div class="card" id="pin-card"><h2 class="ct">PIN Kasir</h2><p class="hint" id="pin-st"></p>
+  <div class="grid"><label>Kunci otomatis saat tidak dipakai<select id="pin-auto"><option value="0">Mati</option><option value="1">1 menit</option><option value="5">5 menit</option><option value="15">15 menit</option></select></label></div>
+  <div class="fbtn"><button class="btn" type="button" id="pin-set">Atur PIN Saya</button><button class="btn sec" type="button" id="pin-lock">Kunci Sekarang</button><button class="btn sec" type="button" id="pin-del">Hapus PIN</button></div></div>
+ <div class="card" id="sh-card"><h2 class="ct">Riwayat Shift Kasir</h2><p class="hint">Pemilik melihat semua kasir, staf hanya shift sendiri. Butuh internet.</p>
+  <div class="grid"><label>Periode<select id="sh-per"><option value="7">7 hari terakhir</option><option value="30" selected>30 hari terakhir</option><option value="all">Semua</option></select></label><div style="align-self:end"><button class="btn" id="sh-go" type="button">Tampilkan</button></div></div><div id="sh-out"></div></div>
+ <div class="card" id="au-card" style="display:none"><h2 class="ct">Catatan Aktivitas</h2><p class="hint">Riwayat tindakan penting: pembatalan nota, perubahan harga, diskon, retur, penghapusan data, dan perubahan anggota. Butuh internet.</p>
+  <div class="grid"><label>Periode<select id="au-per"><option value="7">7 hari terakhir</option><option value="30" selected>30 hari terakhir</option><option value="all">Semua</option></select></label><div style="align-self:end"><button class="btn" id="au-go" type="button">Tampilkan</button></div></div><div id="au-out"></div></div>
  <div class="card" id="ang-card" style="display:none"><h2 class="ct">Anggota Toko</h2><p class="hint">Tambahkan staf lewat email. Staf cukup daftar atau masuk di Tipo dengan email itu, lalu otomatis masuk ke toko Anda. Tanpa kode.</p><div id="ang-list"></div><div class="tbar" style="margin-top:12px"><button class="btn" id="ang-email">+ Tambah Staf (Email)</button><button class="btn sec" id="ang-undang">Buat Kode Undangan</button></div></div>
  <div class="card"><h2 class="ct">Toko Saya</h2><p class="hint">Daftar toko yang terhubung ke akun ini.</p><div id="sto-list"></div></div>
  <div class="card"><h2 class="ct">Akun</h2><p class="hint" id="acc">Belum masuk.</p><button class="btn dng" id="out">Logout</button></div>
@@ -563,10 +576,14 @@ tr.out{opacity:0;transition:opacity .25s}
  <div class="grid"><label>Kategori<input id="b-kat"></label><label>Supplier<input id="b-sup"></label></div>
  <div class="grid"><label>Harga beli (Rp)<input id="b-hb" type="number" inputmode="numeric"></label><label>Stok minimum<input id="b-min" type="number" inputmode="decimal" step="any"></label></div>
  <div class="grid"><label>Harga jual eceran<input id="b-he" type="number" inputmode="numeric"></label><label>Harga jual grosir<input id="b-hg" type="number" inputmode="numeric"></label></div>
+ <details class="more" id="b-s2d"><summary>Satuan besar (dus, lusin, dan sejenisnya)</summary><p class="hint">Isi bila barang dijual juga dalam satuan besar. Stok tetap dihitung dalam satuan dasar.</p><div class="grid"><label>Nama satuan besar<input id="b-sat2" maxlength="20" placeholder="dus"></label><label>Isi (satuan dasar)<input id="b-isi2" type="number" inputmode="decimal" step="any" placeholder="12"></label></div><div class="grid"><label>Harga eceran / satuan besar<input id="b-he2" type="number" inputmode="numeric"></label><label>Harga grosir / satuan besar<input id="b-hg2" type="number" inputmode="numeric"></label></div></details>
  <label id="aw-l" style="display:none">Stok awal<input id="b-awal" type="number" inputmode="decimal" step="any"></label>
  <button class="btn" id="b-simpan">Simpan Perubahan</button> <button class="btn sec" id="b-batal" style="margin-top:10px">Batal</button></div>
  <div class="card"><h2 class="ct">Daftar Barang</h2><p class="hint">Stok dan pergerakan tiap barang.</p>
-  <div class="tbar"><button class="btn" id="ms-add" type="button">+ Tambah Barang</button><button class="btn sec" id="lbl-btn" type="button">Cetak Label Barcode</button></div>
+  <div class="tbar"><button class="btn" id="ms-add" type="button">+ Tambah Barang</button><button class="btn sec" id="lbl-btn" type="button">Cetak Label Barcode</button><button class="btn sec" id="imp-btn" type="button">Impor dari Excel / CSV</button></div>
+  <div class="card" id="imp-card" style="display:none"><h2 class="ct">Impor Barang</h2><p class="hint">Masukkan banyak barang sekaligus dari file Excel (.xlsx) atau CSV. Barang dengan kode yang sudah ada akan diperbarui (stok awal tidak diubah), kode baru akan ditambahkan.</p>
+   <div class="fbtn"><button class="btn sec" type="button" id="imp-tpl">Unduh Template</button><button class="btn" type="button" id="imp-pick">Pilih File</button></div><input type="file" id="imp-file" accept=".csv,.txt,.xlsx" hidden>
+   <div id="imp-out"></div></div>
   <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="ms-q" placeholder="Cari kode atau nama barang"></div>
   <div id="l-master"></div></div>
 </section>
@@ -589,6 +606,7 @@ tr.out{opacity:0;transition:opacity .25s}
     <div class="grid"><label>Uang muka (Rp)<input id="z-dp" type="number" inputmode="numeric" placeholder="0"></label><label>Jatuh tempo<input id="z-tempo" type="date"></label></div>
     <p class="info" id="z-sisa" style="font-weight:700;color:var(--tx)"></p></div></div>
   <button class="btn" id="b-beli">Simpan Pembelian</button>
+  <button class="btn sec" id="b-po" type="button" style="margin-top:8px">Simpan sebagai PO (belum dibeli)</button>
  </div></div>
 </div></div>
 <div class="cbar" id="cbar"><div><small id="cb-n">0 item</small><b id="cb-t">Rp 0</b></div><button class="btn" id="cb-go">Bayar</button></div>
@@ -605,6 +623,8 @@ tr.out{opacity:0;transition:opacity .25s}
      <label>Telepon / WhatsApp<input id="j-tel" inputmode="tel" maxlength="40" placeholder="08..."></label></div>
     <label>Tanggal nota<input id="j-tgl" type="date"></label></details>
    <div class="mseg" id="j-aseg"><button type="button" data-a="0" class="on">Ambil Sendiri</button><button type="button" data-a="1">Diantar</button></div>
+   <div id="j-disc"><label>Diskon nota <span class="opt">kosong = tanpa diskon</span></label><div class="grid"><input id="j-dn" type="number" inputmode="decimal" placeholder="0" min="0"><div class="mseg" id="j-dseg"><button type="button" data-dm="rp" class="on">Rp</button><button type="button" data-dm="pct">%</button></div></div></div>
+   <div id="j-ppnl" style="display:none"><div class="mseg" id="j-pseg"><button type="button" data-pm="0" class="on">Tanpa PPN</button><button type="button" data-pm="1" id="j-pbtn">PPN</button></div></div>
    <div id="j-ongk" style="display:none"><label>Ongkos kirim (Rp) <span class="opt">kosong = gratis</span><input id="j-ongkir" type="number" inputmode="numeric" placeholder="0"></label></div>
    <select id="j-met" style="display:none"><option>Tunai</option><option>Transfer</option><option>QRIS</option><option>Kredit</option></select>
    <div class="mseg" id="j-mseg"><button data-m="Tunai" class="on">Tunai</button><button data-m="Transfer">Transfer</button><button data-m="QRIS" id="j-qris" style="display:none">QRIS</button><button data-m="Kredit">Kredit</button></div>
@@ -625,9 +645,10 @@ tr.out{opacity:0;transition:opacity .25s}
 <div id="hp" aria-hidden="true"><div class="hpbox"><div class="cohd"><button class="btn sec" id="hp-x" type="button">← Kembali</button><h2>Bantuan</h2></div>
 <p class="hint">Panduan singkat memakai Tipo. Ketuk judul untuk membuka. Tipo cocok untuk toko yang menjual barang jadi, seperti toko grosir, toko bangunan, dan toko baju.</p>
 <input id="hp-q" type="search" placeholder="Cari bantuan, misalnya: printer, QRIS, stok" autocomplete="off">
-<div id="hp-l"><details class="hp-i"><summary>Mencetak laporan dan tabel (PDF)</summary><div class="hp-b"><ul><li><b>Laporan keuangan:</b> buka Laporan, pilih periode, lalu pilih tab Laba Rugi, Neraca, Arus Kas, Penjualan, Pembelian, Biaya, Piutang, Hutang, Persediaan, atau Rasio.</li><li>Tekan <b>Cetak / Simpan PDF</b>. Di jendela cetak pilih printer, atau pilih <b>Simpan sebagai PDF</b>.</li><li><b>Cetak Semua Laporan</b> membuat satu berkas berisi semua laporan.</li><li>Setiap tabel (riwayat penjualan, pembelian, stok, piutang, dan lainnya) punya tombol <b>Cetak tabel</b> di bawahnya.</li></ul></div></details><details class="hp-i"><summary>Memakai menu samping dan tabel</summary><div class="hp-b"><ul><li><b>Menu samping:</b> semua fitur ada di sisi kiri. Di HP, ketuk tombol garis tiga (kiri atas) atau <b>Menu</b> di bawah.</li><li><b>Tabel:</b> ketuk judul kolom untuk mengurutkan. Pakai kotak cari di atas tabel.</li><li><b>Aksi:</b> tombol <b>Ubah</b>, <b>Hapus</b>, <b>Batalkan</b>, dan lainnya ada di ujung kanan tiap baris. Tombol <b>+ Tambah</b> ada di atas tabel.</li></ul></div></details><details class="hp-i"><summary>Mulai dari mana?</summary><div class="hp-b"><p>Urutan yang disarankan untuk toko baru:</p><ol><li>Buka <b>Akun & Staf</b> di menu samping, isi nama dan alamat toko untuk struk.</li><li>Buka <b>Data Barang</b>, ketuk <b>+ Tambah Barang</b>, isi nama, harga, dan <b>Stok awal</b> jika barangnya sudah ada di rak.</li><li>Mulai berjualan di menu <b>Kasir</b>.</li><li>Di akhir hari, cek <b>Laporan</b> dan lakukan <b>Tutup Kasir</b>.</li></ol><p>Tipo bisa dipasang di layar utama HP: buka lewat browser, lalu pilih "Tambahkan ke layar utama".</p></div></details><details class="hp-i"><summary>Berjualan di kasir</summary><div class="hp-b"><ol><li>Buka menu <b>Kasir</b>. Ketuk kotak barang, ketik nama, atau pindai barcode.</li><li>Atur jumlah di keranjang. Ketuk barang di keranjang untuk mengubah jumlah atau harga.</li><li>Ketuk <b>Bayar</b>, pilih cara bayar, lalu <b>Simpan</b>.</li><li>Struk bisa dicetak, atau dikirim ke WhatsApp pembeli.</li></ol><p><b>Tahan:</b> bila pembeli belum selesai memilih, ketuk <b>Tahan</b> di layar pembayaran. Keranjang disimpan dan bisa dibuka lagi lewat tombol "Transaksi Tertahan".</p></div></details><details class="hp-i"><summary>Cara pembayaran</summary><div class="hp-b"><ul><li><b>Tunai:</b> isi uang yang diterima, kembalian dihitung otomatis.</li><li><b>Transfer:</b> untuk pembayaran lewat bank.</li><li><b>QRIS:</b> muncul kode QR dengan nominal sudah terisi. Setelah pembeli membayar dan uang masuk, ketuk <b>Sudah Dibayar</b>. Kasir yang memastikan uangnya masuk, karena Tipo tidak mengeceknya otomatis. QRIS toko diisi di menu Akun.</li><li><b>Kredit (utang):</b> isi nama pelanggan, uang muka (boleh kosong), dan tanggal jatuh tempo. Sisanya menjadi piutang.</li></ul></div></details><details class="hp-i"><summary>Barang diantar dan ongkos kirim</summary><div class="hp-b"><p>Di layar pembayaran pilih <b>Diantar</b>, isi ongkos kirim, nama pelanggan, dan alamat. Nota diberi tanda <b>Antar</b>. Setelah barang sampai, buka <b>Riwayat Nota</b> lalu ketuk <b>Tandai Terkirim</b>.</p><p>Ongkos kirim ikut dalam total yang dibayar pembeli, tetapi tidak dihitung sebagai omzet atau laba barang.</p></div></details><details class="hp-i"><summary>Nota salah, batal, dan retur</summary><div class="hp-b"><p>Buka <b>Riwayat Nota</b> di menu Kasir. <b>Batalkan</b> untuk nota yang salah sama sekali, <b>Retur</b> bila pembeli mengembalikan sebagian barang. Stok menyesuaikan otomatis. Staf hanya bisa melakukannya bila diberi izin oleh pemilik.</p></div></details><details class="hp-i"><summary>Printer struk</summary><div class="hp-b"><p>Di menu <b>Akun</b> bagian Printer: ketuk <b>Sambungkan Printer</b>, pilih printer Bluetooth, dan atur lebar kertas (58 mm atau 80 mm). Aktifkan <b>cetak otomatis</b> agar struk langsung tercetak setelah transaksi. Printer yang pernah dipakai tersambung sendiri.</p><p>Penyambungan Bluetooth bekerja di Android (Chrome). Di iPhone, struk dicetak lewat jendela cetak biasa.</p></div></details><details class="hp-i"><summary>Memasukkan barang dan stok</summary><div class="hp-b"><ul><li><b>Data Barang:</b> tambah barang baru (<b>+ Tambah Barang</b>), atau ubah harga, kategori, dan stok minimum lewat tombol <b>Ubah</b>.</li><li><b>Pembelian:</b> dipakai saat barang datang dari supplier. Stok bertambah, dan bisa dicatat tunai atau hutang.</li><li><b>Dashboard:</b> melihat jumlah semua barang sekarang. Status <b>Restok</b> atau <b>Habis</b> muncul berdasarkan batas minimum.</li><li><b>Stok Opname:</b> hitung barang di rak, ketuk <b>Hitung</b>, isi jumlah sebenarnya, dan Tipo menyesuaikan stok. Lakukan secara berkala.</li></ul></div></details><details class="hp-i"><summary>Daftar belanja restok</summary><div class="hp-b"><p>Di <b>Dashboard</b>, ketuk <b>Daftar Belanja Restok</b>. Barang yang menipis atau habis dikelompokkan per supplier, lengkap dengan jumlah yang disarankan. Kirim lewat WhatsApp, salin, atau masukkan ke keranjang Beli.</p></div></details><details class="hp-i"><summary>Cetak label barcode</summary><div class="hp-b"><p>Di <b>Data Barang</b>, ketuk <b>Cetak Label Barcode</b>. Pilih barang yang dicetak, ukuran (lembar A4 atau stiker 50 x 30 mm), dan jumlah salinan. Label berisi kode QR yang bisa dipindai di kasir.</p></div></details><details class="hp-i"><summary>Piutang dan hutang</summary><div class="hp-b"><p>Menu <b>Piutang & Pelanggan</b> berisi pelanggan yang berutang kepada toko, dan <b>Hutang & Supplier</b> berisi utang toko ke supplier. Ketuk <b>Terima Bayar</b> atau <b>Bayar Hutang</b> di baris tabel untuk mencatat cicilan. Yang sudah lewat jatuh tempo diberi tanda <b>Tagih</b>.</p></div></details><details class="hp-i"><summary>Biaya toko</summary><div class="hp-b"><p>Di menu <b>Biaya</b>, catat pengeluaran seperti listrik, gaji, sewa, atau bensin, lengkap dengan kategori. Biaya dipakai untuk menghitung laba bersih.</p></div></details><details class="hp-i"><summary>Laporan untung rugi</summary><div class="hp-b"><p>Pilih periode, lalu lihat omzet, laba, biaya, barang paling laku, laba tiap barang beserta persentasenya, pelanggan terbaik, dan penjualan harian. Laporan hanya terlihat oleh pemilik, atau staf yang diberi izin.</p></div></details><details class="hp-i"><summary>Tutup kasir harian</summary><div class="hp-b"><p>Di akhir hari buka <b>Riwayat Nota</b> lalu ketuk <b>Tutup Kasir</b>. Tipo merangkum penjualan hari itu per cara bayar. Isi <b>modal awal</b> dan <b>uang di laci</b>, lalu lihat selisihnya. Hasilnya bisa dicetak atau disalin. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Staf dan izin</summary><div class="hp-b"><p>Pemilik membuka <b>Akun & Staf > Anggota Toko</b>, ketuk <b>+ Tambah Staf (Email)</b>, lalu isi nama dan email staf. Staf cukup mendaftar atau masuk di Tipo dengan email itu, pilih <b>Saya staf</b>, dan langsung masuk ke toko. Tanpa kode undangan.</p><p>Ketuk nama staf lalu <b>Atur Izin Staf</b> untuk mengizinkan: ubah harga jual, batalkan nota dan retur, catat biaya, atau lihat laporan. Tanpa izin, staf tetap bisa berjualan, mengurus stok, dan membeli barang.</p></div></details><details class="hp-i"><summary>Saat internet mati</summary><div class="hp-b"><p>Penjualan dan pencatatan tetap jalan. Data menunggu di HP dan terkirim otomatis begitu internet kembali. Tulisan di bawah judul menunjukkan jumlah transaksi yang masih menunggu. Jangan keluar akun atau menghapus data browser sebelum semuanya terkirim.</p></div></details><details class="hp-i"><summary>Cadangan data</summary><div class="hp-b"><p>Khusus pemilik: <b>Akun > Cadangan Data > Unduh Cadangan (Excel)</b>. Seluruh data toko tersimpan dalam satu file Excel. Simpan di tempat aman secara berkala. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Masalah umum</summary><div class="hp-b"><ul><li><b>Printer tidak tersambung:</b> pastikan Bluetooth menyala dan printer dalam jarak dekat, lalu sambungkan ulang di Akun. Di iPhone gunakan jendela cetak.</li><li><b>Data tidak terbaru:</b> ketuk tombol segarkan di kanan atas.</li><li><b>Barang tidak ketemu saat dipindai:</b> pastikan barcode sudah didaftarkan pada barang di Data Barang.</li><li><b>Transaksi menunggu terus:</b> cek internet. Bila masih gagal, buka Akun lalu Segarkan Data.</li></ul></div></details></div><p class="empty" id="hp-e" style="display:none">Tidak ada yang cocok. Coba kata lain.</p></div></div>
+<div id="hp-l"><details class="hp-i"><summary>Impor barang dan catatan aktivitas</summary><div class="hp-b"><ul><li><b>Impor:</b> buka Data Barang, lalu Impor dari Excel / CSV. Unduh template, isi, lalu pilih file (.xlsx atau .csv). Periksa pratinjau, lalu tekan Impor.</li><li>Kode yang sudah ada akan diperbarui (stok awal tidak diubah). Kode baru ditambahkan.</li><li><b>Catatan aktivitas:</b> pemilik melihatnya di Akun &amp; Staf. Isinya pembatalan nota, perubahan harga, diskon, retur, penghapusan data, dan perubahan anggota.</li></ul></div></details><details class="hp-i"><summary>Diskon, PPN, dan satuan besar</summary><div class="hp-b"><ul><li><b>Diskon barang:</b> di Kasir > Pembayaran, ketuk Ubah pada barang, isi Diskon barang.</li><li><b>Diskon nota:</b> isi kolom Diskon nota di Pembayaran, pilih Rp atau persen.</li><li><b>PPN:</b> pemilik mengisi persen PPN di Akun > Data Toko. Di Pembayaran pilih "PPN" untuk menambahkannya ke nota. Laporan menampilkan total PPN dan diskon.</li><li><b>Satuan besar:</b> di Data Barang, buka "Satuan besar" dan isi nama (misal dus), isinya, dan harganya. Di Kasir dan Pembelian pilih satuan lewat Ubah. Stok tetap dihitung dalam satuan dasar.</li><li>Staf hanya bisa memberi diskon bila diberi izin mengubah harga.</li></ul></div></details><details class="hp-i"><summary>Mencetak laporan dan tabel (PDF)</summary><div class="hp-b"><ul><li><b>Laporan keuangan:</b> buka Laporan, pilih periode, lalu pilih tab Laba Rugi, Neraca, Arus Kas, Penjualan, Pembelian, Biaya, Piutang, Hutang, Persediaan, atau Rasio.</li><li>Tekan <b>Cetak / Simpan PDF</b>. Di jendela cetak pilih printer, atau pilih <b>Simpan sebagai PDF</b>.</li><li><b>Cetak Semua Laporan</b> membuat satu berkas berisi semua laporan.</li><li>Setiap tabel (riwayat penjualan, pembelian, stok, piutang, dan lainnya) punya tombol <b>Cetak tabel</b> di bawahnya.</li></ul></div></details><details class="hp-i"><summary>Memakai menu samping dan tabel</summary><div class="hp-b"><ul><li><b>Menu samping:</b> semua fitur ada di sisi kiri. Di HP, ketuk tombol garis tiga (kiri atas) atau <b>Menu</b> di bawah.</li><li><b>Tabel:</b> ketuk judul kolom untuk mengurutkan. Pakai kotak cari di atas tabel.</li><li><b>Aksi:</b> tombol <b>Ubah</b>, <b>Hapus</b>, <b>Batalkan</b>, dan lainnya ada di ujung kanan tiap baris. Tombol <b>+ Tambah</b> ada di atas tabel.</li></ul></div></details><details class="hp-i"><summary>Mulai dari mana?</summary><div class="hp-b"><p>Urutan yang disarankan untuk toko baru:</p><ol><li>Buka <b>Akun & Staf</b> di menu samping, isi nama dan alamat toko untuk struk.</li><li>Buka <b>Data Barang</b>, ketuk <b>+ Tambah Barang</b>, isi nama, harga, dan <b>Stok awal</b> jika barangnya sudah ada di rak.</li><li>Mulai berjualan di menu <b>Kasir</b>.</li><li>Di akhir hari, cek <b>Laporan</b> dan lakukan <b>Tutup Kasir</b>.</li></ol><p>Tipo bisa dipasang di layar utama HP: buka lewat browser, lalu pilih "Tambahkan ke layar utama".</p></div></details><details class="hp-i"><summary>Berjualan di kasir</summary><div class="hp-b"><ol><li>Buka menu <b>Kasir</b>. Ketuk kotak barang, ketik nama, atau pindai barcode.</li><li>Atur jumlah di keranjang. Ketuk barang di keranjang untuk mengubah jumlah atau harga.</li><li>Ketuk <b>Bayar</b>, pilih cara bayar, lalu <b>Simpan</b>.</li><li>Struk bisa dicetak, atau dikirim ke WhatsApp pembeli.</li></ol><p><b>Tahan:</b> bila pembeli belum selesai memilih, ketuk <b>Tahan</b> di layar pembayaran. Keranjang disimpan dan bisa dibuka lagi lewat tombol "Transaksi Tertahan".</p></div></details><details class="hp-i"><summary>Cara pembayaran</summary><div class="hp-b"><ul><li><b>Tunai:</b> isi uang yang diterima, kembalian dihitung otomatis.</li><li><b>Transfer:</b> untuk pembayaran lewat bank.</li><li><b>QRIS:</b> muncul kode QR dengan nominal sudah terisi. Setelah pembeli membayar dan uang masuk, ketuk <b>Sudah Dibayar</b>. Kasir yang memastikan uangnya masuk, karena Tipo tidak mengeceknya otomatis. QRIS toko diisi di menu Akun.</li><li><b>Kredit (utang):</b> isi nama pelanggan, uang muka (boleh kosong), dan tanggal jatuh tempo. Sisanya menjadi piutang.</li></ul></div></details><details class="hp-i"><summary>Barang diantar dan ongkos kirim</summary><div class="hp-b"><p>Di layar pembayaran pilih <b>Diantar</b>, isi ongkos kirim, nama pelanggan, dan alamat. Nota diberi tanda <b>Antar</b>. Setelah barang sampai, buka <b>Riwayat Nota</b> lalu ketuk <b>Tandai Terkirim</b>.</p><p>Ongkos kirim ikut dalam total yang dibayar pembeli, tetapi tidak dihitung sebagai omzet atau laba barang.</p></div></details><details class="hp-i"><summary>Nota salah, batal, dan retur</summary><div class="hp-b"><p>Buka <b>Riwayat Nota</b> di menu Kasir. <b>Batalkan</b> untuk nota yang salah sama sekali, <b>Retur</b> bila pembeli mengembalikan sebagian barang. Stok menyesuaikan otomatis. Staf hanya bisa melakukannya bila diberi izin oleh pemilik.</p></div></details><details class="hp-i"><summary>Printer struk</summary><div class="hp-b"><p>Di menu <b>Akun</b> bagian Printer: ketuk <b>Sambungkan Printer</b>, pilih printer Bluetooth, dan atur lebar kertas (58 mm atau 80 mm). Aktifkan <b>cetak otomatis</b> agar struk langsung tercetak setelah transaksi. Printer yang pernah dipakai tersambung sendiri.</p><p>Penyambungan Bluetooth bekerja di Android (Chrome). Di iPhone, struk dicetak lewat jendela cetak biasa.</p></div></details><details class="hp-i"><summary>Memasukkan barang dan stok</summary><div class="hp-b"><ul><li><b>Data Barang:</b> tambah barang baru (<b>+ Tambah Barang</b>), atau ubah harga, kategori, dan stok minimum lewat tombol <b>Ubah</b>.</li><li><b>Pembelian:</b> dipakai saat barang datang dari supplier. Stok bertambah, dan bisa dicatat tunai atau hutang.</li><li><b>Dashboard:</b> melihat jumlah semua barang sekarang. Status <b>Restok</b> atau <b>Habis</b> muncul berdasarkan batas minimum.</li><li><b>Stok Opname:</b> hitung barang di rak, ketuk <b>Hitung</b>, isi jumlah sebenarnya, dan Tipo menyesuaikan stok. Lakukan secara berkala.</li></ul></div></details><details class="hp-i"><summary>Daftar belanja restok</summary><div class="hp-b"><p>Di <b>Dashboard</b>, ketuk <b>Daftar Belanja Restok</b>. Barang yang menipis atau habis dikelompokkan per supplier, lengkap dengan jumlah yang disarankan. Kirim lewat WhatsApp, salin, atau masukkan ke keranjang Beli.</p></div></details><details class="hp-i"><summary>Cetak label barcode</summary><div class="hp-b"><p>Di <b>Data Barang</b>, ketuk <b>Cetak Label Barcode</b>. Pilih barang yang dicetak, ukuran (lembar A4 atau stiker 50 x 30 mm), dan jumlah salinan. Label berisi kode QR yang bisa dipindai di kasir.</p></div></details><details class="hp-i"><summary>Piutang dan hutang</summary><div class="hp-b"><p>Menu <b>Piutang & Pelanggan</b> berisi pelanggan yang berutang kepada toko, dan <b>Hutang & Supplier</b> berisi utang toko ke supplier. Ketuk <b>Terima Bayar</b> atau <b>Bayar Hutang</b> di baris tabel untuk mencatat cicilan. Yang sudah lewat jatuh tempo diberi tanda <b>Tagih</b>.</p></div></details><details class="hp-i"><summary>Biaya toko</summary><div class="hp-b"><p>Di menu <b>Biaya</b>, catat pengeluaran seperti listrik, gaji, sewa, atau bensin, lengkap dengan kategori. Biaya dipakai untuk menghitung laba bersih.</p></div></details><details class="hp-i"><summary>Laporan untung rugi</summary><div class="hp-b"><p>Pilih periode, lalu lihat omzet, laba, biaya, barang paling laku, laba tiap barang beserta persentasenya, pelanggan terbaik, dan penjualan harian. Laporan hanya terlihat oleh pemilik, atau staf yang diberi izin.</p></div></details><details class="hp-i"><summary>Tutup kasir harian</summary><div class="hp-b"><p>Di akhir hari buka <b>Riwayat Nota</b> lalu ketuk <b>Tutup Kasir</b>. Tipo merangkum penjualan hari itu per cara bayar. Isi <b>modal awal</b> dan <b>uang di laci</b>, lalu lihat selisihnya. Hasilnya bisa dicetak atau disalin. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Staf dan izin</summary><div class="hp-b"><p>Pemilik membuka <b>Akun & Staf > Anggota Toko</b>, ketuk <b>+ Tambah Staf (Email)</b>, lalu isi nama dan email staf. Staf cukup mendaftar atau masuk di Tipo dengan email itu, pilih <b>Saya staf</b>, dan langsung masuk ke toko. Tanpa kode undangan.</p><p>Ketuk nama staf lalu <b>Atur Izin Staf</b> untuk mengizinkan: ubah harga jual, batalkan nota dan retur, catat biaya, atau lihat laporan. Tanpa izin, staf tetap bisa berjualan, mengurus stok, dan membeli barang.</p></div></details><details class="hp-i"><summary>Saat internet mati</summary><div class="hp-b"><p>Penjualan dan pencatatan tetap jalan. Data menunggu di HP dan terkirim otomatis begitu internet kembali. Tulisan di bawah judul menunjukkan jumlah transaksi yang masih menunggu. Jangan keluar akun atau menghapus data browser sebelum semuanya terkirim.</p></div></details><details class="hp-i"><summary>Cadangan data</summary><div class="hp-b"><p>Khusus pemilik: <b>Akun > Cadangan Data > Unduh Cadangan (Excel)</b>. Seluruh data toko tersimpan dalam satu file Excel. Simpan di tempat aman secara berkala. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Masalah umum</summary><div class="hp-b"><ul><li><b>Printer tidak tersambung:</b> pastikan Bluetooth menyala dan printer dalam jarak dekat, lalu sambungkan ulang di Akun. Di iPhone gunakan jendela cetak.</li><li><b>Data tidak terbaru:</b> ketuk tombol segarkan di kanan atas.</li><li><b>Barang tidak ketemu saat dipindai:</b> pastikan barcode sudah didaftarkan pada barang di Data Barang.</li><li><b>Transaksi menunggu terus:</b> cek internet. Bila masih gagal, buka Akun lalu Segarkan Data.</li></ul></div></details></div><p class="empty" id="hp-e" style="display:none">Tidak ada yang cocok. Coba kata lain.</p></div></div>
 <div id="sbk"></div><nav id="nv" aria-label="Menu utama"></nav><nav class="bnav" id="bb" aria-label="Menu cepat"></nav>
 <datalist id="dl"></datalist><datalist id="dlp"></datalist><datalist id="dls"></datalist><div id="ts" role="status" aria-live="polite"></div>
+<div id="lock" aria-hidden="true"><div class="lkb"><h2 id="lk-nama"></h2><p>Layar terkunci. Masukkan PIN kasir.</p><input id="lk-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN"><p id="lk-msg" class="lkm"></p><button class="btn" id="lk-go" type="button">Buka</button></div></div>
 <div class="md" id="md" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true"><h2 id="md-t"></h2><p id="md-p"></p><div id="md-f"></div><div class="mb" id="md-b"></div></div></div>
 
 <script src="config.js"></script>
@@ -676,7 +697,7 @@ function tween(el,to,fmt){const from=el._v??0;el._v=to;cancelAnimationFrame(el._
  const t0=performance.now(),d=650,step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=fmt(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(step);else el.textContent=fmt(to)};el._r=requestAnimationFrame(step)}
 function setSpin(on){$("#rf").classList.toggle("spin",!!on)}
 function ask(t,p,bs,fs){$("#md-t").textContent=t;$("#md-p").textContent=p;fs=fs||[];
- const fh=x=>`<label>${esc(x.l)}${x.o?`<select id="mf-${x.id}">${x.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<input id="mf-${x.id}" type="${x.t||"text"}" inputmode="${x.t==="number"?"numeric":"text"}" value="${esc(x.v??"")}">`}</label>`;
+ const fh=x=>`<label>${esc(x.l)}${x.o?`<select id="mf-${x.id}">${x.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:`<input id="mf-${x.id}" type="${x.t||"text"}" inputmode="${x.t==="number"||x.t==="password"?"numeric":"text"}" value="${esc(x.v??"")}">`}</label>`;
  const grp=l=>{let h="",i=0;while(i<l.length){if(l[i].half&&l[i+1]&&l[i+1].half){h+=`<div class="fr2">${fh(l[i])}${fh(l[i+1])}</div>`;i+=2}else{h+=fh(l[i]);i++}}return h};
  const mo=fs.filter(x=>x.more);
  $("#md-f").innerHTML=grp(fs.filter(x=>!x.more))+(mo.length?`<details class="more"><summary>Detail lain (opsional)</summary>${grp(mo)}</details>`:"");
@@ -730,7 +751,7 @@ function bn(){const n=Q.filter(q=>!q.err).length;let cls="off",tx="";
 /* ----- login dan logout ----- */
 let lgMode="masuk";
 function lgSet(m){lgMode=m;$$("#lg-seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#lg-go").textContent=m==="masuk"?"Masuk":"Daftar";$("#lp-i").autocomplete=m==="masuk"?"current-password":"new-password";$("#lg-lupa").style.display=m==="masuk"?"":"none";
- $("#lg-h").textContent=m==="masuk"?"Aplikasi stok dan kasir toko. Masuk dengan email dan kata sandi dari admin.":"Buat akun baru. Setelah itu Anda bisa membuat toko sendiri atau bergabung ke toko lain dengan kode undangan."}
+ $("#lg-h").textContent=m==="masuk"?"Aplikasi stok dan kasir toko. Masuk dengan email.":"Buat akun baru. Setelah itu Anda bisa membuat toko sendiri atau bergabung ke toko lain dengan kode undangan."}
 $$("#lg-seg button").forEach(b=>b.onclick=()=>{lgSet(b.dataset.m);showLogin("")});
 function showLogin(m,info){const lg=$("#lg");lg.classList.add("show");$("#st").classList.remove("show");
  const e=$("#le");e.textContent=m||"";e.className=m?(info?"ok":"err"):"";
@@ -758,12 +779,16 @@ async function afterAuth(fresh){$("#lg").classList.remove("show");
  if(ada)return pilihToko(ada.id,true);
  if(STO.length===1)return pilihToko(STO[0].id);
  bukaPilih()}
-function bukaPilih(){stMsg("");const none=!STO.length;$("#st-t").textContent=none?"Akun belum terhubung ke toko":"Pilih toko";
- $("#st-h").textContent=none?"Akun "+((S&&S.email)||"")+" belum ditambahkan ke toko mana pun. Hubungi admin, lalu tekan Cek Lagi.":"Akun "+((S&&S.email)||"");
- ["#st-ch","#st-new","#st-join"].forEach(x=>$(x).style.display="none");$("#st-staf").style.display="none";
- $("#st-list").innerHTML=STO.length?'<div class="card">'+STO.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${t.role==="owner"?"Pemilik":"Staf"} · ${esc(t.petugas)}</small></div><button class="btn sm" data-s="${esc(t.id)}">Buka</button></div>`).join("")+"</div>":'<button class="btn" id="st-cek" type="button">Cek Lagi</button>';
- const c=$("#st-cek");if(c)c.onclick=async function(){this.classList.add("load");try{const r=await rpc("tipo_toko_saya",{});if(r.length){STO=r;ls.set("stores",JSON.stringify(STO));afterAuth(true)}else stMsg("Belum ada toko untuk email ini. Hubungi admin.")}catch(e){stMsg("Gagal memeriksa. Cek internet Anda.")}this.classList.remove("load")};
+function bukaPilih(){stMsg("");const first=!STO.length;$("#st-t").textContent=first?"Selamat datang":"Pilih toko";
+ $("#st-h").textContent=first?"Akun "+((S&&S.email)||"")+" belum punya toko. Pilih peran Anda di bawah.":"Akun "+((S&&S.email)||"");
+ {const sh=(id,v)=>{$(id).style.display=v?"":"none"};sh("#st-ch",first);sh("#st-new",!first);sh("#st-join",!first);sh("#st-staf",false)}
+ $("#st-list").innerHTML=STO.length?'<div class="card">'+STO.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${t.role==="owner"?"Pemilik":"Staf"} · ${esc(t.petugas)}</small></div><button class="btn sm" data-s="${esc(t.id)}">Buka</button></div>`).join("")+"</div>":"";
  $("#st").classList.add("show");$("#lg").classList.remove("show")}
+$("#ch-own").onclick=()=>{$("#st-ch").style.display="none";$("#st-new").style.display=""};
+$("#ch-staf").onclick=()=>{$("#st-ch").style.display="none";$("#st-staf").style.display="";$("#stf-p").textContent="Minta pemilik toko membuka menu Akun & Staf > Tambah Staf, lalu memasukkan email Anda: "+((S&&S.email)||"")+". Setelah itu tekan Cek Lagi."};
+$("#stf-back").onclick=()=>{$("#st-staf").style.display="none";$("#st-join").style.display="none";$("#st-ch").style.display=""};
+$("#stf-kode").onclick=()=>{$("#st-staf").style.display="none";$("#st-join").style.display=""};
+$("#stf-cek").onclick=async function(){this.classList.add("load");try{const r=await rpc("tipo_toko_saya",{});if(r.length){STO=r;ls.set("stores",JSON.stringify(STO));afterAuth()}else stMsg("Belum ada toko untuk email ini. Minta pemilik menambahkan email Anda, lalu coba lagi.")}catch(e){stMsg("Gagal memeriksa. Cek internet Anda.")}this.classList.remove("load")};
 $("#st-list").onclick=e=>{const b=e.target.closest("[data-s]");if(b)pilihToko(b.dataset.s)};
 function pilihToko(id,same){if(!same&&id!==SID){try{localStorage.setItem("tbjp_sid",id)}catch(e){}location.reload();return}
  SID=id;try{localStorage.setItem("tbjp_sid",id)}catch(e){}
@@ -797,19 +822,19 @@ function fail(e,manual){
  if(e.code==="auth"){K="";showLogin("Sesi berakhir. Masuk lagi."+(Q.some(q=>!q.err)?" Transaksi yang belum terkirim tetap aman dan akan dikirim setelah masuk lagi.":""));bn();return}
  if(e.code==="akses"){toast("Akses ke toko ini sudah dicabut oleh pemilik","err");STO=STO.filter(t=>t.id!==SID);ls.set("stores",JSON.stringify(STO));Q=[];ls.del("queue");ls.del("data");SID="";try{localStorage.removeItem("tbjp_sid")}catch(x){}K="";D=null;bukaPilih();return}
  if(e.server){toast(msg(e),"err");return}if(manual)toast("Tidak ada internet. Menampilkan data terakhir.","warn")}
-async function refresh(manual){if(busy||syncing||!K)return;setSpin(true);try{D=await api("getData");stamp=Date.now();persist();init();render();if(manual)toast("Data diperbarui","ok")}catch(e){fail(e,manual)}setSpin(false);bn()}
+async function refresh(manual){if(busy||syncing||!K)return;setSpin(true);try{D=await api("getData");stamp=Date.now();persist();init();render();if(typeof shLoad==="function")shLoad();if(manual)toast("Data diperbarui","ok")}catch(e){fail(e,manual)}setSpin(false);bn()}
 let inited=false;function init(){if(inited||!D)return;inited=true;["#j-tgl","#z-tgl","#y-tgl"].forEach(s=>$(s).value=today())}
 const find=v=>{const k=String(v||"").split(" — ")[0].trim().toUpperCase();return D&&D.barang.find(b=>b.kode.toUpperCase()===k)};
 const sisa=k=>D&&D.stok[k]?D.stok[k].akhir:0;
 function applyLocal(t,p){if(!D)return;
  if(t==="retur"){p.items.forEach(it=>applyLocal(p.jenis==="jual"?"keluar":"masuk",{kode:it.kode,jumlah:-it.jumlah,harga:0,tgl:p.tgl}));return}
  if(t==="biaya"){if(D.lap&&D.lap.siap&&D.lap.owner){D.lap.biaya.unshift({row:0,tgl:p.tgl,kat:p.kategori,ket:p.ket,jumlah:+p.jumlah,lokal:true});if(p.tgl.slice(0,7)===today().slice(0,7))D.lap.bulanIni+=+p.jumlah}return}
- if(t==="beli"){let tot=0;p.items.forEach(it=>{if(it.baru&&!D.barang.some(x=>x.kode===it.kode)){D.barang.push({kode:it.kode,nama:it.baru.nama,kat:"",satuan:it.baru.satuan,hb:it.harga,he:it.baru.he,hg:it.baru.hg,min:it.baru.min,sup:p.supplier,awal:0});D.stok[it.kode]={akhir:0,status:"HABIS",nilai:0,dead:false,mAll:0,m30:0,kAll:0,k30:0};D.barang.sort((a,c)=>a.kode.localeCompare(c.kode))}tot+=Math.round(it.jumlah*it.harga);applyLocal("masuk",{kode:it.kode,jumlah:it.jumlah,harga:it.harga,tgl:p.tgl})});
+ if(t==="beli"){let tot=0;p.items.forEach(it=>{if(it.baru&&!D.barang.some(x=>x.kode===it.kode)){D.barang.push({kode:it.kode,nama:it.baru.nama,kat:"",satuan:it.baru.satuan,hb:it.harga,he:it.baru.he,hg:it.baru.hg,min:it.baru.min,sup:p.supplier,awal:0});D.stok[it.kode]={akhir:0,status:"HABIS",nilai:0,dead:false,mAll:0,m30:0,kAll:0,k30:0};D.barang.sort((a,c)=>a.kode.localeCompare(c.kode))}tot+=Math.round(it.jumlah*it.harga);const si=isiOf(it);applyLocal("masuk",{kode:it.kode,jumlah:it.jumlah*si,harga:it.harga/si,tgl:p.tgl})});
   if(D.bel&&D.bel.siap){if(p.supplier&&D.bel.supplier&&!D.bel.supplier.some(x=>x.nama.toLowerCase()===p.supplier.toLowerCase()))D.bel.supplier.push({nama:p.supplier,tel:"",alamat:"",nota:1,total:tot,hutang:0,terakhir:p.tgl});if(p.tgl===today())D.bel.beliHari+=tot;const sisa=p.metode==="Tempo"?tot-(+p.dp||0):0;
    if(sisa>0&&D.bel.hutang)D.bel.hutang.push({no:"(menunggu kirim)",tgl:p.tgl,supplier:p.supplier,total:tot,sisa,tempo:p.tempo,lokal:true})}return}
  if(t==="bayarh"){if(D.bel&&D.bel.hutang){const n=D.bel.hutang.find(x=>x.no===p.no);if(n){n.sisa-=+p.jumlah;if(n.sisa<=0.5)D.bel.hutang=D.bel.hutang.filter(x=>x!==n)}}return}
 
- if(t==="jual"){let tot=+p.ongkir||0;p.items.forEach(it=>{tot+=Math.round(it.jumlah*it.harga);applyLocal("keluar",{kode:it.kode,jumlah:it.jumlah,harga:it.harga,tgl:p.tgl})});
+ if(t==="jual"){const H=hitungJual(p.items,{nRp:p.diskonNota,nPct:p.diskonNotaPersen,ppn:p.ppn,ongkir:p.ongkir}),tot=H.total;H.L.forEach(l=>applyLocal("keluar",{kode:l.x.kode,jumlah:l.bq,harga:l.hb,tgl:p.tgl}));
   if(D.keu&&D.keu.siap){if(p.pelanggan){const pn=D.keu.pelanggan.find(x=>x.nama.toLowerCase()===p.pelanggan.toLowerCase());if(pn){if(p.alamat)pn.alamat=p.alamat;if(p.tel)pn.tel=p.tel;pn.nota++;pn.total+=tot}else D.keu.pelanggan.push({nama:p.pelanggan,tel:p.tel||"",alamat:p.alamat||"",nota:1,total:tot,piutang:0,terakhir:p.tgl})}if(p.tgl===today())D.keu.jualHari+=tot;const sisa=p.metode==="Kredit"?tot-(+p.dp||0):0;
    if(sisa>0)D.keu.piutang.push({no:"(menunggu kirim)",tgl:p.tgl,pelanggan:p.pelanggan,total:tot,sisa,tempo:p.tempo,lokal:true})}return}
  if(t==="bayar"){if(D.keu&&D.keu.siap){const n=D.keu.piutang.find(x=>x.no===p.no);if(n){n.sisa-=+p.jumlah;if(n.sisa<=0.5)D.keu.piutang=D.keu.piutang.filter(x=>x!==n)}}return}
@@ -905,8 +930,8 @@ function tbl(id,cols,rows){const st=SORT[id];let a=rows.slice();TBREG[id]={cols,
  const lim=PGN[id]||100,sh=a.slice(0,lim);
  return`<div class="tw"><table class="tb"><thead><tr>${cols.map((c,i)=>`<th class="${c[1]||""}${c[2]===false?" ns":""}"${c[2]===false?"":` data-sid="${id}" data-i="${i}"`}>${c[0]}${st&&st.i===i?(st.d>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${sh.map(r=>`<tr${r.t?` class="${r.t}"`:""}>${r.c.map((c,j)=>`<td class="${cols[j][1]||""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="tcnt">${sh.length} dari ${a.length} data${id==="ogrid"||id==="angk"?"":`<button class="btn sm sec pb2" data-prt="${id}" type="button">Cetak tabel</button>`}${a.length>sh.length?`<button class="btn sm sec" data-more="${id}" type="button">Tampilkan lebih banyak</button>`:""}</div>`}
 const tEmpty=m=>`<p class="empty">${m}</p>`;
-document.addEventListener("click",e=>{const h=e.target.closest("th[data-sid]");if(h){const id=h.dataset.sid,i=+h.dataset.i,o=SORT[id];SORT[id]=o&&o.i===i?{i,d:-o.d}:{i,d:1};if(D)render();return}
- const m=e.target.closest("[data-more]");if(m){PGN[m.dataset.more]=(PGN[m.dataset.more]||100)+200;if(D)render();return}
+document.addEventListener("click",e=>{const h=e.target.closest("th[data-sid]");if(h){const id=h.dataset.sid,i=+h.dataset.i,o=SORT[id];SORT[id]=o&&o.i===i?{i,d:-o.d}:{i,d:1};if(D){render();if(typeof auRender==="function")auRender();if(typeof shRender==="function")shRender();if(typeof dokRender==="function")dokRender()}return}
+ const m=e.target.closest("[data-more]");if(m){PGN[m.dataset.more]=(PGN[m.dataset.more]||100)+200;if(D){render();if(typeof auRender==="function")auRender();if(typeof shRender==="function")shRender();if(typeof dokRender==="function")dokRender()}return}
  const g=e.target.closest("[data-go]");if(g){const v=g.dataset.go;if(v==="addbarang"){setTab("master");$("#ms-add").click()}else setTab(v);return}
  if(e.target.closest("#cl-x")){ls.set("clx","1");renderStart()}});
 function renderStart(){const a=[$("#cl-a"),$("#cl-b")];
@@ -921,7 +946,7 @@ $("#q").oninput=$("#fl").onchange=()=>render();
 $("#stk-chips").onclick=e=>{const t=e.target.closest("[data-f]");if(!t)return;$("#fl").value=t.dataset.f;$$("#stk-chips button").forEach(b=>b.classList.toggle("on",b===t));render()};
 const tg=s=>$(s).value||today();
 const needData=()=>{if(D)return false;toast("Data belum dimuat. Hubungkan internet dulu.","warn");return true};
-function resetMaster(){edit=null;$("#ms-card").style.display="none";["kode","nama","kat","sup","hb","min","he","hg","awal"].forEach(k=>$("#b-"+k).value="");$("#b-kode").readOnly=false;$("#aw-l").style.display="";$("#ms-t").textContent="Tambah Barang Baru";$("#b-simpan").textContent="Simpan Barang"}
+function resetMaster(){edit=null;$("#ms-card").style.display="none";["kode","nama","kat","sup","hb","min","he","hg","awal","sat2","isi2","he2","hg2"].forEach(k=>$("#b-"+k).value="");$("#b-s2d").open=false;$("#b-kode").readOnly=false;$("#aw-l").style.display="";$("#ms-t").textContent="Tambah Barang Baru";$("#b-simpan").textContent="Simpan Barang"}
 async function online_(btn,fn,okMsg){if(busy||syncing)return;busy=true;dirtyLap=true;if(btn)btn.classList.add("load");setSpin(true);
  try{D=await fn();stamp=Date.now();persist();if(okMsg)toast(okMsg,"ok");return true}
  catch(e){if(e.code==="auth")fail(e);else toast(e.server?"Gagal: "+msg(e):"Butuh internet untuk ini.","err");return false}
@@ -930,7 +955,8 @@ $("#b-simpan").onclick=async function(){const kode=$("#b-kode").value.trim().toU
  if(needData())return;
  if(!kode)return bad("#b-kode","Kode wajib diisi");if(!nama)return bad("#b-nama","Nama barang wajib diisi");
  
- const p={kode,nama,kat:$("#b-kat").value,satuan:$("#b-sat").value,hb:+$("#b-hb").value||0,he:+$("#b-he").value||0,hg:+$("#b-hg").value||0,min:+$("#b-min").value||0,sup:$("#b-sup").value,awal:+$("#b-awal").value||0,ubah:!!edit};
+ const p={kode,nama,kat:$("#b-kat").value,satuan:$("#b-sat").value,hb:+$("#b-hb").value||0,he:+$("#b-he").value||0,hg:+$("#b-hg").value||0,min:+$("#b-min").value||0,sup:$("#b-sup").value,awal:+$("#b-awal").value||0,ubah:!!edit,sat2:$("#b-sat2").value.trim(),isi2:+$("#b-isi2").value||1,he2:+$("#b-he2").value||0,hg2:+$("#b-hg2").value||0};
+ if(p.sat2&&!(p.isi2>1))return bad("#b-isi2","Isi satuan besar harus lebih dari 1");
  if(await online_(this,()=>api("barang",p),"Barang tersimpan")){resetMaster();done(this,"Tersimpan")}};
 $("#b-batal").onclick=resetMaster;
 $("#ms-add").onclick=()=>{if(needData())return;resetMaster();$("#ms-card").style.display="block";$("#b-kode").focus();window.scrollTo({top:0,behavior:RM?"auto":"smooth"})};
@@ -940,7 +966,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
   if(armed===k){armed="";const row=t.closest(".row,tr");if(row)row.classList.add("out");await sleep(RM?0:260);await online_(null,()=>api("hapus",{sheet:c,row:+r}),"Dihapus")}
   else{armed=k;render();setTimeout(()=>{if(armed===k){armed="";render()}},3000)}}
  if(t.dataset.e){const b=D.barang.find(x=>x.kode===t.dataset.e);if(!b)return;edit=b.kode;
-  [["kode","kode"],["nama","nama"],["kat","kat"],["sup","sup"],["hb","hb"],["min","min"],["he","he"],["hg","hg"]].forEach(a=>$("#b-"+a[0]).value=b[a[1]]??"");
+  [["kode","kode"],["nama","nama"],["kat","kat"],["sup","sup"],["hb","hb"],["min","min"],["he","he"],["hg","hg"],["sat2","sat2"],["he2","he2"],["hg2","hg2"]].forEach(a=>$("#b-"+a[0]).value=b[a[1]]||(a[0]==="kode"||a[0]==="nama"?"":(["sat2"].includes(a[0])?"":(b[a[1]]??""))));$("#b-isi2").value=b.sat2?b.isi2:"";$("#b-s2d").open=!!b.sat2;
   $("#b-sat").value=b.satuan;$("#b-kode").readOnly=true;$("#aw-l").style.display="none";$("#ms-t").textContent="Ubah Barang";$("#b-simpan").textContent="Simpan Perubahan";$("#ms-card").style.display="block";window.scrollTo({top:0,behavior:RM?"auto":"smooth"})}});
 
 
@@ -952,13 +978,23 @@ const pStat=n=>{if(n.lokal)return"LOKAL";const k=D.keu,t=today();if(n.tempo&&t>n
 const PL={BELUM:"Belum waktunya",TAGIH:"⚠ Tagih sekarang",LEWAT:"✕ Lewat tempo",LOKAL:"Menunggu kirim"};
 function tagihInfo(){const k=KEU();if(!k)return{n:0,sum:0};const l=k.piutang.filter(n=>["TAGIH","LEWAT"].includes(pStat(n)));return{n:l.length,sum:l.reduce((a,n)=>a+n.sisa,0)}}
 const piutangDari=nama=>{const k=KEU();return k?k.piutang.filter(n=>n.pelanggan.toLowerCase()===nama.toLowerCase()).reduce((a,n)=>a+n.sisa,0):0};
-var jAntar=false;
+var jAntar=false,JD={mode:"rp",v:0},JPPN=false;
+const isiOf=(x,b)=>{b=b||find(x.kode)||{};return(x.sat&&b.sat2&&String(x.sat).toLowerCase()===String(b.sat2).toLowerCase()&&b.isi2>1)?b.isi2:1};
+const baseQ=x=>x.jumlah*isiOf(x);
+function defH(b,jns,sat){if(sat&&b.sat2&&b.isi2>1){return jns==="Grosir"&&b.hg2>0?b.hg2:b.he2>0?b.he2:(jns==="Grosir"&&b.hg>0?b.hg:b.he)*b.isi2}return jns==="Grosir"?(b.hg||b.he):b.he}
+function hitungJual(items,o){o=o||{};const L=items.map(x=>{const b=find(x.kode)||{},isi=isiOf(x,b),gross=Math.round(x.jumlah*x.harga),dsc=Math.min(Math.max(Math.round(+x.diskon||0),0),gross);return{x,isi,gross,dsc,net:gross-dsc}});
+ const sumnet=L.reduce((a,l)=>a+l.net,0);let nd=o.nPct>0?Math.round(sumnet*Math.min(o.nPct,100)/100):Math.max(Math.round(+o.nRp||0),0);nd=Math.min(nd,sumnet);let rest=nd;
+ L.forEach((l,i)=>{const al=i===L.length-1?rest:(sumnet>0?Math.min(Math.round(nd*l.net/sumnet),rest):0);rest-=al;l.alloc=al;l.fin=l.net-al;l.bq=l.x.jumlah*l.isi;l.hb=l.bq?l.fin/l.bq:0});
+ const sub=L.reduce((a,l)=>a+l.fin,0),dis=L.reduce((a,l)=>a+l.dsc+l.alloc,0),pp=o.ppn?(+TK().ppn||0):0,ppn=Math.round(sub*pp/100),ong=Math.max(0,Math.round(+o.ongkir||0));
+ return{L,sub,dis,ppnP:pp,ppn,ongkir:ong,total:sub+ppn+ong}}
+const jOpts=()=>({nRp:JD.mode==="rp"?JD.v:0,nPct:JD.mode==="pct"?JD.v:0,ppn:JPPN&&(+TK().ppn>0),ongkir:jOngkir()});
+const pctS=n=>String(Math.round((+n||0)*100)/100).replace(".",",")+"%";
 function jOngkir(){return jAntar?Math.max(0,Math.round(+$("#j-ongkir").value||0)):0}
-const jTotal=()=>J.reduce((a,x)=>a+Math.round(x.jumlah*x.harga),0)+jOngkir();
+const jTotal=()=>hitungJual(J,jOpts()).total;
 let JH="Eceran",KAT="";
-const jOver=x=>J.filter(y=>y.kode===x.kode).reduce((a,y)=>a+y.jumlah,0)>sisa(x.kode)+1e-9;
+const jOver=x=>J.filter(y=>y.kode===x.kode).reduce((a,y)=>a+baseQ(y),0)>sisa(x.kode)+1e-9;
 function renderCart(){
- $("#j-items").innerHTML=(J.length?J.map((x,i)=>`<div class="row"><div class="nm"><b>${esc(x.nama)}</b><small>${rp(x.harga)} / ${esc(x.satuan)} · ${x.jenis}${jOver(x)?' <span class="tag HABIS">stok kurang</span>':""}<br><b style="color:var(--tx)">${rp(Math.round(x.jumlah*x.harga))}</b></small><button class="btn sm sec" data-jed="${i}" style="margin-top:6px">Ubah</button></div><div class="stp"><button data-jm="${i}" aria-label="Kurangi">−</button><span>${num(x.jumlah)}</span><button data-jp="${i}" aria-label="Tambah">+</button></div></div>`).join(""):'<p class="empty">Keranjang kosong.</p>')+(jOngkir()?`<div class="row"><div class="nm"><b>Ongkos kirim</b></div><b>${rp(jOngkir())}</b></div>`:"");
+ $("#j-items").innerHTML=(J.length?J.map((x,i)=>`<div class="row"><div class="nm"><b>${esc(x.nama)}</b><small>${rp(x.harga)} / ${esc(x.sat||x.satuan)} · ${x.jenis}${jOver(x)?' <span class="tag HABIS">stok kurang</span>':""}${+x.diskon>0?' · <span class="tag AMAN">diskon '+rp(x.diskon)+"</span>":""}<br><b style="color:var(--tx)">${rp(Math.round(x.jumlah*x.harga)-(+x.diskon||0))}</b></small><button class="btn sm sec" data-jed="${i}" style="margin-top:6px">Ubah</button></div><div class="stp"><button data-jm="${i}" aria-label="Kurangi">−</button><span>${num(x.jumlah)}</span><button data-jp="${i}" aria-label="Tambah">+</button></div></div>`).join(""):'<p class="empty">Keranjang kosong.</p>')+(()=>{const H=hitungJual(J,jOpts());return(H.dis>0?`<div class="row"><div class="nm"><b>Diskon</b></div><b>− ${rp(H.dis)}</b></div>`:"")+(H.ppn>0?`<div class="row"><div class="nm"><b>PPN ${pctS(H.ppnP)}</b></div><b>${rp(H.ppn)}</b></div>`:"")})()+(jOngkir()?`<div class="row"><div class="nm"><b>Ongkos kirim</b></div><b>${rp(jOngkir())}</b></div>`:"");
  const t=jTotal(),b=$("#j-totbox");if(b._t!==t){b._t=t;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
  $("#j-tot").textContent=rp(t);jKr();ls.set("draft",JSON.stringify(J));
  $("#cb-n").textContent=J.length+" jenis · "+num(J.reduce((a,x)=>a+x.jumlah,0))+" barang";$("#cb-t").textContent=rp(t);
@@ -969,17 +1005,17 @@ function renderPos(){if(!D||!$("#pgrid"))return;
  const q=$("#kq").value.trim().toLowerCase(),cats=[...new Set(D.barang.map(b=>(b.kat||"").trim()).filter(Boolean))].sort();
  if(KAT&&!cats.includes(KAT))KAT="";
  $("#kat-chips").innerHTML=cats.length?['<button data-kat="" class="'+(KAT?"":"on")+'">Semua</button>',...cats.map(c=>`<button data-kat="${esc(c)}" class="${KAT===c?"on":""}">${esc(c)}</button>`)].join(""):"";
- const inCart={};J.forEach(x=>inCart[x.kode]=(inCart[x.kode]||0)+x.jumlah);
+ const inCart={};J.forEach(x=>inCart[x.kode]=(inCart[x.kode]||0)+baseQ(x));
  const l=D.barang.filter(b=>(!KAT||(b.kat||"").trim()===KAT)&&(!q||(b.kode+" "+b.nama).toLowerCase().includes(q))).sort((a,c)=>(((D.stok[c.kode]||{}).k30)||0)-(((D.stok[a.kode]||{}).k30)||0)||a.nama.localeCompare(c.nama));
  $("#pgrid").innerHTML=l.length?l.map(b=>{const z=D.stok[b.kode]||{akhir:0},h=JH==="Grosir"?(b.hg||b.he):b.he,n=inCart[b.kode];
   return`<button class="ptile${z.akhir<=0?" empty":""}" data-k="${esc(b.kode)}"><b>${esc(b.nama)}</b><div><span class="pp">${rp(h)}</span><small>${z.akhir<=0?"Stok habis":"Stok "+num(z.akhir)+" "+esc(b.satuan)}</small></div>${n?`<i class="pbadge">${num(n)}</i>`:""}</button>`}).join(""):'<p class="empty" style="grid-column:1/-1">'+(D.barang.length?"Tidak ada barang yang cocok.":"Belum ada barang. Tambahkan barang lewat menu Pembelian.")+'</p>'}
-function addCart(b,n){n=n||1;const h=JH==="Grosir"?(b.hg||b.he):b.he;let x=J.find(y=>y.kode===b.kode&&y.jenis===JH);
- if(x)x.jumlah=Math.round((x.jumlah+n)*1000)/1000;else J.push({kode:b.kode,nama:b.nama,satuan:b.satuan,jumlah:n,jenis:JH,harga:h||0});
+function addCart(b,n){n=n||1;const h=JH==="Grosir"?(b.hg||b.he):b.he;let x=J.find(y=>y.kode===b.kode&&y.jenis===JH&&!y.sat);
+ if(x)x.jumlah=Math.round((x.jumlah+n)*1000)/1000;else J.push({kode:b.kode,nama:b.nama,satuan:b.satuan,jumlah:n,jenis:JH,harga:h||0,sat:"",diskon:0});
  warn="";try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}renderCart();if(!(h>0))toast(b.nama+": harga jual belum diisi. Ketuk Ubah harga di keranjang.","warn")}
 $("#pgrid").onclick=e=>{const t=e.target.closest("[data-k]");if(!t||needData())return;const b=D.barang.find(x=>x.kode===t.dataset.k);if(b)addCart(b)};
 $("#kat-chips").onclick=e=>{const t=e.target.closest("[data-kat]");if(!t)return;KAT=t.dataset.kat;renderPos()};
 $("#jh-seg").onclick=e=>{const t=e.target.closest("[data-h]");if(!t)return;JH=t.dataset.h;$$("#jh-seg button").forEach(b=>b.classList.toggle("on",b===t));renderPos()};
-$("#jv-seg").onclick=e=>{const t=e.target.closest("[data-v]");if(!t)return;const k=t.dataset.v==="kasir";$$("#jv-seg button").forEach(b=>b.classList.toggle("on",b===t));$("#jv-kasir").style.display=k?"":"none";$("#jv-riwayat").style.display=k?"none":"";cbarUpd()};
+$("#jv-seg").onclick=e=>{const t=e.target.closest("[data-v]");if(!t)return;const v=t.dataset.v;$$("#jv-seg button").forEach(b=>b.classList.toggle("on",b===t));$("#jv-kasir").style.display=v==="kasir"?"":"none";$("#jv-riwayat").style.display=v==="riwayat"?"":"none";$("#jv-dok").style.display=v==="dok"?"":"none";if(v==="dok"&&typeof dokLoad==="function")dokLoad();cbarUpd()};
 function kqCari(enter){const v=$("#kq").value.trim();if(!v||!D)return false;
  const kd=(D.bc||{})[v],b=kd?find(kd):(v.includes(" — ")?find(v):(D.barang.find(x=>x.kode.toUpperCase()===v.toUpperCase())||null));
  if(b){addCart(b);$("#kq").value="";renderPos();return true}
@@ -987,7 +1023,7 @@ function kqCari(enter){const v=$("#kq").value.trim();if(!v||!D)return false;
 $("#kq").oninput=()=>{if(!kqCari(false))renderPos()};
 $("#kq").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();kqCari(true)}};
 if("BarcodeDetector"in window&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)$("#kq-scan").style.display="flex";
-function openCo(){if(!J.length)return;$("#co").classList.add("show");$("#co").setAttribute("aria-hidden","false");cbarUpd();jDet();jKr()}
+function openCo(){if(!J.length)return;jExtraUI();$("#co").classList.add("show");$("#co").setAttribute("aria-hidden","false");cbarUpd();jDet();jKr()}
 function closeCo(){$("#co").classList.remove("show");$("#co").setAttribute("aria-hidden","true");cbarUpd()}
 $("#cb-go").onclick=openCo;$("#co-x").onclick=closeCo;
 $("#j-mseg").onclick=e=>{const t=e.target.closest("[data-m]");if(!t)return;$("#j-met").value=t.dataset.m;$("#j-met").onchange()};
@@ -1001,11 +1037,12 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(t.dataset.jp!==undefined){const x=J[+t.dataset.jp];if(x){x.jumlah=Math.round((x.jumlah+1)*1000)/1000;warn="";renderCart()}}
  if(t.dataset.jm!==undefined){const i=+t.dataset.jm,x=J[i];if(x){x.jumlah=Math.round((x.jumlah-1)*1000)/1000;if(x.jumlah<=0)J.splice(i,1);warn="";renderCart();if(!J.length)closeCo()}}
  if(t.dataset.jed!==undefined){const i=+t.dataset.jed,x=J[i];if(!x)return;
-  ask("Ubah "+x.nama,"Atur jumlah dan harga untuk tawar-menawar.",[{t:"Simpan",chk:v=>{if(!(+v.jml>0)){toast("Jumlah harus lebih dari 0","warn");return false}if(!(+v.hrg>0)){toast("Isi harga satuan","warn");return false}return true},
-   f:v=>{const b=find(x.kode),old=x.jenis;x.jumlah=+v.jml;x.jenis=v.jns;x.harga=(v.jns!==old&&+v.hrg===x.harga&&b)?((v.jns==="Grosir"?b.hg:b.he)||+v.hrg):+v.hrg;warn="";renderCart()}},
+  const bb=find(x.kode)||{},adaS=!!(bb.sat2&&bb.isi2>1),mx=+x.jumlah*(+x.harga||0);
+  ask("Ubah "+x.nama,"Atur jumlah, harga, dan diskon untuk tawar-menawar.",[{t:"Simpan",chk:v=>{if(!(+v.jml>0)){toast("Jumlah harus lebih dari 0","warn");return false}if(!(+v.hrg>0)){toast("Isi harga satuan","warn");return false}if((+v.dsc||0)<0||(+v.dsc||0)>Math.round(+v.jml*+v.hrg)){toast("Diskon tidak boleh lebih dari harga barang","warn");return false}return true},
+   f:v=>{const b=find(x.kode),old=x.jenis,oldS=x.sat||"",newS=adaS&&v.sat===bb.sat2?bb.sat2:"";x.jumlah=+v.jml;x.jenis=v.jns;x.sat=newS;x.diskon=Math.round(+v.dsc||0);x.harga=((v.jns!==old||newS!==oldS)&&+v.hrg===x.harga&&b)?(defH(b,v.jns,newS)||+v.hrg):+v.hrg;warn="";renderCart()}},
    {t:"Hapus dari keranjang",c:"dng",f:()=>{J.splice(i,1);renderCart();if(!J.length)closeCo()}},{t:"Batal",c:"sec"}],
-   [{id:"jml",l:"Jumlah ("+x.satuan+")",t:"number",v:x.jumlah},{id:"hrg",l:"Harga satuan (Rp)",t:"number",v:x.harga},{id:"jns",l:"Jenis jual",o:["Eceran","Grosir"]}]);
-  $("#mf-jns").value=x.jenis;if(!IZ("harga")){const e=$("#mf-hrg");e.readOnly=true;e.style.opacity=".5"}}});
+   [{id:"jml",l:"Jumlah",t:"number",v:x.jumlah},...(adaS?[{id:"sat",l:"Satuan",o:[bb.satuan,bb.sat2]}]:[]),{id:"hrg",l:"Harga per satuan (Rp)",t:"number",v:x.harga},{id:"dsc",l:"Diskon barang (Rp)",t:"number",v:x.diskon||0},{id:"jns",l:"Jenis jual",o:["Eceran","Grosir"]}]);
+  $("#mf-jns").value=x.jenis;if(adaS)$("#mf-sat").value=x.sat||bb.satuan;if(!IZ("harga")){["hrg","dsc"].forEach(k=>{const e=$("#mf-"+k);e.readOnly=true;e.style.opacity=".5"})}}});
 function jKr(){const kr=$("#j-met").value==="Kredit";$$("#j-mseg button").forEach(b=>b.classList.toggle("on",b.dataset.m===$("#j-met").value));cashUpd();$("#j-kr").style.display=kr?"block":"none";if(!kr)return;
  const c=pel($("#j-pel").value);if(!$("#j-tempo").dataset.man)$("#j-tempo").value=tambah(tg("#j-tgl"),(c&&c.tempo)||30);
  $("#j-kinfo").textContent=$("#j-pel").value.trim()?"":"Isi nama pelanggan di atas untuk nota kredit";
@@ -1022,6 +1059,11 @@ $("#j-tempo").oninput=()=>{$("#j-tempo").dataset.man="1"};
 var qrisGo=false;
 $("#j-aseg").onclick=e=>{const t=e.target.closest("[data-a]");if(!t)return;jAntar=t.dataset.a==="1";$$("#j-aseg button").forEach(b=>b.classList.toggle("on",b===t));$("#j-ongk").style.display=jAntar?"block":"none";if(jAntar){const d=$("#co details");if(d)d.open=true}renderCart()};
 $("#j-ongkir").oninput=()=>renderCart();
+$("#j-dn").oninput=()=>{JD.v=Math.max(0,+$("#j-dn").value||0);if(JD.mode==="pct"&&JD.v>100){JD.v=100;$("#j-dn").value=100}renderCart();cashUpd()};
+$("#j-dseg").onclick=e=>{const t=e.target.closest("[data-dm]");if(!t)return;JD.mode=t.dataset.dm;$$("#j-dseg button").forEach(b=>b.classList.toggle("on",b===t));$("#j-dn").oninput()};
+$("#j-pseg").onclick=e=>{const t=e.target.closest("[data-pm]");if(!t)return;JPPN=t.dataset.pm==="1";$$("#j-pseg button").forEach(b=>b.classList.toggle("on",b===t));renderCart();cashUpd()};
+function jExtraUI(){const p=+TK().ppn||0;$("#j-ppnl").style.display=p>0?"block":"none";$("#j-pbtn").textContent="PPN "+pctS(p);if(!(p>0)&&JPPN){JPPN=false;$$("#j-pseg button").forEach((b,i)=>b.classList.toggle("on",i===0))}$("#j-disc").style.display=IZ("harga")?"block":"none"}
+function jDiscReset(){JD={mode:"rp",v:0};JPPN=false;$("#j-dn").value="";$$("#j-dseg button").forEach((b,i)=>b.classList.toggle("on",i===0));$$("#j-pseg button").forEach((b,i)=>b.classList.toggle("on",i===0))}
 function jAntarReset(){jAntar=false;$("#j-ongkir").value="";$$("#j-aseg button").forEach((b,i)=>b.classList.toggle("on",i===0));$("#j-ongk").style.display="none"}
 $("#b-jual").onclick=()=>{if(needData())return;if(!J.length)return toast("Pilih barang dulu","warn");
  {const low=[...new Set(J.filter(jOver).map(x=>x.nama))],key="stk|"+J.map(x=>x.kode+x.jumlah).join(",");
@@ -1033,10 +1075,11 @@ $("#b-jual").onclick=()=>{if(needData())return;if(!J.length)return toast("Pilih 
  const met=$("#j-met").value,kr=met==="Kredit",nama=$("#j-pel").value.trim(),c=pel(nama),tot=jTotal(),dp=kr?(+$("#j-dp").value||0):tot;
  if(kr&&!nama)return bad("#j-pel","Isi nama pelanggan untuk nota kredit");
  if(dp<0||dp>tot)return bad("#j-dp","Uang muka tidak boleh lebih dari total");
- const items=J.map(x=>({kode:x.kode,jumlah:x.jumlah,jenis:x.jenis,harga:x.harga}));
- const dn={no:"(menyusul)",tgl:tg("#j-tgl"),pihak:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,items:J.map(x=>({nama:x.nama,satuan:x.satuan,jumlah:x.jumlah,retur:0,harga:x.harga})),sisa:kr?tot-dp:0,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",cash};
- enqueue("jual",{tgl:tg("#j-tgl"),pelanggan:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,dp,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",items},`Jual: ${J.length} barang · ${rp(tot)}${kr?" (kredit "+(c?c.nama:"")+")":""}`);
- J=[];warn="";$("#j-cash").value="";$("#kq").value="";closeCo();$("#j-pel").value=$("#j-dp").value=$("#j-alm").value=$("#j-tel").value="";$("#j-pel").dataset.last="";jDet();jAntarReset();$("#j-met").value="Tunai";$("#j-tempo").dataset.man="";renderCart();
+ if(kr&&c&&+c.plafon>0&&(+c.piutang||0)+(tot-dp)>+c.plafon+0.5){if(!IZ("kredit"))return bad("#j-dp","Melebihi batas kredit "+c.nama+" (batas "+rp(c.plafon)+", piutang "+rp(c.piutang||0)+"). Minta pemilik.");toast("Melebihi batas kredit, dilanjutkan karena Anda berizin","warn")}
+ const H=hitungJual(J,jOpts()),items=J.map(x=>({kode:x.kode,jumlah:x.jumlah,jenis:x.jenis,harga:x.harga,...(x.sat?{sat:x.sat}:{}),...(+x.diskon>0?{diskon:+x.diskon}:{})})),ext={...(JD.mode==="pct"&&JD.v>0?{diskonNotaPersen:JD.v}:{}),...(JD.mode==="rp"&&JD.v>0?{diskonNota:JD.v}:{}),...(H.ppn>0||(JPPN&&+TK().ppn>0)?{ppn:"1"}:{})};
+ const dn={no:"(menyusul)",tgl:tg("#j-tgl"),pihak:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,items:H.L.map(l=>({nama:l.x.nama,satuan:l.x.satuan,jumlah:l.bq,retur:0,harga:l.hb,sat:l.x.sat||"",isi:l.isi})),ppnPersen:H.ppnP,diskon:H.dis,sisa:kr?tot-dp:0,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",cash};
+ enqueue("jual",{tgl:tg("#j-tgl"),pelanggan:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,dp,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",items,...ext},`Jual: ${J.length} barang · ${rp(tot)}${kr?" (kredit "+(c?c.nama:"")+")":""}`);
+ J=[];warn="";jDiscReset();$("#j-cash").value="";$("#kq").value="";closeCo();$("#j-pel").value=$("#j-dp").value=$("#j-alm").value=$("#j-tel").value="";$("#j-pel").dataset.last="";jDet();jAntarReset();$("#j-met").value="Tunai";$("#j-tempo").dataset.man="";renderCart();
  const kb=cash>tot?cash-tot:0;if(PRA())cetakStruk(dn,true);
  if(kb||(!PRA()&&prG("id")))ask("Nota tersimpan","Total "+rp(tot)+(kb?"\nUang diterima "+rp(cash)+"\nKembalian "+rp(kb):""),PRA()?[{t:"Transaksi Baru"},{t:"Cetak Ulang",c:"sec",f:()=>cetakStruk(dn)}]:[{t:"Cetak Struk",f:()=>cetakStruk(dn)},{t:"Transaksi Baru",c:"sec"}]);
  else toast("Nota tersimpan: "+rp(tot),"ok")};
@@ -1053,15 +1096,15 @@ function renderKeu(ent){
  $("#p-hint").textContent=`Nota kredit yang belum lunas. Penagihan dimulai ${k.tagih} hari setelah tanggal nota.`;
  $("#l-piutang").innerHTML=k.piutang.length?tbl("piutang",[["Pelanggan"],["Nota","hm"],["Jatuh tempo","hm"],["Total","n hm"],["Sisa","n"],["Status"],["Aksi","ac",false]],k.piutang.map(n=>{const st=pStat(n);return{c:[`<b>${esc(n.pelanggan||"Pembeli umum")}</b>`,`${esc(n.no)}<small>${esc(n.tgl)}</small>`,esc(n.tempo||"-"),rp(n.total),`<b>${rp(n.sisa)}</b>`,`<span class="tag ${st}">${PL[st]}</span>`,n.lokal?"":`<button class="btn sm" data-pay="${esc(n.no)}">Terima Bayar</button><button class="btn sm sec" data-wa="${esc(n.no)}">WhatsApp</button>`],v:[n.pelanggan||"",n.no,n.tempo||"",+n.total||0,+n.sisa||0,st,""]}})):tEmpty("Tidak ada piutang. Semua nota sudah lunas.");
  {const q=$("#pq").value.toLowerCase(),l=k.pelanggan.filter(c=>!q||c.nama.toLowerCase().includes(q));
- $("#l-pel").innerHTML=l.length?tbl("pel",[["Nama"],["Telepon","hm"],["Nota","n hm"],["Belanja","n"],["Piutang","n"],["Aksi","ac",false]],l.map(c=>({c:[`<b>${esc(c.nama)}</b>${c.alamat?"<small>"+esc(c.alamat)+"</small>":""}`,esc(c.tel||"-"),String(c.nota),rp(c.total),c.piutang>0?rp(c.piutang):"-",own?`<button class="btn sm ed" data-pe="${esc(c.nama)}">Ubah</button>`:""],v:[c.nama,c.tel||"",+c.nota||0,+c.total||0,+c.piutang||0,""]}))):tEmpty("Belum ada pelanggan. Tekan + Tambah Pelanggan, atau otomatis muncul setelah ada nota atas nama pelanggan.")}
+ $("#l-pel").innerHTML=l.length?tbl("pel",[["Nama"],["Telepon","hm"],["Nota","n hm"],["Belanja","n"],["Piutang","n"],["Batas kredit","n hm"],["Aksi","ac",false]],l.map(c=>({c:[`<b>${esc(c.nama)}</b>${c.alamat?"<small>"+esc(c.alamat)+"</small>":""}`,esc(c.tel||"-"),String(c.nota),rp(c.total),c.piutang>0?rp(c.piutang):"-",c.plafon>0?rp(c.plafon):"-",own?`<button class="btn sm ed" data-pe="${esc(c.nama)}">Ubah</button>`:""],v:[c.nama,c.tel||"",+c.nota||0,+c.total||0,+c.piutang||0,+c.plafon||0,""]}))):tEmpty("Belum ada pelanggan. Tekan + Tambah Pelanggan, atau otomatis muncul setelah ada nota atas nama pelanggan.")}
  $("#pel-f").style.display="none"}
 $("#pq").oninput=()=>{if(D)renderKeu()};
 $("#b-pel").onclick=async function(){if(needData())return;const nama=$("#c-nama").value.trim();if(!nama)return bad("#c-nama","Isi nama pelanggan");
- const p={nama,tel:$("#c-tel").value,alamat:$("#c-alm").value};
- if(await online_(this,()=>api("pelanggan",p),"Pelanggan tersimpan")){["nama","tel","alm"].forEach(k=>$("#c-"+k).value="");$("#pel-f").style.display="none";done(this,"Tersimpan")}};
+ const p={nama,tel:$("#c-tel").value,alamat:$("#c-alm").value,plafon:Math.max(0,Math.round(+$("#c-plf").value||0)),tempo:Math.max(0,Math.round(+$("#c-tmp").value||0))};
+ if(await online_(this,()=>api("pelanggan",p),"Pelanggan tersimpan")){["nama","tel","alm","plf","tmp"].forEach(k=>$("#c-"+k).value="");$("#pel-f").style.display="none";done(this,"Tersimpan")}};
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.ji!==undefined){const row=t.closest(".row,tr");if(row)row.classList.add("out");setTimeout(()=>{J.splice(+t.dataset.ji,1);renderCart()},RM?0:260)}
- if(t.dataset.pe){const c=pel(t.dataset.pe);if(!c)return;$("#c-nama").readOnly=true;$("#c-nama").value=c.nama;$("#c-tel").value=c.tel||"";$("#c-alm").value=c.alamat||"";$("#pel-f").style.display="block";$("#c-tel").focus()}
+ if(t.dataset.pe){const c=pel(t.dataset.pe);if(!c)return;$("#c-nama").readOnly=true;$("#c-nama").value=c.nama;$("#c-tel").value=c.tel||"";$("#c-alm").value=c.alamat||"";$("#c-plf").value=c.plafon||"";$("#c-tmp").value=c.tempo||"";$("#pel-f").style.display="block";$("#c-tel").focus()}
  if(t.dataset.b){const no=t.dataset.b;ask("Batalkan nota?",`Nota ${no} akan dibatalkan dan stok barangnya dikembalikan. Butuh internet.`,[{t:"Ya, Batalkan Nota",c:"dng",f:()=>online_(null,()=>api("batal",{no}),"Nota dibatalkan")},{t:"Kembali",c:"sec"}])}
  if(t.dataset.pay){const n=D&&D.keu&&D.keu.piutang.find(x=>x.no===t.dataset.pay);if(!n)return;
   ask("Terima pembayaran",`${n.pelanggan||"Pembeli umum"} · ${n.no}\nSisa tagihan ${rp(n.sisa)}`,[{t:"Simpan Pembayaran",chk:v=>{const j=+v.jml;if(!(j>0)){toast("Isi jumlah pembayaran","warn");return false}if(j>n.sisa+0.5){toast("Melebihi sisa tagihan ("+rp(n.sisa)+")","warn");return false}return true},
@@ -1078,7 +1121,7 @@ function hutangInfo(){const k=BEL();if(!k||!k.hutang)return{n:0,sum:0};const l=k
 const zTotal=()=>BL.reduce((a,x)=>a+Math.round(x.jumlah*x.harga),0);
 let ZKAT="";
 function renderCartB(){
- $("#z-items").innerHTML=BL.length?BL.map((x,i)=>`<div class="row"><div class="nm"><b>${esc(x.nama)}${x.baru?' <span class="tag AMAN">Baru</span>':""}</b><small>${rp(x.harga)} / ${esc(x.satuan)}<br><b style="color:var(--tx)">${rp(Math.round(x.jumlah*x.harga))}</b></small><button class="btn sm sec" data-zed="${i}" style="margin-top:6px">Ubah</button></div><div class="stp"><button data-zm="${i}" aria-label="Kurangi">−</button><span>${num(x.jumlah)}</span><button data-zp="${i}" aria-label="Tambah">+</button></div></div>`).join(""):'<p class="empty">Belum ada barang.</p>';
+ $("#z-items").innerHTML=BL.length?BL.map((x,i)=>`<div class="row"><div class="nm"><b>${esc(x.nama)}${x.baru?' <span class="tag AMAN">Baru</span>':""}</b><small>${rp(x.harga)} / ${esc(x.sat||x.satuan)}<br><b style="color:var(--tx)">${rp(Math.round(x.jumlah*x.harga))}</b></small><button class="btn sm sec" data-zed="${i}" style="margin-top:6px">Ubah</button></div><div class="stp"><button data-zm="${i}" aria-label="Kurangi">−</button><span>${num(x.jumlah)}</span><button data-zp="${i}" aria-label="Tambah">+</button></div></div>`).join(""):'<p class="empty">Belum ada barang.</p>';
  const t=zTotal(),b=$("#z-totbox");if(b._t!==t){b._t=t;b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
  $("#z-tot").textContent=rp(t);zKr();ls.set("draftb",JSON.stringify(BL));
  $("#cb-bn").textContent=BL.length+" jenis · "+num(BL.reduce((a,x)=>a+x.jumlah,0))+" barang";$("#cb-bt").textContent=rp(t);renderPosB();cbarUpd()}
@@ -1098,7 +1141,7 @@ function renderPosB(){if(!D||!$("#zgrid"))return;
  const baru=$("#zq").value.trim()&&!findNm($("#zq").value)?`<button class="ptile new" data-znew="1"><b>+ Tambah “${esc($("#zq").value.trim())}”</b><small>sebagai barang baru</small></button>`:"";
  $("#zgrid").innerHTML=baru+(l.length?l.map(b=>{const z=D.stok[b.kode]||{akhir:0},n=inC[b.kode];
   return`<button class="ptile" data-zk="${esc(b.kode)}"><b>${esc(b.nama)}</b><div><span class="pp">${b.hb?rp(b.hb):"harga beli ?"}</span><small>Stok ${num(z.akhir)} ${esc(b.satuan)}</small></div>${n?`<i class="pbadge">${num(n)}</i>`:""}</button>`}).join(""):(baru?"":'<p class="empty" style="grid-column:1/-1">'+(D.barang.length?"Tidak ada barang yang cocok.":"Belum ada barang. Ketuk + Barang Baru.")+'</p>'))}
-function addCartB(b,n){n=n||1;let x=BL.find(y=>y.kode===b.kode);if(x)x.jumlah=Math.round((x.jumlah+n)*1000)/1000;else BL.push({kode:b.kode,nama:b.nama,satuan:b.satuan,jumlah:n,harga:b.hb||0});
+function addCartB(b,n){n=n||1;let x=BL.find(y=>y.kode===b.kode&&!y.sat);if(x)x.jumlah=Math.round((x.jumlah+n)*1000)/1000;else BL.push({kode:b.kode,nama:b.nama,satuan:b.satuan,jumlah:n,harga:b.hb||0,sat:""});
  try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}renderCartB();if(!(b.hb>0))toast(b.nama+": harga beli belum ada. Ketuk Ubah di keranjang.","warn")}
 $("#zgrid").onclick=e=>{if(needData())return;const t=e.target.closest("[data-zk],[data-znew]");if(!t)return;
  if(t.dataset.znew)return zBaru($("#zq").value.trim());const b=D.barang.find(x=>x.kode===t.dataset.zk);if(b)addCartB(b)};
@@ -1125,10 +1168,10 @@ $("#z-mseg").onclick=e=>{const t=e.target.closest("[data-m]");if(!t)return;$("#z
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.zp!==undefined){const x=BL[+t.dataset.zp];if(x){x.jumlah=Math.round((x.jumlah+1)*1000)/1000;renderCartB()}}
  if(t.dataset.zm!==undefined){const i=+t.dataset.zm,x=BL[i];if(x){x.jumlah=Math.round((x.jumlah-1)*1000)/1000;if(x.jumlah<=0)BL.splice(i,1);renderCartB();if(!BL.length)closeCob()}}
- if(t.dataset.zed!==undefined){const i=+t.dataset.zed,x=BL[i];if(!x)return;
-  ask("Ubah "+x.nama,"Atur jumlah dan harga beli.",[{t:"Simpan",chk:v=>{if(!(+v.jml>0)){toast("Jumlah harus lebih dari 0","warn");return false}if(!(+v.hrg>0)){toast("Isi harga beli","warn");return false}return true},f:v=>{x.jumlah=+v.jml;x.harga=+v.hrg;renderCartB()}},
+ if(t.dataset.zed!==undefined){const i=+t.dataset.zed,x=BL[i];if(!x)return;const bz=find(x.kode)||{},adaZ=!!(bz.sat2&&bz.isi2>1);
+  ask("Ubah "+x.nama,"Atur jumlah dan harga beli.",[{t:"Simpan",chk:v=>{if(!(+v.jml>0)){toast("Jumlah harus lebih dari 0","warn");return false}if(!(+v.hrg>0)){toast("Isi harga beli","warn");return false}return true},f:v=>{const oldS=x.sat||"",newS=adaZ&&v.sat===bz.sat2?bz.sat2:"";x.jumlah=+v.jml;x.sat=newS;x.harga=(newS!==oldS&&+v.hrg===x.harga&&bz.hb>0)?(newS?bz.hb*bz.isi2:bz.hb):+v.hrg;renderCartB()}},
    {t:"Hapus dari keranjang",c:"dng",f:()=>{BL.splice(i,1);renderCartB();if(!BL.length)closeCob()}},{t:"Batal",c:"sec"}],
-   [{id:"jml",l:"Jumlah ("+x.satuan+")",t:"number",v:x.jumlah},{id:"hrg",l:"Harga beli per satuan (Rp)",t:"number",v:x.harga}])}});
+   [{id:"jml",l:"Jumlah",t:"number",v:x.jumlah},...(adaZ?[{id:"sat",l:"Satuan",o:[bz.satuan,bz.sat2]}]:[]),{id:"hrg",l:"Harga beli per satuan (Rp)",t:"number",v:x.harga}]);if(adaZ)$("#mf-sat").value=x.sat||bz.satuan}});
 $("#z-met").onchange=()=>{$("#z-tempo").dataset.man="";zKr()};
 $("#z-sup").oninput=()=>{$("#z-tempo").dataset.man="";zKr()};
 $("#z-dp").oninput=zKr;$("#z-tgl").onchange=()=>{$("#z-tempo").dataset.man="";zKr()};
@@ -1137,7 +1180,7 @@ $("#b-beli").onclick=()=>{if(needData())return;if(!BL.length)return toast("Pilih
  const met=$("#z-met").value,tp=met==="Tempo",nama=$("#z-sup").value.trim(),c=sup(nama),tot=zTotal(),dp=tp?(+$("#z-dp").value||0):tot;
  if(!nama)return bad("#z-sup","Isi nama supplier");
  if(dp<0||dp>tot)return bad("#z-dp","Uang muka tidak boleh lebih dari total");
- enqueue("beli",{tgl:tg("#z-tgl"),supplier:c?c.nama:nama,metode:met,dp,tempo:tp?$("#z-tempo").value:"",notaSup:$("#z-nota").value,items:BL.map(x=>({kode:x.kode,jumlah:x.jumlah,harga:x.harga,...(x.baru?{baru:x.baru}:{})}))},`Beli: ${BL.length} barang · ${rp(tot)}${tp?" (tempo "+(c?c.nama:nama)+")":""}`);
+ enqueue("beli",{tgl:tg("#z-tgl"),supplier:c?c.nama:nama,metode:met,dp,tempo:tp?$("#z-tempo").value:"",notaSup:$("#z-nota").value,items:BL.map(x=>({kode:x.kode,jumlah:x.jumlah,harga:x.harga,...(x.sat?{sat:x.sat}:{}),...(x.baru?{baru:x.baru}:{})}))},`Beli: ${BL.length} barang · ${rp(tot)}${tp?" (tempo "+(c?c.nama:nama)+")":""}`);
  BL=[];closeCob();$("#zq").value="";$("#z-sup").value=$("#z-nota").value=$("#z-dp").value="";$("#z-met").value="Tunai";$("#z-tempo").dataset.man="";renderCartB();done($("#b-beli"),"Pembelian tersimpan");toast("Pembelian tersimpan: "+rp(tot),"ok")};
 function renderBel(ent){
  const none=m=>{$("#l-beli").innerHTML=$("#l-hutang").innerHTML=$("#l-sup").innerHTML=`<p class="empty">${m}</p>`;$("#z-hari").textContent="";tween($("#hv1"),0,rp);tween($("#hv2"),0,n=>Math.round(n)+" nota");$("#h-al").classList.remove("show");$("#sp-f").style.display="none"};
@@ -1264,7 +1307,7 @@ function rpBuild(k){const L=LAP;if(!L)return null;const X=L,pv=L.sebelum||{},per
  if(k==="pj"){const n=(L.nota||[]).filter(x=>!x.batal),by={};n.forEach(x=>{const m=x.metode||"-";by[m]=by[m]||{n:0,t:0};by[m].n++;by[m].t+=x.total});
   const tot=n.reduce((a,x)=>a+x.total,0),dp=n.reduce((a,x)=>a+(x.total-x.sisa),0),sisa=n.reduce((a,x)=>a+x.sisa,0);
   return{t:"Laporan Penjualan",sub:"Periode "+per+" · "+n.length+" nota"+((L.nota||[]).length>n.length?" ("+((L.nota||[]).length-n.length)+" batal tidak dihitung)":""),html:
-   `<div class="rp-kpi"><div><span>Penjualan (nota)</span><b>${rpn(tot)}</b></div><div><span>Sudah dibayar</span><b>${rpn(dp)}</b></div><div><span>Belum dibayar</span><b>${rpn(sisa)}</b></div><div><span>Laba kotor</span><b>${rpn(L.labaKotor)}</b></div></div>`+
+   `<div class="rp-kpi"><div><span>Penjualan (nota)</span><b>${rpn(tot)}</b></div><div><span>Sudah dibayar</span><b>${rpn(dp)}</b></div><div><span>Belum dibayar</span><b>${rpn(sisa)}</b></div><div><span>Laba kotor</span><b>${rpn(L.labaKotor)}</b></div></div>`+(L.diskonTotal>0||L.ppnTotal>0?kpi([["Diskon diberikan",rpn(L.diskonTotal||0)],["PPN dipungut",rpn(L.ppnTotal||0)]]):"")+
    `<h3>Per metode pembayaran</h3>`+rt([["Metode"],["Jumlah nota","r"],["Total (Rp)","r"]],[...Object.keys(by).map(m=>[esc(m),by[m].n,rn(by[m].t)]),{k:"t",c:["Total",n.length,rn(tot)]}])+
    `<h3>Per kategori barang</h3>`+rt([["Kategori"],["Qty","r"],["Penjualan","r"],["Laba","r"],["Margin","r"]],(L.kategori||[]).map(x=>[esc(x.kat),num(x.qty),rn(x.omzet),rn(x.laba),pcs(pct(x.laba,x.omzet))]))+
    `<h3>Per barang</h3>`+rt([["Kode"],["Barang"],["Qty","r"],["Penjualan","r"],["HPP","r"],["Laba","r"],["Margin","r"]],[...(L.itemAll||[]).slice().sort((a,b)=>b.omzet-a.omzet).map(x=>[esc(x.kode),esc(x.nama),num(x.qty),rn(x.omzet),rn(x.omzet-x.laba),`<span class="${cn(x.laba)}">${rn(x.laba)}</span>`,pcs(pct(x.laba,x.omzet))]),{k:"t",c:["","Total","",rn(L.omzet),rn(L.hpp),rn(L.labaKotor),pcs(pct(L.labaKotor,L.omzet))]}])+
@@ -1319,7 +1362,7 @@ tr.t td{font-weight:700;font-size:10.5pt;background:#eef6f4;border-top:1.5px sol
 @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 function rpCetak(k){if(!LAP)return;const keys=k==="all"?["lr","nr","ak","pj","pb","by","pu","ht","st","rs"]:k==="ring"?["lr","ak","rs"]:[k];printDoc(rpDoc(keys));toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
 /* cetak tabel apa pun (riwayat, daftar, dll) */
-const TBREG={},TBJ={nota:"Riwayat Penjualan",beli:"Riwayat Pembelian",ls:"Daftar Stok Barang",master:"Data Barang",pel:"Data Pelanggan",sup:"Data Supplier",piutang:"Daftar Piutang",hutang:"Daftar Hutang",biaya:"Daftar Biaya",ang:"Daftar Anggota",rwmasuk:"Riwayat Barang Masuk",rwkeluar:"Riwayat Barang Keluar",rwopname:"Riwayat Stok Opname"};
+const TBREG={},TBJ={dok:"Daftar Penawaran dan PO",shift:"Riwayat Shift Kasir",nota:"Riwayat Penjualan",beli:"Riwayat Pembelian",ls:"Daftar Stok Barang",master:"Data Barang",pel:"Data Pelanggan",sup:"Data Supplier",piutang:"Daftar Piutang",hutang:"Daftar Hutang",biaya:"Daftar Biaya",ang:"Daftar Anggota",rwmasuk:"Riwayat Barang Masuk",rwkeluar:"Riwayat Barang Keluar",rwopname:"Riwayat Stok Opname",audit:"Catatan Aktivitas"};
 function tblCetak(id){const R=TBREG[id];if(!R)return;const st=SORT[id];let a=R.rows.slice();
  if(st&&R.cols[st.i]&&R.cols[st.i][2]!==false)a.sort((x,y)=>{const p=x.v[st.i],q=y.v[st.i];return st.d*(typeof p==="number"&&typeof q==="number"?p-q:String(p).localeCompare(String(q),"id",{numeric:true}))});
  const idx=R.cols.map((c,i)=>i).filter(i=>!/\bac\b/.test(R.cols[i][1]||"")),clean=h=>String(h).replace(/<button[\s\S]*?<\/button>/g,"").replace(/<input[^>]*>/g,"");
@@ -1328,6 +1371,168 @@ function tblCetak(id){const R=TBREG[id];if(!R)return;const st=SORT[id];let a=R.r
  printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(judul)}</title><style>${PRCSS}</style></head><body><div class="hd"><div><b class="tn">${esc(tk.nama)}</b>${tk.alamat?`<div>${esc(tk.alamat)}</div>`:""}${tk.telepon?`<div>Telp ${esc(tk.telepon)}</div>`:""}</div><div class="rg"><div>Dicetak ${dt}</div><div>Oleh ${esc((D&&D.petugas)||"")}</div></div></div><h1>${esc(judul)}</h1><p class="sb">${a.length} data</p>${tb}</body></html>`);
  toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-rp]");if(a){rpShow(a.dataset.rp);return}const b=e.target.closest("[data-rpp]");if(b){rpCetak(b.dataset.rpp);return}const t=e.target.closest("[data-prt]");if(t){tblCetak(t.dataset.prt);return}if(e.target.closest("#b-salin"))window.salinRingkas&&window.salinRingkas()});
+/* ----- v31: impor barang dari Excel/CSV dan catatan aktivitas ----- */
+const IMPC=[["kode","Kode"],["nama","Nama barang"],["kat","Kategori"],["satuan","Satuan"],["hb","Harga beli"],["he","Harga eceran"],["hg","Harga grosir"],["min","Stok minimum"],["awal","Stok awal"],["sup","Supplier"],["sat2","Satuan besar"],["isi2","Isi satuan besar"],["he2","Harga eceran satuan besar"],["hg2","Harga grosir satuan besar"]];
+const IMPA={kode:["kode","kodebarang","sku","code","kodeproduk"],nama:["nama","namabarang","barang","produk","namaproduk","item"],kat:["kategori","category","kat","jenis"],satuan:["satuan","unit","satuandasar"],hb:["hargabeli","hpp","modal","hargamodal","beli"],he:["hargaeceran","hargajual","eceran","harga","hargajualeceran"],hg:["hargagrosir","grosir","hargajualgrosir"],min:["stokminimum","minimum","min","stokmin","batasstok"],awal:["stokawal","stok","qty","jumlah","stokakhir"],sup:["supplier","pemasok","suplier"],sat2:["satuanbesar","satuan2","satuanlain"],isi2:["isi","isisatuanbesar","isisatuan","konversi","isisatuan2"],he2:["hargaecerasatuanbesar","hargaeceransatuanbesar","he2","hargaeceran2"],hg2:["hargagrosirsatuanbesar","hg2","hargagrosir2"]};
+const normH=t=>String(t||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function parseCSV(t){t=t.replace(/^﻿/,"");const f=t.split(/\r?\n/)[0]||"",cnt=c=>f.split(c).length-1,d=[";","\t",","].sort((a,b)=>cnt(b)-cnt(a))[0],R=[];let row=[],cur="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===d){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);cur="";if(row.some(x=>x.trim()!==""))R.push(row);row=[]}else cur+=c}
+ row.push(cur);if(row.some(x=>x.trim()!==""))R.push(row);return R}
+async function unzipEntry(buf,name){const v=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error("zip");
+ const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
+ for(let i=0;i<n;i++){if(v.getUint32(p,true)!==0x02014b50)break;const meth=v.getUint16(p+10,true),csz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+  if(nm===name){const lnl=v.getUint16(lo+26,true),lel=v.getUint16(lo+28,true),ds=lo+30+lnl+lel,data=u.subarray(ds,ds+csz);if(meth===0)return new TextDecoder().decode(data);
+   const z=new DecompressionStream("deflate-raw"),w=z.writable.getWriter();w.write(data);w.close();return new TextDecoder().decode(await new Response(z.readable).arrayBuffer())}
+  p+=46+nl+el+cl}return null}
+async function parseXLSX(buf){const sh=await unzipEntry(buf,"xl/worksheets/sheet1.xml");if(!sh)throw new Error("Sheet pertama tidak ditemukan");const ss=await unzipEntry(buf,"xl/sharedStrings.xml"),P=new DOMParser(),S=[];
+ if(ss)P.parseFromString(ss,"application/xml").querySelectorAll("si").forEach(si=>S.push([...si.querySelectorAll("t")].map(t=>t.textContent).join("")));
+ const doc=P.parseFromString(sh,"application/xml"),R=[];const ci=r=>{const m=/^[A-Z]+/.exec(r||"");if(!m)return 0;let n=0;for(const ch of m[0])n=n*26+ch.charCodeAt(0)-64;return n-1};
+ doc.querySelectorAll("sheetData > row").forEach(r=>{const row=[];r.querySelectorAll(":scope > c").forEach(c=>{const t=c.getAttribute("t"),v=c.querySelector("v"),i=ci(c.getAttribute("r"));let val="";
+  if(t==="s")val=S[+(v?v.textContent:0)]||"";else if(t==="inlineStr")val=[...c.querySelectorAll("t")].map(x=>x.textContent).join("");else val=v?v.textContent:"";row[i]=val});
+  for(let i=0;i<row.length;i++)if(row[i]===undefined)row[i]="";if(row.some(x=>String(x).trim()!==""))R.push(row)});return R}
+function numId(v){if(typeof v==="number")return v;let t=String(v==null?"":v).trim();if(!t)return 0;t=t.replace(/rp\.?/i,"").replace(/[^\d.,-]/g,"");if(!t)return 0;
+ const hasC=t.includes(","),hasD=t.includes(".");if(hasC&&hasD){if(t.lastIndexOf(",")>t.lastIndexOf("."))t=t.replace(/\./g,"").replace(",",".");else t=t.replace(/,/g,"")}else if(hasC){t=/,\d{1,2}$/.test(t)?t.replace(",","."):t.replace(/,/g,"")}else if(hasD&&/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");const n=parseFloat(t);return isNaN(n)?NaN:n}
+let IMP=null;
+function impAnalisa(R){if(R.length<2)throw new Error("File kosong atau hanya berisi judul kolom");const head=R[0].map(normH),map={};
+ Object.keys(IMPA).forEach(k=>{const i=head.findIndex(h=>IMPA[k].includes(h));if(i>=0)map[k]=i});
+ if(map.kode===undefined||map.nama===undefined)throw new Error("Kolom Kode dan Nama barang wajib ada di baris pertama. Unduh template untuk contoh.");
+ const seen={},rows=[];
+ for(let r=1;r<R.length;r++){const x=R[r],g=k=>map[k]===undefined?"":String(x[map[k]]??"").trim(),o={baris:r+1,kode:g("kode").toUpperCase(),nama:g("nama"),kat:g("kat"),satuan:g("satuan")||"pcs",sup:g("sup"),sat2:g("sat2")},err=[];
+  ["hb","he","hg","min","awal","isi2","he2","hg2"].forEach(k=>{const n=map[k]===undefined?0:numId(x[map[k]]);if(isNaN(n)||n<0){err.push("Angka "+k+" tidak valid");o[k]=0}else o[k]=n});
+  if(!o.kode)err.push("Kode kosong");if(!o.nama)err.push("Nama kosong");if(o.kode&&seen[o.kode])err.push("Kode ganda dengan baris "+seen[o.kode]);else if(o.kode)seen[o.kode]=o.baris;
+  if(o.sat2&&!(o.isi2>1))err.push("Isi satuan besar harus lebih dari 1");if(!o.sat2){o.isi2=1;o.he2=0;o.hg2=0}
+  o.err=err;o.baru=!(D&&D.barang.some(b=>b.kode.toUpperCase()===o.kode));rows.push(o)}
+ return{map,rows}}
+function impRender(){const out=$("#imp-out");if(!IMP){out.innerHTML="";return}
+ const ok=IMP.rows.filter(r=>!r.err.length),bad=IMP.rows.length-ok.length,nb=ok.filter(r=>r.baru).length;
+ out.innerHTML=`<div class="rp-kpi"><div><span>Baris terbaca</span><b>${IMP.rows.length}</b></div><div><span>Barang baru</span><b>${nb}</b></div><div><span>Diperbarui</span><b>${ok.length-nb}</b></div><div><span>Bermasalah</span><b class="${bad?"neg":""}">${bad}</b></div></div>`+
+ `<p class="hint">Kolom terbaca: ${IMPC.filter(c=>IMP.map[c[0]]!==undefined).map(c=>c[1]).join(", ")}</p>`+
+ `<div class="tw"><table class="rt"><thead><tr><th>Baris</th><th>Kode</th><th>Nama</th><th class="r">Beli</th><th class="r">Eceran</th><th class="r">Stok awal</th><th>Status</th></tr></thead><tbody>${IMP.rows.slice(0,60).map(r=>`<tr><td>${r.baris}</td><td>${esc(r.kode)}</td><td>${esc(r.nama)}</td><td class="r">${rn(r.hb)}</td><td class="r">${rn(r.he)}</td><td class="r">${num(r.awal)}</td><td>${r.err.length?`<span class="bdg bad">${esc(r.err[0])}</span>`:r.baru?'<span class="bdg ok">Baru</span>':'<span class="bdg warn">Perbarui</span>'}</td></tr>`).join("")}</tbody></table></div>${IMP.rows.length>60?`<p class="hint">Menampilkan 60 baris pertama dari ${IMP.rows.length}.</p>`:""}`+
+ `<button class="btn" id="imp-go" type="button" style="margin-top:12px"${ok.length?"":" disabled"}>Impor ${ok.length} Barang${bad?" (lewati "+bad+" bermasalah)":""}</button>`;
+ $("#imp-go").onclick=impKirim}
+async function impKirim(){if(needData()||!IMP)return;const ok=IMP.rows.filter(r=>!r.err.length);if(!ok.length)return;const b=$("#imp-go");b.classList.add("load");let baru=0,ubah=0,gagal=[];
+ try{for(let i=0;i<ok.length;i+=200){const ch=ok.slice(i,i+200).map(r=>({baris:r.baris,kode:r.kode,nama:r.nama,kat:r.kat,satuan:r.satuan,hb:r.hb,he:r.he,hg:r.hg,min:r.min,awal:r.awal,sup:r.sup,sat2:r.sat2,isi2:r.isi2,he2:r.he2,hg2:r.hg2})),res=await api("impor_barang",{items:ch});baru+=res.baru;ubah+=res.ubah;gagal=gagal.concat(res.gagal||[])}
+  toast("Impor selesai: "+baru+" baru, "+ubah+" diperbarui"+(gagal.length?", "+gagal.length+" gagal":""),gagal.length?"warn":"ok");
+  IMP=null;$("#imp-out").innerHTML=(gagal.length?`<p class="hint">Baris gagal: ${gagal.slice(0,10).map(g=>"baris "+g.baris+" ("+esc(g.kode)+"): "+esc(g.error)).join("; ")}</p>`:"")+`<p class="info" style="font-weight:700">Selesai. ${baru} barang baru, ${ubah} diperbarui.</p>`;await refresh()}
+ catch(e){if(e.code==="auth")fail(e);else toast(e.server?"Gagal: "+msg(e):"Butuh internet untuk impor.","err")}finally{b.classList.remove("load")}}
+$("#imp-btn").onclick=()=>{if(needData())return;if(!(D&&D.owner))return toast("Impor hanya untuk pemilik","warn");const c=$("#imp-card");c.style.display=c.style.display==="none"?"block":"none"};
+$("#imp-pick").onclick=()=>$("#imp-file").click();
+$("#imp-tpl").onclick=()=>{const L=[IMPC.map(c=>c[1]).join(";"),"SMN-001;Semen Tiga Roda 50kg;Semen;sak;60000;68000;65000;10;40;PT Maju;;;;","CAT-001;Cat Tembok 5kg;Cat;kaleng;90000;110000;100000;5;12;CV Warna;dus;6;650000;600000"];
+ const bl=new Blob(["﻿"+L.join("\r\n")],{type:"text/csv"});unduhFile(bl,"Template-Impor-Barang.csv")};
+$("#imp-file").onchange=async function(){const f=this.files[0];this.value="";if(!f)return;const out=$("#imp-out");out.innerHTML='<p class="hint">Membaca file...</p>';
+ try{let R;if(/\.xlsx$/i.test(f.name)){if(typeof DecompressionStream==="undefined")throw new Error("Peramban ini belum bisa membaca .xlsx. Simpan file sebagai CSV lalu coba lagi.");R=await parseXLSX(await f.arrayBuffer())}else R=parseCSV(await f.text());
+  IMP=impAnalisa(R);impRender()}catch(e){IMP=null;out.innerHTML=`<p class="info" style="color:#ff6b70;font-weight:700">${esc(e.message||"File tidak bisa dibaca")}</p>`}};
+var AUL=null;
+function auRender(){if(!AUL)return;$("#au-out").innerHTML=AUL.length?tbl("audit",[["Waktu"],["Petugas"],["Tindakan"],["Rujukan","hm"],["Keterangan","hm"]],AUL.map(x=>({c:[esc(x.waktu),esc(x.petugas||"-"),`<b>${esc(x.aksi)}</b>`,esc(x.ref||"-"),esc(x.detail||"-")],v:[x.waktu,x.petugas,x.aksi,x.ref,x.detail]}))):tEmpty("Belum ada catatan pada periode ini.")}
+$("#au-go").onclick=async function(){if(needData())return;const v=$("#au-per").value,p=v==="all"?{}:{dari:tambah(today(),-(+v-1)),sampai:today()};this.classList.add("load");
+ try{const r=await api("audit",p);AUL=r.log;auRender()}
+ catch(e){if(e.code==="auth")fail(e);else toast(e.server?"Gagal: "+msg(e):"Butuh internet untuk melihat catatan.","err")}finally{this.classList.remove("load")}};
+/* ----- shift kasir dan PIN kasir (fase 3) ----- */
+var SH=null,SHT=0,SHL=null;
+const shErr=e=>{if(e&&e.server&&!e.code)toast(msg(e),"err");else if(e&&e.code==="auth")fail(e,true);else toast("Butuh internet untuk ini.","warn")};
+function shC(){try{return JSON.parse(localStorage.getItem("tbsh_"+SID)||"null")}catch(e){return null}}
+function shDraw(){const b=$("#sh-bar");if(!b)return;if(!SH||!K){b.style.display="none";return}b.style.display="block";const a=SH.aktif;
+ b.innerHTML=`<div class="stk">${a?`<div><b>Shift terbuka</b><small>Sejak ${esc(a.buka)} · Modal ${rp(a.modal)}</small></div><button class="btn sm" id="sh-tutup" type="button">Tutup Shift</button>`:`<div><b>Shift belum dibuka</b><small>Buka shift untuk mencatat modal dan selisih kas laci</small></div><button class="btn sm" id="sh-buka" type="button">Buka Shift</button>`}${pinOn()?'<button class="btn sm sec" id="sh-kunci" type="button">Kunci</button>':""}</div>`}
+async function shLoad(force){if(!SID||!K)return;if(!force&&Date.now()-SHT<60000){shDraw();return}
+ if(!navigator.onLine){SH=shC();shDraw();return}
+ try{SH=await api("shift_status");SHT=Date.now();try{localStorage.setItem("tbsh_"+SID,JSON.stringify(SH))}catch(e){}pinSync(SH.pin)}catch(e){SH=shC()}shDraw();pinUpd()}
+function shItems(s,h){const R=n=>"Rp"+Math.round(n).toLocaleString("id-ID"),it=[["Modal awal",R(s.modal)],["Penjualan tunai",R(h.tunai)]];
+ if(+h.dpKredit)it.push(["Uang muka kredit",R(h.dpKredit)]);if(+h.cicilan)it.push(["Cicilan piutang tunai",R(h.cicilan)]);
+ if(+h.returTunai)it.push(["Retur tunai","-"+R(h.returTunai)]);if(+h.biayaTunai)it.push(["Biaya tunai","-"+R(h.biayaTunai)]);if(+h.beliTunai)it.push(["Pembelian tunai","-"+R(h.beliTunai)]);
+ it.push(["UANG SEHARUSNYA",R(s.seharusnya),1],["Uang di laci",R(s.fisik)],["SELISIH",(s.selisih>=0?"+":"-")+R(Math.abs(s.selisih)),1]);return it}
+function cetakShift(s,h){const W=PRW(),bar="-".repeat(W),L=[],asc=x=>String(x).normalize("NFKD").replace(/[^\x20-\x7e]/g,""),ctr=x=>{x=asc(x).slice(0,W);return" ".repeat(Math.max(0,Math.floor((W-x.length)/2)))+x},lr=(a,b)=>{a=asc(a);b=asc(b);const sp=W-a.length-b.length;return sp>=1?a+" ".repeat(sp)+b:a.slice(0,Math.max(1,W-b.length-1))+" "+b};
+ L.push([ctr(TK().nama.toUpperCase()),1],[ctr("TUTUP SHIFT KASIR"),1],[ctr("Kasir: "+s.kasir),0],[ctr(s.buka+" - "+(s.tutup||"")),0],[bar,0]);
+ shItems(s,h).forEach(x=>L.push([lr(x[0],x[1]),x[2]?1:0]));L.push([bar,0]);if(s.catatan)L.push([asc("Catatan: "+s.catatan),0]);cetakLines(L)}
+function shHasil(r){const s=r.shift,h=r.hitung,it=shItems(s,h);
+ ask("Shift ditutup",it.map(x=>x[0]+": "+x[1]).join("\n"),[{t:"Cetak",f:()=>cetakShift(s,h)},{t:"Selesai",c:"sec"}])}
+document.addEventListener("click",async e=>{
+ if(e.target.closest("#sh-buka")){if(!navigator.onLine)return toast("Butuh internet untuk membuka shift.","warn");
+  ask("Buka Shift","Hitung uang tunai di laci sebelum mulai berjualan, lalu isi sebagai modal awal.",[{t:"Buka Shift",f:async v=>{try{SH=await api("shift_buka",{modal:Math.round(+v.modal||0)});SHT=Date.now();try{localStorage.setItem("tbsh_"+SID,JSON.stringify(SH))}catch(x){}shDraw();toast("Shift dibuka","ok")}catch(x){shErr(x)}}},{t:"Batal",c:"sec"}],[{id:"modal",l:"Modal awal laci (Rp)",t:"number"}]);return}
+ if(e.target.closest("#sh-tutup")){if(!navigator.onLine)return toast("Butuh internet untuk menutup shift.","warn");
+  if(Q.some(q=>!q.err)){await sync();if(Q.some(q=>!q.err))return toast("Masih ada transaksi belum terkirim. Tunggu terkirim dulu, baru tutup shift.","warn")}
+  ask("Tutup Shift","Hitung semua uang tunai di laci, lalu isi jumlahnya. Selisih dihitung otomatis setelah disimpan.",[{t:"Tutup Shift",chk:v=>{if(v.fisik===""||!(+v.fisik>=0)){toast("Isi uang tunai di laci","warn");return false}return true},f:async v=>{try{const r=await api("shift_tutup",{fisik:Math.round(+v.fisik),catatan:v.cat});SH={aktif:null,pin:SH&&SH.pin};try{localStorage.setItem("tbsh_"+SID,JSON.stringify(SH))}catch(x){}shDraw();shHasil(r)}catch(x){shErr(x)}}},{t:"Batal",c:"sec"}],[{id:"fisik",l:"Uang tunai di laci sekarang (Rp)",t:"number"},{id:"cat",l:"Catatan (opsional)",t:"text"}]);return}
+ if(e.target.closest("#sh-kunci"))kunci()});
+function shRender(){if(!SHL)return;$("#sh-out").innerHTML=SHL.length?tbl("shift",[["Kasir"],["Buka"],["Tutup","hm"],["Modal","n hm"],["Seharusnya","n hm"],["Di laci","n hm"],["Selisih","n"]],SHL.map(x=>({c:[`<b>${esc(x.kasir)}</b>`,esc(x.buka),esc(x.tutup||"masih terbuka"),rp(x.modal),x.tutup?rp(x.seharusnya):"-",x.tutup?rp(x.fisik):"-",x.tutup?`<b${x.selisih<0?' style="color:#ef4444"':""}>${(x.selisih>0?"+":"")+rp(x.selisih)}</b>`:"-"],v:[x.kasir,x.buka,x.tutup||"",+x.modal,+x.seharusnya||0,+x.fisik||0,+x.selisih||0]}))):tEmpty("Belum ada shift pada periode ini.")}
+$("#sh-go").onclick=async function(){if(needData())return;const v=$("#sh-per").value,p=v==="all"?{}:{dari:tambah(today(),-(+v-1)),sampai:today()};this.classList.add("load");
+ try{const r=await api("shift_daftar",p);SHL=r.shift;shRender()}catch(e){shErr(e)}finally{this.classList.remove("load")}};
+/* PIN */
+function pinOn(){try{return localStorage.getItem("tbpin_on_"+SID)==="1"}catch(e){return false}}
+function pinC(){try{return JSON.parse(localStorage.getItem("tbpin_c_"+SID)||"null")}catch(e){return null}}
+function pinSave(on,c){try{localStorage.setItem("tbpin_on_"+SID,on?"1":"0");if(c)localStorage.setItem("tbpin_c_"+SID,JSON.stringify(c));if(!on){localStorage.removeItem("tbpin_c_"+SID);localStorage.removeItem("tblk_"+SID)}}catch(e){}}
+function pinSync(ada){if(!!ada!==pinOn())pinSave(!!ada,null)}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function pinUpd(){const e=$("#pin-st");if(!e)return;const on=pinOn();e.textContent=on?"PIN aktif di akun ini. Layar kasir bisa dikunci dan hanya terbuka dengan PIN.":"Belum ada PIN. Atur PIN agar layar kasir bisa dikunci saat ditinggal. PIN hanya mengunci tampilan di perangkat ini.";
+ $("#pin-set").textContent=on?"Ganti PIN Saya":"Atur PIN Saya";$("#pin-lock").style.display=$("#pin-del").style.display=on?"":"none";$("#pin-auto").value=prG("kunci")||"0";shDraw()}
+$("#pin-auto").onchange=()=>prS("kunci",$("#pin-auto").value);
+function pinDialog(judul,teks,bila){ask(judul,teks,[{t:"Simpan PIN",chk:v=>{if(!/^\d{4,6}$/.test(v.p1)){toast("PIN harus 4 sampai 6 angka","warn");return false}if(v.p1!==v.p2){toast("Pengulangan PIN tidak sama","warn");return false}return true},f:bila},{t:"Batal",c:"sec"}],[{id:"p1",l:"PIN baru (4-6 angka)",t:"password"},{id:"p2",l:"Ulangi PIN",t:"password"}])}
+$("#pin-set").onclick=()=>{if(needData())return;pinDialog("Atur PIN Saya","PIN dipakai untuk membuka layar kasir yang terkunci.",async v=>{try{const r=await api("pin_set",{pin:v.p1});pinSave(true,{salt:r.salt,hash:r.hash});pinUpd();toast("PIN tersimpan","ok")}catch(e){shErr(e)}})};
+$("#pin-del").onclick=()=>ask("Hapus PIN?","Layar kasir tidak bisa dikunci lagi sampai PIN diatur kembali.",[{t:"Hapus PIN",c:"dng",f:async()=>{try{await api("pin_set",{hapus:true});pinSave(false);pinUpd();toast("PIN dihapus","ok")}catch(e){shErr(e)}}},{t:"Batal",c:"sec"}]);
+$("#pin-lock").onclick=()=>kunci();
+function pinAng(m){ask("PIN "+m.nama,"Atur atau hapus PIN kasir untuk anggota ini.",[{t:"Atur PIN Baru",f:()=>pinDialog("PIN "+m.nama,"PIN baru untuk "+m.nama+". Beritahu orangnya langsung.",async v=>{try{await api("pin_set",{user_id:m.user_id,pin:v.p1});toast("PIN tersimpan","ok");shLoad(true)}catch(e){shErr(e)}})},{t:"Hapus PIN",c:"dng",f:async()=>{try{await api("pin_set",{user_id:m.user_id,hapus:true});toast("PIN dihapus","ok");shLoad(true)}catch(e){shErr(e)}}},{t:"Tutup",c:"sec"}])}
+function kunci(){if(!pinOn()){toast("Atur PIN dulu di menu Akun.","warn");return false}try{localStorage.setItem("tblk_"+SID,"1")}catch(e){}
+ $("#lock").classList.add("show");$("#lock").setAttribute("aria-hidden","false");$("#lk-pin").value="";$("#lk-msg").textContent="";$("#lk-nama").textContent=TK().nama||"Tipo";setTimeout(()=>$("#lk-pin").focus(),60);return true}
+async function bukaKunci(){const pin=$("#lk-pin").value.trim(),mg=$("#lk-msg");if(!/^\d{4,6}$/.test(pin)){mg.textContent="Masukkan PIN 4 sampai 6 angka";return}
+ let ok=false;
+ if(navigator.onLine){try{const r=await api("pin_cek",{pin});if(r.ok){ok=true;if(r.kosong)pinSave(false);else if(r.salt)pinSave(true,{salt:r.salt,hash:r.hash})}else{mg.textContent=r.kunci?"Terlalu banyak salah. Coba lagi "+Math.ceil(r.kunci/60)+" menit lagi.":"PIN salah"+(r.sisa!=null?". Sisa percobaan "+r.sisa:"");$("#lk-pin").value="";return}}catch(e){if(e&&e.server&&!e.code){mg.textContent=msg(e);return}}}
+ if(!ok){const c=pinC();if(c&&await sha(c.salt+pin)===c.hash)ok=true;else{mg.textContent=c?"PIN salah":"Sambungkan internet untuk membuka dengan PIN";$("#lk-pin").value="";return}}
+ try{localStorage.removeItem("tblk_"+SID)}catch(e){}$("#lock").classList.remove("show");$("#lock").setAttribute("aria-hidden","true");idleReset()}
+$("#lk-go").onclick=bukaKunci;$("#lk-pin").onkeydown=e=>{if(e.key==="Enter")bukaKunci()};
+var IDLE=Date.now();function idleReset(){IDLE=Date.now()}
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,idleReset,{passive:true}));
+setInterval(()=>{const mnt=+(prG("kunci")||0);if(mnt&&K&&SID&&pinOn()&&!$("#lock").classList.contains("show")&&Date.now()-IDLE>mnt*60000)kunci()},5000);
+setTimeout(()=>{try{if(SID&&pinOn()&&localStorage.getItem("tblk_"+SID)==="1")kunci()}catch(e){}if(K)shLoad(true)},400);
+/* ----- dokumen grosir: surat jalan, penawaran, PO (fase 4) ----- */
+var DOKS=null;
+const dokTag=st=>st==="Selesai"||st==="Disetujui"?"AMAN":st==="Ditolak"||st==="Batal"?"BATAL":"TAGIH";
+const DOKCSS='<style>.ttd{display:flex;justify-content:space-around;margin-top:36px;gap:20px}.ttd div{text-align:center;flex:1}.ttd i{display:block;border-top:1px solid #000;margin-top:62px;padding-top:4px;font-style:normal}.tt td{border:0;padding:3px 8px}.tt{width:55%;margin-left:auto;margin-top:8px}</style>';
+function dokHead(x,judul,no,tgl,extra){const tk=TK();return `<div class="hd"><div><b class="tn">${esc(tk.nama)}</b>${tk.alamat?`<div>${esc(tk.alamat)}</div>`:""}${tk.telepon?`<div>Telp ${esc(tk.telepon)}</div>`:""}</div><div class="rg"><div>No. ${esc(no)}</div><div>Tanggal ${tglID(tgl)}</div>${extra||""}</div></div><h1>${judul}</h1>`}
+function cetakSJ(d){const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9).map(x=>({x,v:lineV(x)}));
+ const tb=`<table><thead><tr><th>No</th><th>Nama Barang</th><th class="r">Jumlah</th><th>Satuan</th></tr></thead><tbody>${it.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.x.nama)}</td><td class="r">${num(o.v.q)}</td><td>${esc(o.v.sat)}</td></tr>`).join("")}</tbody></table>`;
+ printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>Surat Jalan ${esc(d.no)}</title><style>${PRCSS}</style>${DOKCSS}</head><body>${dokHead(d,"SURAT JALAN",d.no,d.tgl)}<p class="sb">Kepada: <b>${esc(d.pihak||"Pembeli umum")}</b>${d.alamat?"<br>"+esc(d.alamat):""}${d.tel?"<br>Telp "+esc(d.tel):""}</p>${tb}<p>Barang di atas telah diterima dalam keadaan baik dan jumlah sesuai.</p><div class="ttd"><div><i>Pengirim</i></div><div><i>Penerima</i></div><div><i>Hormat kami</i></div></div></body></html>`);
+ toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
+function dokOpts(m){m=m||{};return{nRp:m.nd&&m.nd.mode==="rp"?+m.nd.v:0,nPct:m.nd&&m.nd.mode==="pct"?+m.nd.v:0,ppn:!!m.ppn&&(+TK().ppn>0),ongkir:+m.ongkir||0}}
+function dokBaris(x){if(x.jenis==="PN"){const H=hitungJual(x.items,dokOpts(x.meta)),sn=H.L.reduce((a,l)=>a+l.net,0),dn=H.dis-H.L.reduce((a,l)=>a+l.dsc,0);
+  return{rows:H.L.map(l=>[l.x.nama,num(l.x.jumlah),l.x.sat||l.x.satuan,rp(l.x.harga),l.dsc>0?rp(l.dsc):"-",rp(l.net)]),tot:[["Subtotal",rp(sn)],...(dn>0?[["Diskon",rp(dn)]]:[]),...(H.ppn>0?[["PPN "+pctS(H.ppnP),rp(H.ppn)]]:[]),...(H.ongkir>0?[["Ongkos kirim",rp(H.ongkir)]]:[]),["TOTAL",rp(H.total)]],total:H.total}}
+ const rows=x.items.map(i=>[i.nama,num(i.jumlah),i.satuan,rp(i.harga),"-",rp(Math.round(i.jumlah*i.harga))]),t=x.items.reduce((a,i)=>a+Math.round(i.jumlah*i.harga),0);return{rows,tot:[["TOTAL",rp(t)]],total:t}}
+function cetakDok(x){const PN=x.jenis==="PN",B=dokBaris(x),jd=PN?"PENAWARAN HARGA":"PURCHASE ORDER";
+ const tb=`<table><thead><tr><th>No</th><th>Nama Barang</th><th class="r">Jumlah</th><th>Satuan</th><th class="r">Harga</th>${PN?'<th class="r">Diskon</th>':""}<th class="r">Jumlah (Rp)</th></tr></thead><tbody>${B.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td>${esc(r[2])}</td><td class="r">${r[3]}</td>${PN?`<td class="r">${r[4]}</td>`:""}<td class="r">${r[5]}</td></tr>`).join("")}</tbody></table>`;
+ printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>${jd} ${esc(x.no)}</title><style>${PRCSS}</style>${DOKCSS}</head><body>${dokHead(x,jd,x.no,x.tgl,x.berlaku?`<div>Berlaku s/d ${tglID(x.berlaku)}</div>`:"")}<p class="sb">${PN?"Kepada":"Kepada Yth. Supplier"}: <b>${esc(x.pihak||"-")}</b></p>${tb}<table class="tt"><tbody>${B.tot.map((t,i)=>`<tr><td>${t[0]}</td><td class="r"><b>${t[1]}</b></td></tr>`).join("")}</tbody></table>${x.catatan?`<p>Catatan: ${esc(x.catatan)}</p>`:""}${PN?`<p>Harga dapat berubah setelah masa berlaku berakhir.</p>`:""}<div class="ttd"><div><i>${PN?"Hormat kami":"Dibuat oleh"}</i></div><div><i>${PN?"Disetujui pelanggan":"Disetujui supplier"}</i></div></div></body></html>`);
+ toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
+function dokTeks(x){const PN=x.jenis==="PN",B=dokBaris(x),tk=TK();return [tk.nama.toUpperCase(),(PN?"PENAWARAN ":"PO ")+x.no,"Tanggal: "+tglID(x.tgl),...(x.berlaku?["Berlaku s/d: "+tglID(x.berlaku)]:[]),(PN?"Kepada: ":"Supplier: ")+(x.pihak||"-"),"-----",...B.rows.map(r=>r[0]+"\n  "+r[1]+" "+r[2]+" x "+r[3]+" = "+r[5]),"-----",...B.tot.map(t=>t[0]+": "+t[1]),...(x.catatan?["Catatan: "+x.catatan]:[]),"Terima kasih."].join("\n")}
+async function dokSimpanPN(cat){if(needData())return;if(!J.length)return toast("Keranjang kosong","warn");if(!navigator.onLine)return toast("Butuh internet untuk menyimpan penawaran.","warn");
+ const nm=$("#j-pel").value.trim(),H=hitungJual(J,jOpts());
+ const meta={nd:JD.v>0?{mode:JD.mode,v:+JD.v}:null,ppn:!!(JPPN&&+TK().ppn>0),ongkir:jOngkir(),alamat:$("#j-alm").value.trim(),tel:$("#j-tel").value.trim()};
+ try{const r=await api("dok_simpan",{jenis:"PN",tgl:today(),pihak:nm,items:J.map(x=>({kode:x.kode,nama:x.nama,satuan:x.satuan,jumlah:x.jumlah,jenis:x.jenis,harga:x.harga,sat:x.sat||"",diskon:+x.diskon||0})),meta,total:H.total,catatan:cat||"",berlaku:tambah(today(),14)});
+  J=[];jDiscReset();jAntarReset();$("#j-pel").value=$("#j-alm").value=$("#j-tel").value="";jDet();closeCo();renderCart();toast("Penawaran "+r.dok.no+" tersimpan","ok");dokKelola(r.dok)}catch(e){shErr(e)}}
+$("#b-po").onclick=async()=>{if(needData())return;if(!BL.length)return toast("Pilih barang dulu","warn");if(!navigator.onLine)return toast("Butuh internet untuk menyimpan PO.","warn");
+ const sup=$("#z-sup").value.trim();if(!sup)return bad("#z-sup","Isi nama supplier untuk PO");
+ try{const r=await api("dok_simpan",{jenis:"PO",tgl:today(),pihak:sup,items:BL.map(x=>({kode:x.kode,nama:x.nama,satuan:x.satuan,jumlah:x.jumlah,harga:x.harga})),meta:{},total:BL.reduce((a,x)=>a+Math.round(x.jumlah*x.harga),0)});
+  BL=[];$("#z-sup").value="";closeCob();renderCartB();toast("PO "+r.dok.no+" tersimpan","ok");dokKelola(r.dok)}catch(e){shErr(e)}};
+async function dokLoad(){if(!K)return;if(!navigator.onLine){$("#dok-l").innerHTML=tEmpty("Butuh internet untuk melihat dokumen.");return}
+ try{const r=await api("dok_daftar",{jenis:$("#dok-j").value});DOKS=r.dok;dokRender()}catch(e){shErr(e)}}
+function dokRender(){if(!DOKS)return;$("#dok-l").innerHTML=DOKS.length?tbl("dok",[["No / Pihak"],["Tanggal","hm"],["Jenis","hm"],["Total","n"],["Status"],["Aksi","ac",false]],DOKS.map(x=>({c:[`<b>${esc(x.no)}</b><small>${esc(x.pihak||"-")}</small>`,esc(tglID(x.tgl)),x.jenis==="PN"?"Penawaran":"PO",rp(x.total),`<span class="tag ${dokTag(x.status)}">${esc(x.status)}</span>`,`<button class="btn sm" data-dk="${esc(x.no)}">Kelola</button>`],v:[x.no,x.tgl,x.jenis,+x.total||0,x.status,""]}))):tEmpty("Belum ada dokumen.")}
+$("#dok-go").onclick=dokLoad;$("#dok-j").onchange=dokLoad;
+document.addEventListener("click",e=>{const t=e.target.closest("[data-dk]");if(!t||!DOKS)return;const x=DOKS.find(y=>y.no===t.dataset.dk);if(x)dokKelola(x)});
+function dokKelola(x){if(!DOKS||!DOKS.find(y=>y.no===x.no)){DOKS=[x].concat(DOKS||[])}const PN=x.jenis==="PN",own=!!(D&&D.owner),bs=[];
+ bs.push({t:"Cetak / Simpan PDF",f:()=>cetakDok(x)});
+ bs.push({t:"Kirim lewat WhatsApp",c:"sec",f:()=>{const c=PN?pel(x.pihak):(D.bel&&D.bel.supplier||[]).find(y=>String(y.nama).toLowerCase()===String(x.pihak).toLowerCase());waBuka((c&&c.tel)||(x.meta&&x.meta.tel)||"",dokTeks(x))}});
+ bs.push({t:PN?"Buka di Kasir (jadikan nota)":"Buka di Pembelian (terima barang)",c:"sec",f:()=>dokMuat(x)});
+ bs.push({t:"Ubah Status",c:"sec",f:()=>dokStatus(x)});
+ if(own||x.status==="Draft")bs.push({t:"Hapus",c:"dng",f:()=>ask("Hapus "+x.no+"?","Dokumen dihapus permanen.",[{t:"Ya, Hapus",c:"dng",f:async()=>{try{await api("dok_hapus",{no:x.no});toast("Dokumen dihapus","ok");dokLoad()}catch(e){shErr(e)}}},{t:"Batal",c:"sec"}])});
+ bs.push({t:"Tutup",c:"sec"});ask((PN?"Penawaran ":"PO ")+x.no,(x.pihak||"-")+"\n"+rp(x.total)+" · "+x.status,bs)}
+function dokStatus(x){const o=x.jenis==="PN"?["Draft","Terkirim","Disetujui","Ditolak","Selesai"]:["Draft","Terkirim","Selesai","Batal"];
+ ask("Status "+x.no,"Pilih status dokumen.",[{t:"Simpan",f:async v=>{try{await api("dok_status",{no:x.no,status:v.st});toast("Status disimpan","ok");dokLoad()}catch(e){shErr(e)}}},{t:"Batal",c:"sec"}],[{id:"st",l:"Status",o}]);$("#mf-st").value=x.status}
+function dokMuat(x){const go=()=>{
+  if(x.jenis==="PN"){const m=x.meta||{},ada=x.items.filter(i=>find(i.kode)),hil=x.items.length-ada.length;
+   J=ada.map(i=>({kode:i.kode,nama:i.nama,satuan:i.satuan,jumlah:+i.jumlah,jenis:i.jenis||"Eceran",harga:+i.harga||0,sat:i.sat||"",diskon:+i.diskon||0}));
+   jDiscReset();if(m.nd&&+m.nd.v>0){JD={mode:m.nd.mode,v:+m.nd.v};$("#j-dn").value=m.nd.v;$$("#j-dseg button").forEach((b,i)=>b.classList.toggle("on",i===(m.nd.mode==="pct"?1:0)))}
+   if(m.ppn&&+TK().ppn>0){JPPN=true;$$("#j-pseg button").forEach((b,i)=>b.classList.toggle("on",i===1))}
+   $("#j-pel").value=x.pihak||"";$("#j-alm").value=m.alamat||"";$("#j-tel").value=m.tel||"";jDet();setTab("jual");$$("#jv-seg button")[0].click();renderCart();
+   toast(hil?hil+" barang sudah tidak ada di Data Barang. Sisanya dimuat ke keranjang.":"Penawaran dimuat ke keranjang. Periksa lalu tekan Bayar.",hil?"warn":"ok");
+   api("dok_status",{no:x.no,status:"Disetujui"}).then(dokLoad).catch(()=>{})}
+  else{const ada=x.items.filter(i=>find(i.kode)),hil=x.items.length-ada.length;BL=ada.map(i=>({kode:i.kode,nama:i.nama,satuan:i.satuan,jumlah:+i.jumlah,harga:+i.harga||0}));$("#z-sup").value=x.pihak||"";setTab("beli");renderCartB();
+   toast(hil?hil+" barang sudah tidak ada di Data Barang. Sisanya dimuat ke keranjang beli.":"PO dimuat ke keranjang pembelian. Periksa lalu simpan pembelian saat barang datang.",hil?"warn":"ok")}};
+ if((x.jenis==="PN"&&J.length)||(x.jenis==="PO"&&BL.length))ask("Ganti isi keranjang?","Keranjang saat ini berisi barang. Isinya akan diganti dengan isi dokumen ini.",[{t:"Ya, Ganti",c:"dng",f:go},{t:"Batal",c:"sec"}]);else go()}
 /* ----- retur, kirim nota, tagih lewat WhatsApp ----- */
 const waNo=t=>{let d=String(t||"").replace(/\D/g,"");if(d.startsWith("0"))d="62"+d.slice(1);else if(d.startsWith("8"))d="62"+d;return d};
 function waBuka(tel,teks){window.open("https://wa.me/"+waNo(tel)+"?text="+encodeURIComponent(teks),"_blank")}
@@ -1335,11 +1540,13 @@ async function ambilDetail(btn,jenis,no){
  if(!navigator.onLine){toast("Butuh internet untuk membuka rincian nota","warn");return null}
  if(busy||syncing)return null;busy=true;btn.classList.add("load");
  try{return await api("detailnota",{jenis,no})}catch(e){fail(e,true);return null}finally{busy=false;btn.classList.remove("load")}}
+const lineV=x=>{let q=x.q,sat=x.satuan,h=x.harga;if(x.sat&&x.isi>1&&Math.abs(q/x.isi-Math.round(q/x.isi))<1e-6){q=Math.round(q/x.isi);sat=x.sat;h=x.harga*x.isi}return{q,sat,h}};
+const ppnD=(d,sub)=>Math.round(sub*((+d.ppnPersen)||0)/100);
 function teksNota(d){
- const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),tot=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0)+(+d.ongkir||0);
+ const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),sub=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0),pp=ppnD(d,sub),tot=sub+pp+(+d.ongkir||0);
  const tk=TK(),L=[tk.nama.toUpperCase(),...(tk.alamat?[tk.alamat]:[]),...(tk.telepon?["Telp "+tk.telepon]:[]),"Nota: "+d.no,"Tanggal: "+d.tgl,"Pelanggan: "+(d.pihak||"Pembeli umum"),...(d.alamat?["Alamat: "+d.alamat]:[]),"-----"];
- it.forEach(x=>{L.push(x.nama);L.push("  "+num(x.q)+" "+x.satuan+" x "+rp(x.harga)+" = "+rp(Math.round(x.q*x.harga)))});
- L.push("-----",...(d.ongkir>0?["Ongkos kirim: "+rp(d.ongkir)]:[]),"Total: "+rp(tot));
+ it.forEach(x=>{const v=lineV(x);L.push(x.nama);L.push("  "+num(v.q)+" "+v.sat+" x "+rp(v.h)+" = "+rp(Math.round(x.q*x.harga)))});
+ L.push("-----",...(d.diskon>0?["Hemat (diskon): "+rp(d.diskon)]:[]),...(pp>0?["PPN "+pctS(d.ppnPersen)+": "+rp(pp)]:[]),...(d.ongkir>0?["Ongkos kirim: "+rp(d.ongkir)]:[]),"Total: "+rp(tot));
  if(d.sisa>0.5){L.push("Sudah dibayar: "+rp(Math.max(0,tot-d.sisa)),"Sisa tagihan: "+rp(d.sisa));if(d.tempo)L.push("Jatuh tempo: "+d.tempo)}
  if(d.metode==="Transfer"&&rekOk())L.push("","Transfer ke: "+tk.bank+" "+tk.norek,"a.n. "+tk.atasnama);
  L.push("Terima kasih.");return L.join("\n")}
@@ -1350,8 +1557,8 @@ const cutN=(t,w,f)=>{const c=document.createElement("canvas").getContext("2d");c
 const W0=640;
 const wrapN=(t,w,f,m)=>{const c=document.createElement("canvas").getContext("2d");c.font=f;const out=[];let cur="";String(t||"").split(/\s+/).filter(Boolean).forEach(wd=>{const nx=cur?cur+" "+wd:wd;if(c.measureText(nx).width<=w||!cur)cur=nx;else{out.push(cur);cur=wd}});if(cur)out.push(cur);if(out.length>m){const r=out.slice(0,m);while(c.measureText(r[m-1]+"…").width>w&&r[m-1].length>3)r[m-1]=r[m-1].slice(0,-1);r[m-1]+="…";return r}return out};
 function gambarNota(d){
- const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),tot=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0)+(+d.ongkir||0),sisa=d.sisa>0.5?d.sisa:0,tf=d.metode==="Transfer"&&rekOk(),tk=TK(),ex=(tk.alamat||tk.telepon)?30:0,ad=d.alamat?wrapN(d.alamat,W0-32-176,"700 18px system-ui",2):[],al=ad.length*28,ini=((tk.nama.match(/[A-Za-z0-9]+/g)||["T"]).filter(w=>!/^(tb|toko|ud|cv|pt)$/i.test(w)).slice(0,2).map(w=>w[0]).join("")||tk.nama[0]||"T").toUpperCase();
- const W=W0,P=32,rowH=54,H=ex+al+340+(d.ongkir>0?30:0)+it.length*rowH+28+36+(sisa?60+(d.tempo?30:0):0)+(tf?122:16)+40,sc=2,c=document.createElement("canvas");c.width=W*sc;c.height=H*sc;
+ const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),sub=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0),pp=ppnD(d,sub),tot=sub+pp+(+d.ongkir||0),sisa=d.sisa>0.5?d.sisa:0,tf=d.metode==="Transfer"&&rekOk(),tk=TK(),ex=(tk.alamat||tk.telepon)?30:0,ad=d.alamat?wrapN(d.alamat,W0-32-176,"700 18px system-ui",2):[],al=ad.length*28,ini=((tk.nama.match(/[A-Za-z0-9]+/g)||["T"]).filter(w=>!/^(tb|toko|ud|cv|pt)$/i.test(w)).slice(0,2).map(w=>w[0]).join("")||tk.nama[0]||"T").toUpperCase();
+ const W=W0,P=32,rowH=54,H=ex+al+340+(d.ongkir>0?30:0)+(d.diskon>0?30:0)+(pp>0?30:0)+it.length*rowH+28+36+(sisa?60+(d.tempo?30:0):0)+(tf?122:16)+40,sc=2,c=document.createElement("canvas");c.width=W*sc;c.height=H*sc;
  const x=c.getContext("2d");x.scale(sc,sc);const F="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
  x.fillStyle="#fff";x.fillRect(0,0,W,H);
  x.fillStyle="#1b7f3b";x.fillRect(0,0,W,110+ex);
@@ -1366,10 +1573,10 @@ function gambarNota(d){
  const cut=(t,w)=>{while(x.measureText(t).width>w&&t.length>3)t=t.slice(0,-2);return t};
  it.forEach(v=>{x.fillStyle="#1d2b22";x.font="700 18px "+F;x.fillText(cut(v.nama,W-2*P-200),P+10,y+24);
   x.textAlign="right";x.font="700 18px "+F;x.fillText(rp(Math.round(v.q*v.harga)),W-P-10,y+24);x.textAlign="left";
-  x.fillStyle="#5b6b62";x.font="500 15px "+F;x.fillText(num(v.q)+" "+v.satuan+" x "+rp(v.harga),P+10,y+45);
+  x.fillStyle="#5b6b62";x.font="500 15px "+F;{const w=lineV(v);x.fillText(num(w.q)+" "+w.sat+" x "+rp(w.h),P+10,y+45)}
   y+=rowH;x.strokeStyle="#dbe5de";x.lineWidth=1;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke()});
  y+=14;const bar=(k,v,bold,col)=>{x.fillStyle=col||"#1d2b22";x.font=(bold?"800 22px ":"600 18px ")+F;x.textAlign="left";x.fillText(k,P+10,y);x.textAlign="right";x.fillText(v,W-P-10,y);x.textAlign="left";y+=bold?36:30};
- y+=14;if(d.ongkir>0)bar("Ongkos kirim",rp(d.ongkir));bar("TOTAL",rp(tot),true);
+ y+=14;if(d.diskon>0)bar("Hemat (diskon)",rp(d.diskon),false,"#1b7f3b");if(pp>0)bar("PPN "+pctS(d.ppnPersen),rp(pp));if(d.ongkir>0)bar("Ongkos kirim",rp(d.ongkir));bar("TOTAL",rp(tot),true);
  if(sisa){bar("Sudah dibayar",rp(Math.max(0,tot-sisa)));bar("Sisa tagihan",rp(sisa),false,"#b3261e");if(d.tempo)bar("Jatuh tempo",d.tempo)}
  y+=6;
  if(tf){x.fillStyle="#e8f3ec";x.fillRect(P,y,W-2*P,86);x.fillStyle="#5b6b62";x.font="600 16px "+F;x.textAlign="left";x.fillText("Pembayaran transfer ke:",P+16,y+28);
@@ -1384,7 +1591,7 @@ async function kirimGambar(d,aksi){
  const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
  toast("Gambar nota tersimpan di perangkat. Kirim lewat WhatsApp dari galeri.","ok")}
 function kirimNota(d){const teks=teksNota(d);
- ask("Kirim nota","Gambar nota siap dikirim sebagai foto (JPG).",[{t:"Kirim Gambar Nota (WhatsApp)",f:()=>kirimGambar(d,"bagi")},{t:"Simpan Gambar JPG",c:"sec",f:()=>kirimGambar(d,"simpan")},{t:"Kirim Teks ke WhatsApp",c:"sec",f:()=>waBuka(d.tel,teks)},{t:"Cetak Struk",c:"sec",f:()=>cetakStruk(d)},
+ ask("Kirim nota","Gambar nota siap dikirim sebagai foto (JPG).",[{t:"Kirim Gambar Nota (WhatsApp)",f:()=>kirimGambar(d,"bagi")},{t:"Simpan Gambar JPG",c:"sec",f:()=>kirimGambar(d,"simpan")},{t:"Kirim Teks ke WhatsApp",c:"sec",f:()=>waBuka(d.tel,teks)},{t:"Cetak Struk",c:"sec",f:()=>cetakStruk(d)},{t:"Surat Jalan (Cetak/PDF)",c:"sec",f:()=>cetakSJ(d)},
   {t:"Salin teks",c:"sec",f:async()=>{try{await navigator.clipboard.writeText(teks);toast("Nota disalin","ok")}catch(e){toast("Tidak bisa menyalin di perangkat ini","warn")}}},
   ...(navigator.share?[{t:"Bagikan ke aplikasi lain",c:"sec",f:()=>navigator.share({text:teks}).catch(()=>{})}]:[]),{t:"Tutup",c:"sec"}]);
  gambarNota(d).then(bl=>{const u=URL.createObjectURL(bl);$("#md-f").innerHTML=`<img src="${u}" alt="Pratinjau nota" style="width:100%;border:1.5px solid var(--bd);border-radius:12px">`})}
@@ -1409,9 +1616,9 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
 let tkSig="";
 function renderToko(){const c=$("#tk-card"),own=!!(D&&D.owner);c.style.display=own?"block":"none";if(!own)return;
  const t=TK(),sig=JSON.stringify(t);if(sig===tkSig)return;tkSig=sig;
- ["nama","tagline","alamat","telepon","bank","norek","atasnama","qris"].forEach(k=>{$("#tk-"+k).value=t[k]||""});tkQst()}
+ ["nama","tagline","alamat","telepon","bank","norek","atasnama","qris","ppn"].forEach(k=>{$("#tk-"+k).value=t[k]||""});tkQst()}
 $("#tk-simpan").onclick=async function(){if(needData())return;const p={};
- ["nama","tagline","alamat","telepon","bank","norek","atasnama","qris"].forEach(k=>p[k]=$("#tk-"+k).value.trim());
+ ["nama","tagline","alamat","telepon","bank","norek","atasnama","qris","ppn"].forEach(k=>p[k]=$("#tk-"+k).value.trim());
  if(!p.nama)return bad("#tk-nama","Nama toko wajib diisi");if(p.qris&&!qrisOk(p.qris))return bad("#tk-qris","Kode QRIS tidak valid. Pastikan isinya lengkap.");
  if(await online_(this,()=>api("toko",p),"Data toko tersimpan"))done(this,"Tersimpan")};
 const SCN_IDS=[];
@@ -1442,12 +1649,12 @@ function strukLines(d,W){W=W||PRW();const tk=TK(),L=[],asc=s=>String(s).normaliz
  const lr=(a,b)=>{a=asc(a);b=asc(b);const sp=W-a.length-b.length;return sp>=1?a+" ".repeat(sp)+b:a.slice(0,Math.max(1,W-b.length-1))+" "+b};
  const wrap=s=>{s=asc(s);const r=[];while(s.length>W){r.push(s.slice(0,W));s=s.slice(W)}r.push(s);return r};
  const R=n=>"Rp"+Math.round(n).toLocaleString("id-ID"),bar="-".repeat(W);
- const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),tot=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0)+(+d.ongkir||0);
+ const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),sub=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0),pp=ppnD(d,sub),tot=sub+pp+(+d.ongkir||0);
  wrap(tk.nama.toUpperCase()).forEach(s=>line(ctr(s),1));
  if(tk.tagline)line(ctr(tk.tagline));if(tk.alamat)wrap(tk.alamat).forEach(s=>line(ctr(s)));if(tk.telepon)line(ctr("Telp "+tk.telepon));
  line(bar);line("No   : "+d.no);line("Tgl  : "+d.tgl);line("Plg  : "+(d.pihak||"Pembeli umum"));if(d.alamat)wrap("Alm  : "+d.alamat).forEach(s=>line(s));line(bar);
- it.forEach(x=>{wrap(x.nama).forEach(s=>line(s));line(lr(num(x.q)+" "+x.satuan+" x "+R(x.harga),R(Math.round(x.q*x.harga))))});
- line(bar);if(d.ongkir>0)line(lr("Ongkos kirim",R(d.ongkir)));line(lr("TOTAL",R(tot)),1);
+ it.forEach(x=>{const v=lineV(x);wrap(x.nama).forEach(s=>line(s));line(lr(num(v.q)+" "+v.sat+" x "+R(v.h),R(Math.round(x.q*x.harga))))});
+ line(bar);if(d.diskon>0)line(lr("Hemat (diskon)",R(d.diskon)));if(pp>0)line(lr("PPN "+pctS(d.ppnPersen),R(pp)));if(d.ongkir>0)line(lr("Ongkos kirim",R(d.ongkir)));line(lr("TOTAL",R(tot)),1);
  if(d.sisa>0.5){line(lr("Dibayar",R(Math.max(0,tot-d.sisa))));line(lr("Sisa",R(d.sisa)));if(d.tempo)line(lr("Jatuh tempo",d.tempo))}
  else if(d.metode){line(lr("Bayar",d.metode));if(d.cash>0&&d.cash>=tot){line(lr("Tunai",R(d.cash)));line(lr("Kembali",R(d.cash-tot)))}}
  if(d.metode==="Transfer"&&rekOk()){line(bar);line("Transfer ke:");line(tk.bank+" "+tk.norek);line("a.n. "+tk.atasnama)}
@@ -1466,21 +1673,41 @@ async function btSambung(interaktif){if(btChar&&btDev&&btDev.gatt.connected)retu
  for(const s of ss){const cs=await s.getCharacteristics();for(const c of cs)if(c.properties.write||c.properties.writeWithoutResponse){btChar=c;prUpd();return c}}
  throw new Error("Printer tidak dikenali")}
 function cetakStruk(d){return cetakLines(strukLines(d))}
-async function cetakLines(L){
+var usbDev=null,usbEp=0;
+async function usbSambung(interaktif){if(usbDev&&usbDev.opened&&usbEp)return;
+ if(!usbDev){const l=await navigator.usb.getDevices(),vid=+prG("uvid"),pid=+prG("upid");usbDev=l.find(d=>d.vendorId===vid&&d.productId===pid)||null;
+  if(!usbDev){if(!interaktif)throw new Error("Printer USB belum dipasangkan");usbDev=await navigator.usb.requestDevice({filters:[]});prS("uvid",usbDev.vendorId);prS("upid",usbDev.productId);prS("unama",usbDev.productName||"Printer USB")}}
+ if(!usbDev.opened)await usbDev.open();
+ if(!usbDev.configuration)await usbDev.selectConfiguration(1);
+ let f=null;for(const pass of [7,0]){for(const i of usbDev.configuration.interfaces){for(const a of i.alternates){if(pass&&a.interfaceClass!==pass)continue;const e=a.endpoints.find(x=>x.direction==="out");if(e&&!f)f={i:i.interfaceNumber,alt:a.alternateSetting,e:e.endpointNumber}}}if(f)break}
+ if(!f)throw new Error("Jalur cetak USB tidak ditemukan");
+ try{await usbDev.claimInterface(f.i)}catch(e){if(!/claimed/i.test(String(e&&e.message)))throw e}
+ if(f.alt)await usbDev.selectAlternateInterface(f.i,f.alt);usbEp=f.e;prUpd()}
+function PRM(){const m=prG("mode");if(m==="usb"&&navigator.usb)return"usb";if(m==="bt"&&navigator.bluetooth)return"bt";if(m==="browser")return"browser";return navigator.bluetooth?"bt":navigator.usb?"usb":"browser"}
+async function cetakLines(L){const m=PRM();
+ if(m==="browser")return cetakBrowserL(L);
+ if(m==="usb"){try{await usbSambung(true);const b=linesBytes(L);for(let i=0;i<b.length;i+=512)await usbDev.transferOut(usbEp,b.slice(i,i+512));toast("Struk dikirim ke printer","ok")}
+  catch(e){usbEp=0;if(e&&e.name==="NotFoundError")return;toast("Gagal mencetak: "+(e&&e.message||"printer tidak terhubung")+". Pastikan printer USB menyala dan terpasang.","err")}return}
+ return cetakBT(L)}
+async function cetakBT(L){
  if(!navigator.bluetooth)return cetakBrowserL(L);
  try{const c=await btSambung(true),b=linesBytes(L);
   for(let i=0;i<b.length;i+=100){const part=b.slice(i,i+100);if(c.properties.writeWithoutResponse)await c.writeValueWithoutResponse(part);else await c.writeValue(part);await new Promise(r=>setTimeout(r,30))}
   toast("Struk dikirim ke printer","ok")}
  catch(e){btChar=null;if(e&&e.name==="NotFoundError")return;toast("Gagal mencetak: "+(e&&e.message||"printer tidak terhubung")+". Pastikan printer menyala dan dekat.","err")}}
-function prUpd(){const e=$("#pr-st");if(!e)return;$("#pr-w").value=String(PRW());$("#pr-auto").value=PRA()?"1":"0";
- if(!navigator.bluetooth){e.textContent="Browser ini tidak mendukung Bluetooth langsung (iPhone/Safari). Struk dicetak lewat dialog cetak (AirPrint atau simpan PDF). Di Android gunakan Chrome untuk printer Bluetooth.";$("#pr-conn").style.display=$("#pr-forget").style.display="none";return}
- const nm=prG("nama");e.textContent=btChar&&btDev&&btDev.gatt.connected?"Terhubung: "+(nm||"Printer"):nm?"Tersimpan: "+nm+" (tersambung otomatis saat mencetak atau aplikasi dibuka)":"Belum ada printer. Nyalakan printer lalu tekan Hubungkan Printer.";
+function prUpd(){const e=$("#pr-st");if(!e)return;$("#pr-w").value=String(PRW());$("#pr-auto").value=PRA()?"1":"0";const m=PRM();$("#pr-mode").value=m;
+ if(m==="browser"){e.textContent="Struk dicetak lewat dialog cetak browser (AirPrint, printer komputer, atau simpan PDF). Untuk printer thermal langsung, pilih Bluetooth atau USB di Chrome atau Edge."+(navigator.bluetooth||navigator.usb?"":" Browser ini belum mendukungnya.");$("#pr-conn").style.display=$("#pr-forget").style.display="none";return}
+ $("#pr-conn").style.display="";const nm=prG(m==="usb"?"unama":"nama");
+ if(m==="usb")e.textContent=usbEp&&usbDev&&usbDev.opened?"Terhubung: "+(nm||"Printer USB"):nm?"Tersimpan: "+nm+" (tersambung otomatis saat mencetak)":"Belum ada printer USB. Colok printer, lalu tekan Hubungkan Printer. Di Windows, printer mungkin perlu driver WinUSB.";
+ else e.textContent=btChar&&btDev&&btDev.gatt.connected?"Terhubung: "+(nm||"Printer"):nm?"Tersimpan: "+nm+" (tersambung otomatis saat mencetak atau aplikasi dibuka)":"Belum ada printer. Nyalakan printer lalu tekan Hubungkan Printer.";
  $("#pr-conn").textContent=nm?"Ganti Printer":"Hubungkan Printer";$("#pr-forget").style.display=nm?"":"none"}
+$("#pr-mode").onchange=()=>{prS("mode",$("#pr-mode").value);prUpd()};
+if(navigator.usb)navigator.usb.addEventListener("disconnect",()=>{usbEp=0;usbDev=null;prUpd()});
 $("#pr-w").onchange=()=>prS("w",$("#pr-w").value);$("#pr-auto").onchange=()=>prS("auto",$("#pr-auto").value);
-$("#pr-conn").onclick=async()=>{btDev=null;btChar=null;prS("id","");prS("nama","");try{await btSambung(true);toast("Printer terhubung","ok")}catch(e){if(!(e&&e.name==="NotFoundError"))toast("Gagal menghubungkan: "+(e&&e.message||""),"err")}prUpd()};
-$("#pr-forget").onclick=()=>{btDev=null;btChar=null;prS("id","");prS("nama","");prUpd();toast("Printer dilepas","ok")};
+$("#pr-conn").onclick=async()=>{if(PRM()==="usb"){usbDev=null;usbEp=0;prS("uvid","");prS("upid","");prS("unama","");try{await usbSambung(true);toast("Printer terhubung","ok")}catch(e){if(!(e&&e.name==="NotFoundError"))toast("Gagal menghubungkan: "+(e&&e.message||""),"err")}prUpd();return}btDev=null;btChar=null;prS("id","");prS("nama","");try{await btSambung(true);toast("Printer terhubung","ok")}catch(e){if(!(e&&e.name==="NotFoundError"))toast("Gagal menghubungkan: "+(e&&e.message||""),"err")}prUpd()};
+$("#pr-forget").onclick=()=>{if(PRM()==="usb"){try{if(usbDev&&usbDev.opened)usbDev.close()}catch(e){}usbDev=null;usbEp=0;prS("uvid","");prS("upid","");prS("unama","");prUpd();toast("Printer dilepas","ok");return}btDev=null;btChar=null;prS("id","");prS("nama","");prUpd();toast("Printer dilepas","ok")};
 $("#pr-test").onclick=()=>cetakStruk({no:"TES-001",tgl:today(),pihak:"Pembeli umum",alamat:"",metode:"Tunai",items:[{nama:"Semen contoh 50 kg",satuan:"sak",jumlah:2,retur:0,harga:65000},{nama:"Paku 5 cm",satuan:"kg",jumlah:1.5,retur:0,harga:22000}],sisa:0,cash:200000});
-setTimeout(()=>{if(navigator.bluetooth&&prG("id"))btSambung(false).then(prUpd).catch(()=>{})},1500);
+setTimeout(()=>{if(PRM()==="bt"&&prG("id"))btSambung(false).then(prUpd).catch(()=>{});if(PRM()==="usb"&&prG("uvid"))usbSambung(false).then(prUpd).catch(()=>{})},1500);
 
 /* ----- QRIS dinamis (dari QRIS statis toko, tanpa biaya tambahan) ----- */
 function qTlv(s){const r=[];let i=0;while(i+4<=s.length){const t=s.slice(i,i+2),l=+s.slice(i+2,i+4);if(!(l>=0)||i+4+l>s.length)return null;r.push([t,s.substr(i+4,l)]);i+=4+l}return i===s.length?r:null}
@@ -1514,7 +1741,7 @@ function holdGet(){try{return JSON.parse(ls.get("hold")||"[]")}catch(e){return[]
 function holdUpd(){const b=$("#hold-btn");if(!b)return;const n=holdGet().length;b.style.display=n?"block":"none";b.textContent="Transaksi Tertahan ("+n+")"}
 $("#co-hold").onclick=()=>{if(!J.length)return;const nm=$("#j-pel").value.trim();
  ask("Tahan transaksi","Keranjang disimpan dulu dan bisa dibuka lagi kapan saja.",[{t:"Tahan",f:v=>{const h=holdGet();h.push({label:v.lb.trim()||nm||"Tanpa nama",pel:nm,alm:$("#j-alm").value,tel:$("#j-tel").value,items:J,ts:Date.now()});ls.set("hold",JSON.stringify(h));
-  J=[];$("#j-pel").value=$("#j-alm").value=$("#j-tel").value="";jDet();closeCo();renderCart();holdUpd();toast("Transaksi ditahan","ok")}},{t:"Batal",c:"sec"}],[{id:"lb",l:"Nama atau catatan (opsional)",v:nm}])};
+  J=[];$("#j-pel").value=$("#j-alm").value=$("#j-tel").value="";jDet();closeCo();renderCart();holdUpd();toast("Transaksi ditahan","ok")}},{t:"Simpan sebagai Penawaran",c:"sec",f:v=>dokSimpanPN(v.lb.trim()===nm?"":v.lb.trim())},{t:"Batal",c:"sec"}],[{id:"lb",l:"Nama atau catatan (opsional)",v:nm}])};
 $("#hold-btn").onclick=()=>{const h=holdGet();if(!h.length)return;const tt=x=>x.items.reduce((a,y)=>a+Math.round(y.jumlah*y.harga),0),pil=()=>parseInt($("#mf-pil").value)-1;
  ask("Transaksi tertahan","Pilih transaksi, lalu buka. Barangnya ditambahkan ke keranjang.",[
   {t:"Buka",f:()=>{const i=parseInt($("#mf-pil").value)-1,x=h[i];if(!x)return;x.items.forEach(it=>{const e=J.find(y=>y.kode===it.kode&&y.jenis===it.jenis);if(e)e.jumlah=Math.round((e.jumlah+it.jumlah)*1000)/1000;else J.push(it)});
@@ -1526,9 +1753,9 @@ $("#hold-btn").onclick=()=>{const h=holdGet();if(!h.length)return;const tt=x=>x.
 /* ----- v21: izin, tutup kasir, belanja restok, label, cadangan Excel ----- */
 function IZ(k){return !!(D&&(D.owner||(D.izin&&D.izin[k])))}
 function izinAng(m){const z=m.izin||{},yn=v=>v?"Boleh":"Tidak boleh",o=["Tidak boleh","Boleh"];
- ask("Izin "+m.nama,"Atur apa saja yang boleh dilakukan petugas ini selain kasir, stok, dan pembelian.",[{t:"Simpan",f:v=>ubahAng({user_id:m.user_id,izin:{harga:v.harga==="Boleh",batal:v.batal==="Boleh",biaya:v.biaya==="Boleh",laporan:v.laporan==="Boleh"}})},{t:"Batal",c:"sec"}],
-  [{id:"harga",l:"Ubah harga jual di kasir (tawar-menawar)",o},{id:"batal",l:"Batalkan nota dan retur penjualan",o},{id:"biaya",l:"Catat biaya",o},{id:"laporan",l:"Lihat laporan keuangan",o}]);
- ["harga","batal","biaya","laporan"].forEach(k=>{$("#mf-"+k).value=yn(z[k])})}
+ ask("Izin "+m.nama,"Atur apa saja yang boleh dilakukan petugas ini selain kasir, stok, dan pembelian.",[{t:"Simpan",f:v=>ubahAng({user_id:m.user_id,izin:{harga:v.harga==="Boleh",batal:v.batal==="Boleh",biaya:v.biaya==="Boleh",laporan:v.laporan==="Boleh",kredit:v.kredit==="Boleh"}})},{t:"Batal",c:"sec"}],
+  [{id:"harga",l:"Ubah harga jual di kasir (tawar-menawar)",o},{id:"batal",l:"Batalkan nota dan retur penjualan",o},{id:"biaya",l:"Catat biaya",o},{id:"laporan",l:"Lihat laporan keuangan",o},{id:"kredit",l:"Jual kredit melebihi batas kredit pelanggan",o}]);
+ ["harga","batal","biaya","laporan","kredit"].forEach(k=>{$("#mf-"+k).value=yn(z[k])})}
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.dataset.kt)return;const no=t.dataset.kt;
  ask("Tandai terkirim?","Nota "+no+" sudah diantar ke pelanggan.",[{t:"Ya, Sudah Terkirim",f:()=>online_(null,()=>api("antar",{no}),"Ditandai terkirim")},{t:"Kembali",c:"sec"}])});
 /* tutup kasir */
@@ -1645,7 +1872,7 @@ function bukaAkun(){
 $("#acct").onclick=bukaAkun;
 $("#ak-back").onclick=()=>setTab(curT||"stok");
 function peran(r){return r==="owner"?"Pemilik":"Staf"}
-function renderAkun(){renderSto();$("#bk-card").style.display=D&&D.owner?"block":"none";if(D&&D.owner)loadAng();else $("#ang-card").style.display="none";const t=TK(),own=!!(D&&D.owner);$("#ak-nama").textContent=t.nama;
+function renderAkun(){renderSto();if(typeof pinUpd==="function")pinUpd();$("#bk-card").style.display=D&&D.owner?"block":"none";$("#au-card").style.display=D&&D.owner?"block":"none";if(D&&D.owner)loadAng();else $("#ang-card").style.display="none";const t=TK(),own=!!(D&&D.owner);$("#ak-nama").textContent=t.nama;
  $("#ak-info").textContent=[t.tagline,t.alamat,t.telepon&&"Telp "+t.telepon,own&&rekOk()?"Rekening: "+t.bank+" "+t.norek+" a.n. "+t.atasnama:""].filter(Boolean).join("\n")+(own?"":"\nData toko hanya bisa diubah oleh pemilik.")}
 
 /* ----- pasang sebagai aplikasi, dan kejadian jaringan ----- */
@@ -1684,6 +1911,7 @@ $("#ang-list").onclick=async e=>{const ue=e.target.closest("[data-ue]");if(ue){t
  bs.push({t:m.aktif?"Nonaktifkan (cabut akses)":"Aktifkan lagi",c:m.aktif?"dng":"",f:()=>ubahAng({user_id:m.user_id,aktif:!m.aktif})});
  bs.push({t:m.role==="owner"?"Jadikan Staf":"Jadikan Pemilik",c:"sec",f:()=>ubahAng({user_id:m.user_id,role:m.role==="owner"?"staff":"owner"})});
 if(m.role!=="owner")bs.push({t:"Atur Izin Staf",c:"sec",f:()=>izinAng(m)});
+ bs.push({t:"Atur PIN Kasir",c:"sec",f:()=>pinAng(m)});
  bs.push({t:"Tutup",c:"sec"});ask(m.nama,m.email+"\n"+peran(m.role)+(m.aktif?"":" (nonaktif)"),bs)};
 async function ubahAng(p){try{ANG=await api("anggota_ubah",p);drawAng();toast("Tersimpan","ok")}catch(e){if(e.server&&!e.code)toast(msg(e),"err");else fail(e,true)}}
 $("#ang-undang").onclick=()=>ask("Buat Kode Undangan","Kode berlaku 7 hari dan hanya bisa dipakai satu kali.",[{t:"Buat Kode",f:async v=>{try{const r=await api("undang",{role:v.role==="Pemilik"?"owner":"staff",nama:v.nama});ANG=r;drawAng();
