@@ -1,5 +1,5 @@
 // Service worker: menyimpan tampilan aplikasi agar bisa dibuka saat offline.
-const V = 'tbjp-v33';
+const V = 'tbjp-v33c';
 const FILES = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'jsqr.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
