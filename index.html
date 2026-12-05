@@ -351,7 +351,7 @@ tr.out{opacity:0;transition:opacity .25s}
 .cl .cs span{flex:1}.cl .cs .btn{width:auto;min-height:36px;padding:4px 14px;font-size:13px}
 #st-ch .btn{margin-top:8px}
 #nv{background:#0c0c11}:root[data-theme=light] #nv{background:#fff}
-.hd .acct{min-width:0;flex:1 1 auto}.hbg{flex:none;position:static}
+.hd .acct{min-width:0;flex:1 1 auto}.hbg{flex:none;position:static}.hd .acct .ttl{min-width:0;overflow:hidden}.hd .acct .ttl>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hd .acct{overflow:hidden}
 @media(min-width:900px){
  body{padding-left:248px}
  #nv{transform:none}.hbg,#bb{display:none!important}#sbk{display:none!important}
@@ -361,15 +361,48 @@ tr.out{opacity:0;transition:opacity .25s}
  main{padding-bottom:40px}
 }
 @media(max-width:899px){.lobtn span{display:none}.lobtn{width:44px;min-width:44px;padding:0;justify-content:center}.tw{max-height:none}.tb{font-size:14px}.tb th,.tb td{padding:9px 8px}.tb .hm{display:none}.pgh h2{font-size:21px}}
+/* v27: layar login tanpa daftar + kartu peran setelah login */
+#lg-seg{display:none!important}
+#rl{position:fixed;inset:0;z-index:72;background:var(--bg);display:none;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(24px + env(safe-area-inset-bottom,0px))}
+#rl.show{display:block}
+.rl-w{max-width:820px;margin:0 auto;text-align:center}
+.rl-w .llogo{width:72px;height:72px;border-radius:18px}
+.rl-w h1{margin:12px 0 4px;font-size:32px;line-height:1.1}
+.rl-w>p{margin:0 auto 22px;color:var(--mu);max-width:480px}
+.rl-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:left}
+.rl-c{display:flex;flex-direction:column;gap:10px;padding:24px 22px;border:1.5px solid var(--bd);border-radius:22px;background:var(--cd);color:var(--tx);font:inherit;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s,box-shadow .15s}
+.rl-c:hover:not(:disabled),.rl-c:focus-visible{transform:translateY(-3px);border-color:var(--pri);box-shadow:0 10px 30px rgba(0,0,0,.18);outline:none}
+.rl-c:disabled{opacity:.45;cursor:not-allowed}
+.rl-c .ri{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(60,190,110,.16)}
+.rl-c.st .ri{background:rgba(110,140,255,.18)}
+.rl-c .ri svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rl-c b{font-size:30px;line-height:1.1}
+.rl-c small{font-size:15px;color:var(--mu);line-height:1.45}
+.rl-c ul{margin:2px 0 0;padding:0;list-style:none;font-size:14.5px}
+.rl-c li{padding:3px 0 3px 22px;position:relative}
+.rl-c li:before{content:"✓";position:absolute;left:0;color:var(--pri);font-weight:800}
+.rl-c.st li.x:before{content:"–";color:var(--mu)}
+.rl-c .go{margin-top:6px;font-weight:700;font-size:15px}
+#rl-list{max-width:520px;margin:16px auto 0;text-align:left}
+.rl-n{margin-top:18px;font-size:14px;color:var(--mu)}
+.rl-n button{background:none;border:0;color:var(--tx);text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+@media(max-width:640px){.rl-g{grid-template-columns:1fr}.rl-w h1{font-size:27px}.rl-c{padding:20px 18px}}
 </style>
 </head><body>
 
 <div class="md" id="scn" aria-hidden="true"><div class="sheet"><h2>Arahkan ke barcode</h2><video id="scn-v" playsinline muted style="width:100%;max-height:48vh;border-radius:16px;background:#000;margin-bottom:14px"></video><div class="mb"><button class="btn sec" id="scn-x">Tutup</button></div></div></div>
-<div id="lg"><div class="box" id="lbox"><img class="llogo" src="icon-192.png" alt="Tipo"><h2>Tipo</h2><p class="hint" id="lg-h">Aplikasi stok dan kasir toko. Masuk dengan email.</p>
+<div id="lg"><div class="box" id="lbox"><img class="llogo" src="icon-192.png" alt="Tipo"><h2>Tipo</h2><p class="hint" id="lg-h">Aplikasi stok dan kasir toko. Masuk dengan email dan kata sandi dari admin.</p>
  <div class="lgseg" id="lg-seg"><button class="on" data-m="masuk">Masuk</button><button data-m="daftar">Daftar</button></div>
  <label>Email<input id="lm-i" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" placeholder="nama@email.com"></label>
  <label>Kata sandi<input id="lp-i" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter"></label>
  <div id="le" role="alert"></div><button class="btn" id="lg-go">Masuk</button><button class="btn sec" id="lg-lupa" style="margin-top:10px">Lupa kata sandi</button></div></div>
+<div id="rl" role="dialog" aria-label="Pilih peran"><div class="rl-w"><img class="llogo" src="icon-192.png" alt="Tipo"><h1>Pilih peran</h1><p id="rl-h"></p>
+ <div class="rl-g">
+  <button class="rl-c ow" id="rl-owner" type="button"><span class="ri"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><b>Owner</b><small>Pemilik toko, akses penuh.</small><ul><li>Dashboard, laporan untung rugi</li><li>Piutang, hutang, dan biaya</li><li>Kelola staf dan izin</li></ul><span class="go" id="rl-go-o">Masuk sebagai Owner →</span></button>
+  <button class="rl-c st" id="rl-staff" type="button"><span class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><b>Staff</b><small>Karyawan toko, fokus kerja harian.</small><ul><li>Kasir, stok, dan pembelian</li><li class="x">Laporan keuangan terkunci</li><li class="x">Pengaturan staf terkunci</li></ul><span class="go" id="rl-go-s">Masuk sebagai Staff →</span></button>
+ </div>
+ <div id="rl-list"></div>
+ <p class="rl-n"><button id="rl-out" type="button">Keluar dari akun</button></p></div></div>
 <div id="st"><div class="box" id="stbox"><img class="llogo" src="icon-192.png" alt="Tipo" style="width:72px;height:72px;border-radius:18px"><h2 id="st-t">Pilih toko</h2><p class="hint" id="st-h"></p>
  <div id="st-list"></div>
  <div class="card" id="st-ch" style="text-align:left;display:none"><h3 class="ct" style="font-size:18px">Anda sebagai apa?</h3><button class="btn" id="ch-own" type="button">Saya pemilik toko</button><button class="btn sec" id="ch-staf" type="button">Saya staf (toko dibuat pemilik)</button></div>
@@ -520,7 +553,7 @@ tr.out{opacity:0;transition:opacity .25s}
  <div class="fbtn"><button class="btn" type="button" id="pr-conn">Hubungkan Printer</button><button class="btn sec" type="button" id="pr-test">Cetak Tes</button><button class="btn sec" type="button" id="pr-forget">Lepas Printer</button></div></div>
  <div class="card" id="bk-card" style="display:none"><h2 class="ct">Cadangan Data</h2><p class="hint">Unduh seluruh data toko (barang, penjualan, pembelian, biaya, dan lainnya) sebagai file Excel. Simpan di tempat aman secara berkala.</p><button class="btn" id="bk-btn" type="button">Unduh Cadangan (Excel)</button></div>
  <div class="card" id="ang-card" style="display:none"><h2 class="ct">Anggota Toko</h2><p class="hint">Tambahkan staf lewat email. Staf cukup daftar atau masuk di Tipo dengan email itu, lalu otomatis masuk ke toko Anda. Tanpa kode.</p><div id="ang-list"></div><div class="tbar" style="margin-top:12px"><button class="btn" id="ang-email">+ Tambah Staf (Email)</button><button class="btn sec" id="ang-undang">Buat Kode Undangan</button></div></div>
- <div class="card"><h2 class="ct">Toko Saya</h2><p class="hint">Satu akun bisa punya banyak toko.</p><div id="sto-list"></div><button class="btn sec" id="sto-baru">Tambah / Gabung Toko Lain</button></div>
+ <div class="card"><h2 class="ct">Toko Saya</h2><p class="hint">Satu akun bisa punya lebih dari satu toko atau peran.</p><div id="sto-list"></div><button class="btn sec" id="sto-baru">Ganti Peran / Toko</button></div>
  <div class="card"><h2 class="ct">Akun</h2><p class="hint" id="acc">Belum masuk.</p><button class="btn dng" id="out">Logout</button></div>
 </section>
 <section id="t-master">
@@ -698,7 +731,7 @@ function bn(){const n=Q.filter(q=>!q.err).length;let cls="off",tx="";
 /* ----- login dan logout ----- */
 let lgMode="masuk";
 function lgSet(m){lgMode=m;$$("#lg-seg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#lg-go").textContent=m==="masuk"?"Masuk":"Daftar";$("#lp-i").autocomplete=m==="masuk"?"current-password":"new-password";$("#lg-lupa").style.display=m==="masuk"?"":"none";
- $("#lg-h").textContent=m==="masuk"?"Aplikasi stok dan kasir toko. Masuk dengan email.":"Buat akun baru. Setelah itu Anda bisa membuat toko sendiri atau bergabung ke toko lain dengan kode undangan."}
+ $("#lg-h").textContent=m==="masuk"?"Aplikasi stok dan kasir toko. Masuk dengan email dan kata sandi dari admin.":"Buat akun baru. Setelah itu Anda bisa membuat toko sendiri atau bergabung ke toko lain dengan kode undangan."}
 $$("#lg-seg button").forEach(b=>b.onclick=()=>{lgSet(b.dataset.m);showLogin("")});
 function showLogin(m,info){const lg=$("#lg");lg.classList.add("show");$("#st").classList.remove("show");
  const e=$("#le");e.textContent=m||"";e.className=m?(info?"ok":"err"):"";
@@ -713,28 +746,37 @@ $("#lg-go").onclick=async function(){const em=$("#lm-i").value.trim().toLowerCas
   if(lgMode==="daftar"){r=await http("/auth/v1/signup",{email:em,password:pw});if(!r.ok)throw authErr(r);
    if(!r.j.access_token){showLogin("Akun dibuat. Buka email Anda dan klik tautan konfirmasi, lalu masuk di sini.",true);lgSet("masuk");return}}
   else{r=await http("/auth/v1/token?grant_type=password",{email:em,password:pw});if(!r.ok)throw authErr(r)}
-  setSess(r.j);S.email=em;saveSess();$("#lp-i").value="";await afterAuth()}
+  setSess(r.j);S.email=em;saveSess();$("#lp-i").value="";await afterAuth(true)}
  catch(e){showLogin(e.server?msg(e):"Tidak bisa terhubung. Cek internet Anda.")}
  finally{this.classList.remove("load")}};
 $("#lg-lupa").onclick=async function(){const em=$("#lm-i").value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return showLogin("Isi email Anda dulu, lalu tekan Lupa kata sandi");
  try{const r=await http("/auth/v1/recover",{email:em});if(!r.ok)throw authErr(r);showLogin("Tautan untuk mengatur ulang kata sandi sudah dikirim ke email Anda.",true)}catch(e){showLogin(e.server?msg(e):"Tidak bisa terhubung.")}};
 $("#lp-i").onkeydown=$("#lm-i").onkeydown=e=>{if(e.key==="Enter")$("#lg-go").click()};
-async function afterAuth(){$("#lg").classList.remove("show");
+async function afterAuth(fresh){$("#lg").classList.remove("show");
  try{STO=await rpc("tipo_toko_saya",{});ls.set("stores",JSON.stringify(STO))}catch(e){if(e.code==="auth")return showLogin("Sesi berakhir. Masuk lagi.");STO=jl("stores")||[]}
+ if(!STO.length)return bukaPilih();
+ if(fresh)return rlShow();
  const ada=STO.find(t=>t.id===SID);
  if(ada)return pilihToko(ada.id,true);
  if(STO.length===1)return pilihToko(STO[0].id);
  bukaPilih()}
-function bukaPilih(){stMsg("");const first=!STO.length;$("#st-t").textContent=first?"Selamat datang":"Pilih toko";
- $("#st-h").textContent=first?"Akun "+((S&&S.email)||"")+" belum punya toko. Pilih peran Anda di bawah.":"Akun "+((S&&S.email)||"");
- {const sh=(id,v)=>{$(id).style.display=v?"":"none"};sh("#st-ch",first);sh("#st-new",!first);sh("#st-join",!first);sh("#st-staf",false)}
- $("#st-list").innerHTML=STO.length?'<div class="card">'+STO.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${t.role==="owner"?"Pemilik":"Staf"} · ${esc(t.petugas)}</small></div><button class="btn sm" data-s="${esc(t.id)}">Buka</button></div>`).join("")+"</div>":"";
- $("#st").classList.add("show");$("#lg").classList.remove("show")}
-$("#ch-own").onclick=()=>{$("#st-ch").style.display="none";$("#st-new").style.display=""};
-$("#ch-staf").onclick=()=>{$("#st-ch").style.display="none";$("#st-staf").style.display="";$("#stf-p").textContent="Minta pemilik toko membuka menu Akun & Staf > Tambah Staf, lalu memasukkan email Anda: "+((S&&S.email)||"")+". Setelah itu tekan Cek Lagi."};
-$("#stf-back").onclick=()=>{$("#st-staf").style.display="none";$("#st-join").style.display="none";$("#st-ch").style.display=""};
-$("#stf-kode").onclick=()=>{$("#st-staf").style.display="none";$("#st-join").style.display=""};
-$("#stf-cek").onclick=async function(){this.classList.add("load");try{const r=await rpc("tipo_toko_saya",{});if(r.length){STO=r;ls.set("stores",JSON.stringify(STO));afterAuth()}else stMsg("Belum ada toko untuk email ini. Minta pemilik menambahkan email Anda, lalu coba lagi.")}catch(e){stMsg("Gagal memeriksa. Cek internet Anda.")}this.classList.remove("load")};
+const rlOf=r=>r==="owner"?STO.filter(t=>t.role==="owner"):STO;
+function rlShow(){$("#st").classList.remove("show");$("#lg").classList.remove("show");
+ $("#rl-h").textContent="Akun "+((S&&S.email)||"")+". Pilih peran untuk masuk ke dashboard.";$("#rl-list").innerHTML="";
+ [["owner","owner","#rl-owner","#rl-go-o","Owner"],["staff","staff","#rl-staff","#rl-go-s","Staff"]].forEach(x=>{const n=rlOf(x[1]).length,bt=$(x[2]);bt.disabled=!n;$(x[3]).textContent=n?"Masuk sebagai "+x[4]+" →":"Tidak tersedia untuk akun ini"});
+ $("#rl").classList.add("show")}
+function rlPilih(role){const l=rlOf(role);if(!l.length)return;VIEW=role;ls.set("view",role);
+ if(l.length===1){$("#rl").classList.remove("show");return pilihToko(l[0].id,l[0].id===SID)}
+ $("#rl-list").innerHTML='<div class="card"><h3 class="ct" style="font-size:18px">Pilih toko</h3>'+l.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${esc(t.petugas)}</small></div><button class="btn sm" data-rs="${esc(t.id)}">Buka</button></div>`).join("")+"</div>"}
+$("#rl-owner").onclick=()=>rlPilih("owner");$("#rl-staff").onclick=()=>rlPilih("staff");
+$("#rl-list").onclick=e=>{const b=e.target.closest("[data-rs]");if(b){$("#rl").classList.remove("show");pilihToko(b.dataset.rs,b.dataset.rs===SID)}};
+$("#rl-out").onclick=()=>doLogout();
+function bukaPilih(){stMsg("");const none=!STO.length;$("#st-t").textContent=none?"Akun belum terhubung ke toko":"Pilih toko";
+ $("#st-h").textContent=none?"Akun "+((S&&S.email)||"")+" belum ditambahkan ke toko mana pun. Hubungi admin, lalu tekan Cek Lagi.":"Akun "+((S&&S.email)||"");
+ ["#st-ch","#st-new","#st-join"].forEach(x=>$(x).style.display="none");$("#st-staf").style.display="none";
+ $("#st-list").innerHTML=STO.length?'<div class="card">'+STO.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${t.role==="owner"?"Pemilik":"Staf"} · ${esc(t.petugas)}</small></div><button class="btn sm" data-s="${esc(t.id)}">Buka</button></div>`).join("")+"</div>":'<button class="btn" id="st-cek" type="button">Cek Lagi</button>';
+ const c=$("#st-cek");if(c)c.onclick=async function(){this.classList.add("load");try{const r=await rpc("tipo_toko_saya",{});if(r.length){STO=r;ls.set("stores",JSON.stringify(STO));afterAuth(true)}else stMsg("Belum ada toko untuk email ini. Hubungi admin.")}catch(e){stMsg("Gagal memeriksa. Cek internet Anda.")}this.classList.remove("load")};
+ $("#st").classList.add("show");$("#lg").classList.remove("show");$("#rl").classList.remove("show")}
 $("#st-list").onclick=e=>{const b=e.target.closest("[data-s]");if(b)pilihToko(b.dataset.s)};
 function pilihToko(id,same){if(!same&&id!==SID){try{localStorage.setItem("tbjp_sid",id)}catch(e){}location.reload();return}
  SID=id;try{localStorage.setItem("tbjp_sid",id)}catch(e){}
@@ -753,6 +795,7 @@ $("#sg-go").onclick=async function(){const k=$("#sg-kode").value.trim();if(!k)re
  finally{this.classList.remove("load")}};
 $("#st-out").onclick=()=>doLogout();
 function doLogout(){try{Object.keys(localStorage).filter(k=>k.startsWith("tbjp_")).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ VIEW="";try{localStorage.removeItem("tbjp_view")}catch(e){}
  S=null;STO=[];SID="";K="";Q=[];D=null;stamp=0;prev={};edit=null;J=[];BL=[];LAP=null;dirtyLap=true;lastG={gudang:"masuk",keuangan:"piutang"};
  $$("input").forEach(i=>{if(i.type!=="date")i.value=""});resetMaster();
  ["#j-tgl","#z-tgl","#y-tgl"].forEach(s=>$(s).value=today());
@@ -809,7 +852,9 @@ function riwayat(c,ent,nb){const a=(D&&D.riwayat[c])||[];
  $("#l-"+c).innerHTML=a.length?tbl("rw"+c,cols,a.map(x=>({c:d[1](x.r).concat(nb?[]:[`<button class="btn sm${armed===c+x.row?" arm":""}" data-d="${c}|${x.row}">${armed===c+x.row?"Yakin?":"Hapus"}</button>`]),v:d[2](x.r).concat(nb?[]:[""])}))):tEmpty("Belum ada data.")}
 function kapInfo(){const k=D&&D.kap;if(!k)return"";const w=[["masuk","barang masuk"],["keluar","barang keluar"]].filter(x=>k[x[0]]&&k[x[0]].pakai>=k[x[0]].max*0.85);
  return w.length?"Catatan "+w.map(x=>x[1]+" "+k[x[0]].pakai+" dari "+k[x[0]].max+" baris").join(" dan ")+" hampir penuh. ":""}
-function render(ent){
+let VIEW=ls.get("view")||"";
+function applyView(){if(!D)return;if(D._ow===undefined)D._ow=!!D.owner;D.owner=!!D._ow&&VIEW!=="staff";if(D._ow&&VIEW==="staff"&&!D._iz)D._iz=1}
+function render(ent){applyView();
  bn();{$("#tk-sub").textContent=TK().nama;$("#sb-tk").textContent=TK().nama}renderCart();renderCartB();$("#acc").textContent=K&&D?`Masuk sebagai ${D.petugas}.`:"Belum masuk.";
  if(!D){tween($("#kv1"),0,rp);tween($("#kv2"),0,n=>Math.round(n)+" barang");tween($("#kv3"),0,rp);tween($("#kv4"),0,rp);
   $("#ls").innerHTML='<p class="empty">Belum ada data. Hubungkan ke internet lalu tekan tombol segarkan.</p>';return}
@@ -1524,12 +1569,12 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)return;
 setInterval(()=>{if(K&&!document.hidden&&navigator.onLine){sync().then(()=>{if(!Q.some(q=>!q.err))refresh()})}},30000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 setTab("jual");init();render(true);
-if(!S){lgSet("masuk");showLogin("")}else if(!SID||!STO.find(t=>t.id===SID)){SID="";K="";afterAuth()}else{K="1";sync().then(()=>refresh())}
+if(!S){lgSet("masuk");showLogin("")}else if(!SID||!STO.find(t=>t.id===SID)){SID="";K="";afterAuth(true)}else{K="1";sync().then(()=>refresh())}
 
 function renderSto(){$("#sto-list").innerHTML=STO.map(t=>`<div class="stk"><div><b>${esc(t.nama)}</b><small>${peran(t.role)} · ${esc(t.petugas)}${t.id===SID?" · dipakai sekarang":""}</small></div>${t.id===SID?"":`<button class="btn sm" data-s="${esc(t.id)}">Buka</button>`}</div>`).join("")||'<p class="empty">Belum ada toko.</p>'}
 $("#sto-list").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const n=Q.filter(q=>!q.err).length;
  const go=()=>pilihToko(b.dataset.s);if(!n)return go();ask("Ada transaksi belum terkirim","Ada "+n+" transaksi di toko ini yang belum terkirim. Transaksi itu tetap aman dan akan terkirim saat kamu membuka toko ini lagi.",[{t:"Pindah toko",f:go},{t:"Batal",c:"sec"}])};
-$("#sto-baru").onclick=()=>{bukaPilih()};
+$("#sto-baru").onclick=()=>{rlShow()};
 let ANG=null;
 async function loadAng(){$("#ang-card").style.display="block";try{ANG=await api("anggota");drawAng()}catch(e){fail(e,true)}}
 function drawAng(){if(!ANG)return;const rows=ANG.anggota.map(m=>({c:[`<b>${esc(m.nama)}</b><small>${esc(m.email)}</small>`,peran(m.role),m.aktif?'<span class="tag AMAN">Aktif</span>':'<span class="tag BATAL">Nonaktif</span>',`<button class="btn sm sec" data-a="${esc(m.user_id)}">Atur</button>`],v:[m.nama,m.role,m.aktif?1:0,""]}))
