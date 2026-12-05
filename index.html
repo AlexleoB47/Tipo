@@ -394,44 +394,37 @@ tr.out{opacity:0;transition:opacity .25s}
 .tcnt .pb2{margin-left:8px;width:auto}
 .tb tbody tr:nth-child(even) td{background:rgba(128,128,128,.06)}.tb tbody tr:hover td{background:rgba(128,128,128,.12)}
 </style>
-<style id="tema-terang-v2">
-/* Tema terang lembut: nuansa krem hangat + aksen hijau */
-:root[data-theme=light],:root[data-theme=light]:root{--bg:#ebe7dc;--cd:#f8f5ed;--tx:#27241c;--mu:#645e50;--bd:rgba(70,58,30,.17)}
-:root[data-theme=light] body,:root[data-theme=light] #lg{background:#ebe7dc}
-:root[data-theme=light] body::before,:root[data-theme=light] #lg::before{background:radial-gradient(60% 38% at 95% 8%,rgba(47,107,87,.16),transparent 70%),radial-gradient(55% 34% at 0% 100%,rgba(196,146,60,.16),transparent 70%)}
-:root[data-theme=light] header,:root[data-theme=light] .bnav{background:rgba(240,235,222,.9);border-color:rgba(70,58,30,.16)}
-:root[data-theme=light] #nv{background:#e3ddcc;border-right-color:rgba(70,58,30,.16)}
-:root[data-theme=light] .sb-i:hover{background:rgba(70,58,30,.09)}
-:root[data-theme=light] .sb-i.on{background:#2f6b57;color:#fff;box-shadow:none}
-:root[data-theme=light] .bnav button.on{color:#2f6b57}:root[data-theme=light] .bnav button.on .ic{background:rgba(47,107,87,.16)}
-:root[data-theme=light] .card{background:#f8f5ed;border-color:rgba(70,58,30,.15);box-shadow:0 1px 2px rgba(70,58,30,.07)}
-:root[data-theme=light] .ibtn,:root[data-theme=light] .acct{background:#f8f5ed;border-color:rgba(70,58,30,.2)}
-:root[data-theme=light] input,:root[data-theme=light] select{background:#fdfbf6;border-color:rgba(70,58,30,.24);color:#27241c}
-:root[data-theme=light] input:focus,:root[data-theme=light] select:focus{border-color:#2f6b57;box-shadow:0 0 0 4px rgba(47,107,87,.18)}
-:root[data-theme=light] :focus-visible{outline-color:#2f6b57}
-:root[data-theme=light] .btn{background:#2f6b57;color:#fff}
-:root[data-theme=light] .btn.sec,:root[data-theme=light] .btn.sm{background:#f1ecdf;color:#27241c;border:1px solid rgba(70,58,30,.24)}
-:root[data-theme=light] .btn.sm.ed{color:#27241c}
-:root[data-theme=light] .btn.dng,:root[data-theme=light] .btn.sm.arm{background:#c0392b;color:#fff;border-color:#c0392b}
-:root[data-theme=light] .btn.ok{background:#2f8a5f;color:#fff}
-:root[data-theme=light] .seg,:root[data-theme=light] .lgseg{background:#ddd6c4}
-:root[data-theme=light] .seg button.on,:root[data-theme=light] .mseg button.on,:root[data-theme=light] .kchips button.on,:root[data-theme=light] .lgseg button.on,:root[data-theme=light] .chips button.on{background:#2f6b57;color:#fff;border-color:#2f6b57}
-:root[data-theme=light] .stp button,:root[data-theme=light] .qk button,:root[data-theme=light] .mseg button,:root[data-theme=light] .kchips button{background:#f1ecdf}
-:root[data-theme=light] .tot{background:rgba(47,107,87,.13)}
-:root[data-theme=light] .sheet{background:rgba(248,245,237,.99);border-color:rgba(70,58,30,.16)}
-:root[data-theme=light] .md{background:rgba(40,34,18,.5)}
-:root[data-theme=light] .ptile{background:#f8f5ed;border-color:rgba(70,58,30,.2);box-shadow:0 1px 2px rgba(70,58,30,.08)}
-:root[data-theme=light] .ptile:active{background:rgba(47,107,87,.16)}
-:root[data-theme=light] .ptile .pp,:root[data-theme=light] .ptile.new{color:#1f6f4a}
-:root[data-theme=light] .cbar,:root[data-theme=light] .cbarb{background:#264f43;color:#fff}
-:root[data-theme=light] .cbar .btn,:root[data-theme=light] .cbarb .btn{background:#f8f5ed;color:#264f43}
-:root[data-theme=light] .tw{background:#f8f5ed;border-color:rgba(70,58,30,.18)}
-:root[data-theme=light] .tb th{background:#e6e0cf;color:#52493a}
-:root[data-theme=light] .tb tbody tr:nth-child(even) td{background:rgba(120,100,50,.05)}
-:root[data-theme=light] .tb tbody tr:hover td{background:rgba(47,107,87,.1)}
-:root[data-theme=light] .llogo{box-shadow:0 8px 28px rgba(47,107,87,.22)}
-:root[data-theme=light] #ts{background:#2c2a22}
-:root[data-theme=light] #rp-bar button{background:#f1ecdf;color:#27241c;border-color:rgba(70,58,30,.24)}:root[data-theme=light] #rp-bar button.on{background:#2f6b57;color:#fff;border-color:#2f6b57}
+<style id="tema-v4">
+/* Tema terang mengikuti tema gelap: kaca tembus pandang, cahaya ungu-hijau, tombol kontras */
+:root[data-theme=light],:root[data-theme=light]:root{--bg:#e8e6f1;--cd:rgba(255,255,255,.6);--tx:#17141f;--mu:#5a5570;--bd:rgba(23,20,31,.13)}
+:root[data-theme=light] body,:root[data-theme=light] #lg{background:#e8e6f1}
+:root[data-theme=light] body::before,:root[data-theme=light] #lg::before{background:radial-gradient(62% 40% at 96% 8%,rgba(153,69,255,.26),transparent 70%),radial-gradient(58% 38% at 0% 100%,rgba(20,190,120,.22),transparent 70%),radial-gradient(40% 25% at 50% 45%,rgba(255,255,255,.35),transparent 75%)}
+:root[data-theme=light] header,:root[data-theme=light] .bnav{background:rgba(238,236,247,.78);border-color:rgba(23,20,31,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root[data-theme=light] #nv{background:rgba(240,238,248,.88);border-right-color:rgba(23,20,31,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+:root[data-theme=light] .sb-i:hover{background:rgba(23,20,31,.07)}
+:root[data-theme=light] .sb-i.on{background:rgba(30,160,95,.18);color:#17141f;box-shadow:inset 3px 0 0 #1ea05f}
+:root[data-theme=light] .bnav button.on{color:#17141f}:root[data-theme=light] .bnav button.on .ic{background:rgba(153,69,255,.2)}
+:root[data-theme=light] .card{background:rgba(255,255,255,.6);border-color:rgba(23,20,31,.1);box-shadow:0 4px 18px rgba(60,40,110,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme=light] .ibtn,:root[data-theme=light] .acct{background:rgba(255,255,255,.65);border-color:rgba(23,20,31,.16)}
+:root[data-theme=light] input,:root[data-theme=light] select{background:rgba(255,255,255,.72);border-color:rgba(23,20,31,.18);color:#17141f}
+:root[data-theme=light] input:focus,:root[data-theme=light] select:focus{border-color:#8a3ff0;box-shadow:0 0 0 4px rgba(153,69,255,.18)}
+:root[data-theme=light] .btn{background:#17141f;color:#fff}
+:root[data-theme=light] .btn.sec,:root[data-theme=light] .btn.sm{background:rgba(255,255,255,.62);color:#17141f;border:1px solid rgba(23,20,31,.2)}
+:root[data-theme=light] .btn.sm.ed{color:#17141f}
+:root[data-theme=light] .seg,:root[data-theme=light] .lgseg{background:rgba(23,20,31,.08)}
+:root[data-theme=light] .seg button.on,:root[data-theme=light] .mseg button.on,:root[data-theme=light] .kchips button.on,:root[data-theme=light] .lgseg button.on,:root[data-theme=light] .chips button.on,:root[data-theme=light] #rp-bar button.on{background:#17141f;color:#fff;border-color:#17141f}
+:root[data-theme=light] .stp button,:root[data-theme=light] .qk button,:root[data-theme=light] .mseg button,:root[data-theme=light] .kchips button,:root[data-theme=light] #rp-bar button{background:rgba(255,255,255,.62);color:#17141f;border-color:rgba(23,20,31,.18)}
+:root[data-theme=light] .tot{background:rgba(153,69,255,.12)}
+:root[data-theme=light] .sheet{background:rgba(247,246,252,.97);border-color:rgba(23,20,31,.12)}
+:root[data-theme=light] .ptile{background:rgba(255,255,255,.7);border-color:rgba(23,20,31,.14);box-shadow:0 2px 10px rgba(60,40,110,.08)}
+:root[data-theme=light] .ptile:active{background:rgba(153,69,255,.16)}
+:root[data-theme=light] .cbar,:root[data-theme=light] .cbarb{background:#17141f;color:#fff}
+:root[data-theme=light] .cbar .btn,:root[data-theme=light] .cbarb .btn{background:#fff;color:#17141f}
+:root[data-theme=light] .tw{background:rgba(255,255,255,.55);border-color:rgba(23,20,31,.13)}
+:root[data-theme=light] .tb th{background:rgba(233,230,244,.95);color:#4b4660}
+:root[data-theme=light] .tb tbody tr:nth-child(even) td{background:rgba(23,20,31,.03)}
+:root[data-theme=light] .tb tbody tr:hover td{background:rgba(153,69,255,.09)}
+:root[data-theme=light] .llogo{box-shadow:0 8px 30px rgba(153,69,255,.28)}
 </style>
 </head><body>
 
