@@ -1125,7 +1125,7 @@ $("#b-jual").onclick=()=>{if(needData())return;if(!J.length)return toast("Pilih 
  if(dp<0||dp>tot)return bad("#j-dp","Uang muka tidak boleh lebih dari total");
  if(kr&&c&&+c.plafon>0&&(+c.piutang||0)+(tot-dp)>+c.plafon+0.5){if(!IZ("kredit"))return bad("#j-dp","Melebihi batas kredit "+c.nama+" (batas "+rp(c.plafon)+", piutang "+rp(c.piutang||0)+"). Minta pemilik.");toast("Melebihi batas kredit, dilanjutkan karena Anda berizin","warn")}
  const H=hitungJual(J,jOpts()),items=J.map(x=>({kode:x.kode,jumlah:x.jumlah,jenis:x.jenis,harga:x.harga,...(x.sat?{sat:x.sat}:{}),...(+x.diskon>0?{diskon:+x.diskon}:{})})),ext={...(JD.mode==="pct"&&JD.v>0?{diskonNotaPersen:JD.v}:{}),...(JD.mode==="rp"&&JD.v>0?{diskonNota:JD.v}:{}),...(H.ppn>0||(JPPN&&+TK().ppn>0)?{ppn:"1"}:{})};
- const dn={no:"(menyusul)",tgl:tg("#j-tgl"),pihak:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,items:H.L.map(l=>({nama:l.x.nama,satuan:l.x.satuan,jumlah:l.bq,retur:0,harga:l.hb,sat:l.x.sat||"",isi:l.isi})),ppnPersen:H.ppnP,diskon:H.dis,sisa:kr?tot-dp:0,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",cash};
+ const dn={jam:jamNow(),no:"(menyusul)",tgl:tg("#j-tgl"),pihak:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,items:H.L.map(l=>({nama:l.x.nama,satuan:l.x.satuan,jumlah:l.bq,retur:0,harga:l.hb,sat:l.x.sat||"",isi:l.isi})),ppnPersen:H.ppnP,diskon:H.dis,sisa:kr?tot-dp:0,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",cash};
  enqueue("jual",{tgl:tg("#j-tgl"),pelanggan:c?c.nama:nama,alamat:nama?$("#j-alm").value.trim():"",tel:nama?$("#j-tel").value.trim():"",metode:met,dp,tempo:kr?$("#j-tempo").value:"",ongkir:jOngkir(),antar:jAntar?"Antar":"",items,...ext},`Jual: ${J.length} barang · ${rp(tot)}${kr?" (kredit "+(c?c.nama:"")+")":""}`);
  J=[];warn="";jDiscReset();$("#j-cash").value="";$("#kq").value="";closeCo();$("#j-pel").value=$("#j-dp").value=$("#j-alm").value=$("#j-tel").value="";$("#j-pel").dataset.last="";jDet();jAntarReset();$("#j-met").value="Tunai";$("#j-tempo").dataset.man="";renderCart();
  const kb=cash>tot?cash-tot:0;if(PRA())cetakStruk(dn,true);
@@ -1534,18 +1534,59 @@ var DOKS=null;
 const dokTag=st=>st==="Selesai"||st==="Disetujui"?"AMAN":st==="Ditolak"||st==="Batal"?"BATAL":"TAGIH";
 const DOKCSS='<style>.ttd{display:flex;justify-content:space-around;margin-top:36px;gap:20px}.ttd div{text-align:center;flex:1}.ttd i{display:block;border-top:1px solid #000;margin-top:62px;padding-top:4px;font-style:normal}.tt td{border:0;padding:3px 8px}.tt{width:55%;margin-left:auto;margin-top:8px}</style>';
 function dokHead(x,judul,no,tgl,extra){const tk=TK();return `<div class="hd"><div><b class="tn">${esc(tk.nama)}</b>${tk.alamat?`<div>${esc(tk.alamat)}</div>`:""}${tk.telepon?`<div>Telp ${esc(tk.telepon)}</div>`:""}</div><div class="rg"><div>No. ${esc(no)}</div><div>Tanggal ${tglID(tgl)}</div>${extra||""}</div></div><h1>${judul}</h1>`}
+/* ----- cetak form kontinu 9,5 x 11 inci dibagi 2 (9,5 x 5,5 inci), hitam putih ----- */
+const jamNow=()=>{const n=new Date();return p2(n.getHours())+":"+p2(n.getMinutes())};
+const FORMCSS=`@page{size:9.5in 5.5in;margin:4mm 6mm}*{box-sizing:border-box}html,body{margin:0}body{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:9.5pt;line-height:1.3}
+table{width:100%;border-collapse:collapse}td,th{vertical-align:top}.r{text-align:right;white-space:nowrap}.c{text-align:center}
+.pg{border:1.4px solid #000;padding:2.5mm 4mm 2.5mm;height:129mm;display:flex;flex-direction:column;break-after:page;overflow:hidden}.pg.last{break-after:auto}
+.top td{padding:0 0 3px}.tn{font-size:17pt;letter-spacing:.02em}.jd{display:inline-block;font-size:14pt;font-weight:700;letter-spacing:.1em;padding:3px 12px}.jd.n{border:2px solid #000}.jd.s{border-bottom:2.5px solid #000;padding:3px 0}
+.meta{margin-top:5px;width:auto;margin-left:auto}.meta td{padding:0 0 0 8px;text-align:left}.meta td:first-child{text-align:right}
+.rule{border-top:1.5px solid #000;margin:3px 0 5px}.rule.d{border-top:3px double #000}
+.cu{margin-top:6px}
+.mid{flex:1 1 auto;display:flex;flex-direction:column;margin-top:5px}
+.it{flex:1 1 auto;height:100%;border:1px solid #000}.it th{border:1px solid #000;padding:3px 6px;font-size:9pt;text-align:left}.it th.r,.it td.r{text-align:right}
+.it td{padding:2.5px 6px;border-left:1px solid #000;border-right:1px solid #000}.it tr.fl td{height:100%;padding:0}.it thead{display:table-header-group}.it tr{break-inside:avoid}
+.bot{margin-top:6px;break-inside:avoid}.bot>tbody>tr>td{padding:0}.tt{width:100%;border:1px solid #000}.tt td{padding:2px 8px}.tt tr.g td{border-top:1.5px solid #000;font-weight:700;font-size:11pt;padding-top:3px}
+.ket{padding-right:14px;font-size:9pt}.ttd{display:flex;gap:16px;margin-top:5px}.ttd div{flex:1;text-align:center;font-size:9pt}.ttd i{display:block;border-top:1px solid #000;margin-top:38px;padding-top:2px;font-style:normal}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
+function formDoc(o){const tk=TK(),me0=[["No.",o.no],["Tanggal",tglID(o.tgl)]];if(o.jam)me0.push(["Jam",o.jam]);if(o.petugas)me0.push(["Kasir",o.petugas]);(o.meta||[]).forEach(m=>me0.push(m));
+ const th=o.cols.map(c=>`<th class="${c[1]||""}"${c[2]?` style="width:${c[2]}"`:""}>${c[0]}</th>`).join(""),
+  trs=o.rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${o.cols[i][1]||""}">${x}</td>`).join("")}</tr>`),
+  nt=o.tot&&o.tot.length?o.tot.length:0,botMm=Math.max(26,nt*5.4+10),capL=Math.max(2,Math.floor((129-50-4-botMm)/5.6)),capM=Math.floor((129-50-8)/5.6);
+ let ch=[],rem=trs.slice();while(rem.length>capL){const n=Math.min(capM,rem.length-1);ch.push(rem.splice(0,n))}ch.push(rem);
+ const N=ch.length,pg=(rows,i)=>{const last=i===N-1,me=me0.slice();if(N>1)me.push(["Halaman",(i+1)+" / "+N]);
+  return`<div class="pg${last?" last":""}">
+<table class="top"><tr><td><b class="tn">${esc(tk.nama)}</b>${tk.alamat?`<br>${esc(tk.alamat)}`:""}${tk.telepon?`<br>Telp ${esc(tk.telepon)}`:""}<div class="cu">${esc(o.kepLabel)}: <b>${esc(o.kep||"-")}</b>${o.alamat?`<br>${esc(o.alamat)}`:""}${o.tel?`<br>Telp ${esc(o.tel)}`:""}${(o.info||[]).map(x=>`<br>${esc(x[0])}: <b>${esc(x[1])}</b>`).join("")}</div></td><td class="r" style="white-space:normal"><span class="jd ${o.tipe}">${esc(o.judul)}</span><table class="meta">${me.map(m=>`<tr><td>${esc(m[0])}</td><td>: ${esc(m[1])}</td></tr>`).join("")}</table></td></tr></table>
+<div class="rule${o.tipe==="n"?" d":""}"></div>
+<div class="mid"><table class="it"><thead><tr>${th}</tr></thead><tbody>${rows.join("")}<tr class="fl">${o.cols.map(()=>"<td></td>").join("")}</tr></tbody></table></div>
+${last?`<table class="bot"><tr><td class="ket">${o.cat?`<div>Catatan: ${esc(o.cat)}</div>`:""}${o.ket?`<div>${o.ket}</div>`:""}<div class="ttd">${o.ttd.map(t=>`<div><i>${esc(t)}</i></div>`).join("")}</div></td>${nt?`<td style="width:42%"><table class="tt">${o.tot.map(t=>`<tr class="${t[2]?"g":""}"><td>${esc(t[0])}</td><td class="r">${esc(t[1])}</td></tr>`).join("")}</table></td>`:""}</tr></table>`:`<div class="r" style="margin-top:4px;font-size:8.5pt">bersambung ke halaman berikutnya ...</div>`}
+</div>`};
+ return`<!doctype html><html><head><meta charset="utf-8"><title>${esc(o.judul)} ${esc(o.no)}</title><style>${FORMCSS}</style></head><body>${ch.map(pg).join("")}</body></html>`}
+function printForm(o){printDoc(formDoc(o));toast("Di jendela cetak, pilih kertas 9,5 x 5,5 inci (continuous form). Bisa juga Simpan sebagai PDF.","ok")}
+const RPF=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+function cetakNotaForm(d){const beli=d.jenis==="beli",it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),sub=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0),pp=ppnD(d,sub),tot=sub+pp+(+d.ongkir||0);
+ const t=[["Subtotal",RPF(sub)]];if(d.diskon>0)t.push(["Sudah hemat (diskon)",RPF(d.diskon)]);if(pp>0)t.push(["PPN "+pctS(d.ppnPersen),RPF(pp)]);if(d.ongkir>0)t.push(["Ongkos kirim",RPF(d.ongkir)]);t.push(["TOTAL",RPF(tot),1]);
+ const info=[["Pembayaran",d.sisa>0.5?"Kredit":(d.metode||"Tunai")]];
+ if(d.sisa>0.5){t.push(["Dibayar",RPF(Math.max(0,tot-d.sisa))]);t.push(["Sisa tagihan",RPF(d.sisa)]);if(d.tempo)info.push(["Jatuh tempo",tglID(d.tempo)])}
+ else if(d.cash>0&&d.cash>=tot){t.push(["Tunai",RPF(d.cash)]);t.push(["Kembali",RPF(d.cash-tot)])}
+ const tk=TK();if(d.metode==="Transfer"&&rekOk())info.push(["Transfer ke",tk.bank+" "+tk.norek+" a.n. "+tk.atasnama]);
+ printForm({tipe:"n",judul:beli?"NOTA PEMBELIAN":"NOTA PENJUALAN",no:d.no,tgl:d.tgl,jam:d.jam,petugas:d.petugas||(D&&D.petugas)||"",kepLabel:beli?"Supplier":"Kepada Yth.",kep:d.pihak||(beli?"-":"Pembeli umum"),alamat:d.alamat,tel:d.tel,info,
+  cols:[["No","","5%"],["Nama Barang","",""],["Jumlah","r","10%"],["Satuan","","10%"],["Harga","r","15%"],["Jumlah (Rp)","r","17%"]],
+  rows:it.map((x,i)=>{const v=lineV(x);return[String(i+1),esc(x.nama),num(v.q),esc(v.sat),RPF(v.h),RPF(Math.round(x.q*x.harga))]}),tot:t,
+  ket:"Barang yang sudah dibeli tidak dapat ditukar kecuali ada perjanjian.",ttd:["Penerima","Hormat kami"]})}
 function cetakSJ(d){const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9).map(x=>({x,v:lineV(x)}));
- const tb=`<table><thead><tr><th>No</th><th>Nama Barang</th><th class="r">Jumlah</th><th>Satuan</th></tr></thead><tbody>${it.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.x.nama)}</td><td class="r">${num(o.v.q)}</td><td>${esc(o.v.sat)}</td></tr>`).join("")}</tbody></table>`;
- printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>Surat Jalan ${esc(d.no)}</title><style>${PRCSS}</style>${DOKCSS}</head><body>${dokHead(d,"SURAT JALAN",d.no,d.tgl)}<p class="sb">Kepada: <b>${esc(d.pihak||"Pembeli umum")}</b>${d.alamat?"<br>"+esc(d.alamat):""}${d.tel?"<br>Telp "+esc(d.tel):""}</p>${tb}<p>Barang di atas telah diterima dalam keadaan baik dan jumlah sesuai.</p><div class="ttd"><div><i>Pengirim</i></div><div><i>Penerima</i></div><div><i>Hormat kami</i></div></div></body></html>`);
- toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
+ printForm({tipe:"s",judul:"SURAT JALAN",no:d.no,tgl:d.tgl,jam:d.jam,petugas:d.petugas||(D&&D.petugas)||"",kepLabel:"Kepada",kep:d.pihak||"Pembeli umum",alamat:d.alamat,tel:d.tel,info:[["Ref. Nota",d.no]],
+  cols:[["No","","6%"],["Nama Barang","",""],["Jumlah","r","12%"],["Satuan","","12%"],["Keterangan","","24%"]],rows:it.map((o,i)=>[String(i+1),esc(o.x.nama),num(o.v.q),esc(o.v.sat),""]),tot:null,
+  ket:"Barang di atas telah diterima dalam keadaan baik dan jumlah sesuai.",ttd:["Pengirim","Penerima","Hormat kami"]})}
 function dokOpts(m){m=m||{};return{nRp:m.nd&&m.nd.mode==="rp"?+m.nd.v:0,nPct:m.nd&&m.nd.mode==="pct"?+m.nd.v:0,ppn:!!m.ppn&&(+TK().ppn>0),ongkir:+m.ongkir||0}}
 function dokBaris(x){if(x.jenis==="PN"){const H=hitungJual(x.items,dokOpts(x.meta)),sn=H.L.reduce((a,l)=>a+l.net,0),dn=H.dis-H.L.reduce((a,l)=>a+l.dsc,0);
   return{rows:H.L.map(l=>[l.x.nama,num(l.x.jumlah),l.x.sat||l.x.satuan,rp(l.x.harga),l.dsc>0?rp(l.dsc):"-",rp(l.net)]),tot:[["Subtotal",rp(sn)],...(dn>0?[["Diskon",rp(dn)]]:[]),...(H.ppn>0?[["PPN "+pctS(H.ppnP),rp(H.ppn)]]:[]),...(H.ongkir>0?[["Ongkos kirim",rp(H.ongkir)]]:[]),["TOTAL",rp(H.total)]],total:H.total}}
  const rows=x.items.map(i=>[i.nama,num(i.jumlah),i.satuan,rp(i.harga),"-",rp(Math.round(i.jumlah*i.harga))]),t=x.items.reduce((a,i)=>a+Math.round(i.jumlah*i.harga),0);return{rows,tot:[["TOTAL",rp(t)]],total:t}}
 function cetakDok(x){const PN=x.jenis==="PN",B=dokBaris(x),jd=PN?"PENAWARAN HARGA":"PURCHASE ORDER";
- const tb=`<table><thead><tr><th>No</th><th>Nama Barang</th><th class="r">Jumlah</th><th>Satuan</th><th class="r">Harga</th>${PN?'<th class="r">Diskon</th>':""}<th class="r">Jumlah (Rp)</th></tr></thead><tbody>${B.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td>${esc(r[2])}</td><td class="r">${r[3]}</td>${PN?`<td class="r">${r[4]}</td>`:""}<td class="r">${r[5]}</td></tr>`).join("")}</tbody></table>`;
- printDoc(`<!doctype html><html><head><meta charset="utf-8"><title>${jd} ${esc(x.no)}</title><style>${PRCSS}</style>${DOKCSS}</head><body>${dokHead(x,jd,x.no,x.tgl,x.berlaku?`<div>Berlaku s/d ${tglID(x.berlaku)}</div>`:"")}<p class="sb">${PN?"Kepada":"Kepada Yth. Supplier"}: <b>${esc(x.pihak||"-")}</b></p>${tb}<table class="tt"><tbody>${B.tot.map((t,i)=>`<tr><td>${t[0]}</td><td class="r"><b>${t[1]}</b></td></tr>`).join("")}</tbody></table>${x.catatan?`<p>Catatan: ${esc(x.catatan)}</p>`:""}${PN?`<p>Harga dapat berubah setelah masa berlaku berakhir.</p>`:""}<div class="ttd"><div><i>${PN?"Hormat kami":"Dibuat oleh"}</i></div><div><i>${PN?"Disetujui pelanggan":"Disetujui supplier"}</i></div></div></body></html>`);
- toast("Di jendela cetak, pilih \"Simpan sebagai PDF\" untuk membuat file PDF","ok")}
+ printForm({tipe:"n",judul:jd,no:x.no,tgl:x.tgl,jam:x.jam,petugas:(D&&D.petugas)||"",kepLabel:PN?"Kepada":"Kepada Yth. Supplier",kep:x.pihak||"-",info:x.berlaku?[["Berlaku s/d",tglID(x.berlaku)]]:[],
+  cols:PN?[["No","",""],["Nama Barang","",""],["Jumlah","r"],["Satuan",""],["Harga","r"],["Diskon","r"],["Jumlah (Rp)","r"]]:[["No","",""],["Nama Barang","",""],["Jumlah","r"],["Satuan",""],["Harga","r"],["Jumlah (Rp)","r"]],
+  rows:B.rows.map((r,i)=>PN?[String(i+1),esc(r[0]),r[1],esc(r[2]),r[3],r[4],r[5]]:[String(i+1),esc(r[0]),r[1],esc(r[2]),r[3],r[5]]),tot:B.tot.map((t,i)=>[t[0],t[1],i===B.tot.length-1]),cat:x.catatan||"",
+  ket:PN?"Harga dapat berubah setelah masa berlaku berakhir.":"",ttd:[PN?"Hormat kami":"Dibuat oleh",PN?"Disetujui pelanggan":"Disetujui supplier"]})}
 function dokTeks(x){const PN=x.jenis==="PN",B=dokBaris(x),tk=TK();return [tk.nama.toUpperCase(),(PN?"PENAWARAN ":"PO ")+x.no,"Tanggal: "+tglID(x.tgl),...(x.berlaku?["Berlaku s/d: "+tglID(x.berlaku)]:[]),(PN?"Kepada: ":"Supplier: ")+(x.pihak||"-"),"-----",...B.rows.map(r=>r[0]+"\n  "+r[1]+" "+r[2]+" x "+r[3]+" = "+r[5]),"-----",...B.tot.map(t=>t[0]+": "+t[1]),...(x.catatan?["Catatan: "+x.catatan]:[]),"Terima kasih."].join("\n")}
 async function dokSimpanPN(cat){if(needData())return;if(!J.length)return toast("Keranjang kosong","warn");if(!navigator.onLine)return toast("Butuh internet untuk menyimpan penawaran.","warn");
  const nm=$("#j-pel").value.trim(),H=hitungJual(J,jOpts());
@@ -1639,7 +1680,7 @@ async function kirimGambar(d,aksi){
  const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
  toast("Gambar nota tersimpan di perangkat. Kirim lewat WhatsApp dari galeri.","ok")}
 function kirimNota(d){const teks=teksNota(d);
- ask("Kirim nota","Gambar nota siap dikirim sebagai foto (JPG).",[{t:"Kirim Gambar Nota (WhatsApp)",f:()=>kirimGambar(d,"bagi")},{t:"Simpan Gambar JPG",c:"sec",f:()=>kirimGambar(d,"simpan")},{t:"Kirim Teks ke WhatsApp",c:"sec",f:()=>waBuka(d.tel,teks)},{t:"Cetak Struk",c:"sec",f:()=>cetakStruk(d)},{t:"Surat Jalan (Cetak/PDF)",c:"sec",f:()=>cetakSJ(d)},
+ ask("Kirim nota","Gambar nota siap dikirim sebagai foto (JPG).",[{t:"Kirim Gambar Nota (WhatsApp)",f:()=>kirimGambar(d,"bagi")},{t:"Simpan Gambar JPG",c:"sec",f:()=>kirimGambar(d,"simpan")},{t:"Kirim Teks ke WhatsApp",c:"sec",f:()=>waBuka(d.tel,teks)},{t:"Cetak Struk",c:"sec",f:()=>cetakStruk(d)},{t:"Cetak Nota (Form 9,5x5,5)",c:"sec",f:()=>cetakNotaForm(d)},{t:"Surat Jalan (Form 9,5x5,5)",c:"sec",f:()=>cetakSJ(d)},
   {t:"Salin teks",c:"sec",f:async()=>{try{await navigator.clipboard.writeText(teks);toast("Nota disalin","ok")}catch(e){toast("Tidak bisa menyalin di perangkat ini","warn")}}},
   ...(navigator.share?[{t:"Bagikan ke aplikasi lain",c:"sec",f:()=>navigator.share({text:teks}).catch(()=>{})}]:[]),{t:"Tutup",c:"sec"}]);
  gambarNota(d).then(bl=>{const u=URL.createObjectURL(bl);$("#md-f").innerHTML=`<img src="${u}" alt="Pratinjau nota" style="width:100%;border:1.5px solid var(--bd);border-radius:12px">`})}
@@ -1700,7 +1741,7 @@ function strukLines(d,W){W=W||PRW();const tk=TK(),L=[],asc=s=>String(s).normaliz
  const it=d.items.map(x=>({...x,q:x.jumlah-x.retur})).filter(x=>x.q>1e-9),sub=it.reduce((a,x)=>a+Math.round(x.q*x.harga),0),pp=ppnD(d,sub),tot=sub+pp+(+d.ongkir||0);
  wrap(tk.nama.toUpperCase()).forEach(s=>line(ctr(s),1));
  if(tk.tagline)line(ctr(tk.tagline));if(tk.alamat)wrap(tk.alamat).forEach(s=>line(ctr(s)));if(tk.telepon)line(ctr("Telp "+tk.telepon));
- line(bar);line("No   : "+d.no);line("Tgl  : "+d.tgl);line("Plg  : "+(d.pihak||"Pembeli umum"));if(d.alamat)wrap("Alm  : "+d.alamat).forEach(s=>line(s));line(bar);
+ line(bar);line("No   : "+d.no);line("Tgl  : "+d.tgl+(d.jam?" "+d.jam:""));line("Plg  : "+(d.pihak||"Pembeli umum"));if(d.alamat)wrap("Alm  : "+d.alamat).forEach(s=>line(s));line(bar);
  it.forEach(x=>{const v=lineV(x);wrap(x.nama).forEach(s=>line(s));line(lr(num(v.q)+" "+v.sat+" x "+R(v.h),R(Math.round(x.q*x.harga))))});
  line(bar);if(d.diskon>0)line(lr("Hemat (diskon)",R(d.diskon)));if(pp>0)line(lr("PPN "+pctS(d.ppnPersen),R(pp)));if(d.ongkir>0)line(lr("Ongkos kirim",R(d.ongkir)));line(lr("TOTAL",R(tot)),1);
  if(d.sisa>0.5){line(lr("Dibayar",R(Math.max(0,tot-d.sisa))));line(lr("Sisa",R(d.sisa)));if(d.tempo)line(lr("Jatuh tempo",d.tempo))}
