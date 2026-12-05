@@ -261,6 +261,15 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 
 /* v20: QRIS, printer, tahan */
 .mseg{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}.mseg button{font-size:15px;padding:0 4px}
+#hp{position:fixed;inset:0;z-index:65;background:var(--bg);display:none;overflow:auto}#hp.show{display:block}
+.hpbox{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 40px}
+.hpbox .cohd{display:flex;align-items:center;gap:12px;margin-bottom:10px}.hpbox h2{margin:0;font-size:22px}
+#hp-q{width:100%;margin:6px 0 12px}
+.hp-i{background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin-bottom:8px;box-shadow:var(--sh)}
+.hp-i>summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 16px;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between}
+.hp-i>summary::-webkit-details-marker{display:none}.hp-i>summary::after{content:"+";font-size:22px;color:var(--mu);margin-left:10px}.hp-i[open]>summary::after{content:"−"}
+.hp-b{padding:0 16px 14px;font-size:16px;line-height:1.5;color:var(--tx)}.hp-b p{margin:0 0 10px}.hp-b ul,.hp-b ol{margin:0 0 10px;padding-left:22px}.hp-b li{margin-bottom:6px}
+.hbtn{font-weight:800;font-size:20px}
 #qr{position:fixed;inset:0;z-index:70;background:#fff;color:#000;display:none;overflow:auto}#qr.show{display:block}
 .qrbox{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 28px;text-align:center}
 .qrbox h2{margin:0 0 4px;font-size:20px;color:#000}.qrbox .amt{font-size:36px;font-weight:800;margin:6px 0 2px}.qrbox p{color:#444;margin:6px 0 14px;font-size:15px}
@@ -269,7 +278,45 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 @media(orientation:landscape) and (max-height:560px){.qrbox{max-width:900px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;text-align:left;min-height:100vh;box-sizing:border-box;padding-top:12px;padding-bottom:12px}.qrbox canvas{width:min(78vh,340px)}}
 .tkq{width:100%;min-height:96px;font:13px/1.35 ui-monospace,Menlo,monospace}
 .fbtn{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.fbtn .btn{width:auto;flex:1 1 150px;margin:0}
-</style></head><body>
+
+/* ---------- Tema terang ---------- */
+:root[data-theme=light],:root[data-theme=light]:root{--bg:#f4f3f8;--cd:#fff;--tx:#17141f;--mu:#5d5870;--bd:rgba(23,20,31,.16);--pri:#17141f;--pri2:#4b4660;--prit:rgba(153,69,255,.12);--okb:#d9f6e8;--okt:#0a7a4f;--wrb:#fff0c9;--wrt:#7a4b00;--badb:#fde0e0;--badt:#b3261e;--gb:rgba(23,20,31,.09);--gt:#4b4660;--sh:0 1px 3px rgba(23,20,31,.12);color-scheme:light}
+:root[data-theme=light] body{background:#f4f3f8}
+:root[data-theme=light] body::before,:root[data-theme=light] #lg::before{background:radial-gradient(60% 38% at 95% 92%,rgba(153,69,255,.14),transparent 70%),radial-gradient(55% 32% at 0% 100%,rgba(20,241,149,.14),transparent 70%),radial-gradient(50% 28% at 100% 18%,rgba(110,60,255,.10),transparent 70%)}
+:root[data-theme=light] #lg{background:#f4f3f8}
+:root[data-theme=light] header,:root[data-theme=light] .bnav{background:rgba(255,255,255,.82)}
+:root[data-theme=light] header{border-bottom-color:rgba(23,20,31,.1)}:root[data-theme=light] .bnav{border-top-color:rgba(23,20,31,.1)}
+:root[data-theme=light] .bnav button.on{color:#17141f}:root[data-theme=light] .bnav button.on .ic{background:rgba(153,69,255,.18)}
+:root[data-theme=light] .ibtn,:root[data-theme=light] .lobtn{background:#fff;border-color:rgba(23,20,31,.16)}
+:root[data-theme=light] .lobtn{border-color:rgba(179,38,30,.5)}
+:root[data-theme=light] input,:root[data-theme=light] select{background:#fff;border-color:rgba(23,20,31,.18);color:#17141f}
+:root[data-theme=light] select option{background:#fff;color:#17141f}
+:root[data-theme=light] input:focus,:root[data-theme=light] select:focus{border-color:#8a3ff0;box-shadow:0 0 0 4px rgba(153,69,255,.20)}
+:root[data-theme=light] :focus-visible{outline-color:#17141f}
+:root[data-theme=light] .btn{background:#17141f;color:#fff}
+:root[data-theme=light] .btn.sec,:root[data-theme=light] .btn.sm{background:#fff;color:#17141f;border:1px solid rgba(23,20,31,.2)}
+:root[data-theme=light] .btn.sm.ed{color:#17141f}:root[data-theme=light] .btn.sm[data-b],:root[data-theme=light] .btn.sm[data-bb]{color:var(--badt)}
+:root[data-theme=light] .btn.dng,:root[data-theme=light] .btn.sm.arm{background:#d63a3a;color:#fff;border-color:#d63a3a}
+:root[data-theme=light] .btn.ok{background:#17a56b;color:#fff}
+:root[data-theme=light] .btn.load::after{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+:root[data-theme=light] .seg{background:#e9e7f1}:root[data-theme=light] .seg button.on{background:#17141f;color:#fff}
+:root[data-theme=light] .chips button.on{background:#17141f;color:#fff;border-color:#17141f}
+:root[data-theme=light] .tot{background:rgba(153,69,255,.12)}
+:root[data-theme=light] .md{background:rgba(23,20,31,.45)}
+:root[data-theme=light] .sheet{background:rgba(255,255,255,.98);border-color:rgba(23,20,31,.1)}
+:root[data-theme=light] #ts{background:#2a2438;color:#fff;border-color:transparent}
+:root[data-theme=light] .ptile{background:#fff;border-color:rgba(23,20,31,.14);box-shadow:var(--sh)}
+:root[data-theme=light] .ptile:active{background:rgba(153,69,255,.14)}
+:root[data-theme=light] .ptile .pp,:root[data-theme=light] .ptile.new{color:#0a7a4f}
+:root[data-theme=light] .cbar,:root[data-theme=light] .cbarb{background:#17141f;color:#fff}
+:root[data-theme=light] .cbar .btn,:root[data-theme=light] .cbarb .btn{background:#fff;color:#17141f}
+:root[data-theme=light] .mseg button.on,:root[data-theme=light] .kchips button.on,:root[data-theme=light] .lgseg button.on{background:#17141f;color:#fff;border-color:#17141f}
+:root[data-theme=light] .lgseg{background:#e9e7f1}
+:root[data-theme=light] .stp button,:root[data-theme=light] .qk button{background:#fff}
+:root[data-theme=light] .mseg button,:root[data-theme=light] .kchips button{background:#fff}
+:root[data-theme=light] .llogo{box-shadow:0 8px 30px rgba(153,69,255,.25)}
+</style>
+<script>try{var _t=localStorage.getItem("tbtema")||"dark",_d=_t==="auto"?(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"):_t;document.documentElement.dataset.theme=_d}catch(e){}</script></head><body>
 
 <div class="md" id="scn" aria-hidden="true"><div class="sheet"><h2>Arahkan ke barcode</h2><video id="scn-v" playsinline muted style="width:100%;max-height:48vh;border-radius:16px;background:#000;margin-bottom:14px"></video><div class="mb"><button class="btn sec" id="scn-x">Tutup</button></div></div></div>
 <div id="lg"><div class="box" id="lbox"><img class="llogo" src="icon-192.png" alt="Tipo"><h2>Tipo</h2><p class="hint" id="lg-h">Aplikasi stok dan kasir toko. Masuk dengan email.</p>
@@ -285,6 +332,7 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 
 <header>
  <div class="hd"><button class="acct" id="acct" aria-haspopup="dialog" aria-label="Menu akun toko"><img class="logo" src="icon-192.png" alt=""><div class="ttl"><h1>Tipo</h1><span><span id="tk-sub">Stok harian</span> <i class="chev">▾</i></span></div></button>
+  <button class="ibtn hbtn" id="hp-btn" type="button" aria-label="Bantuan">?</button>
   <button class="ibtn" id="rf" aria-label="Segarkan data"></button>
   <button class="lobtn" id="lo" aria-label="Logout"></button></div>
  <div class="stbar" aria-live="polite"><span class="dot off" id="dot"></span><span id="bn">Memuat...</span></div>
@@ -402,6 +450,8 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
 <section id="t-akun">
  <button class="btn sec" id="ak-back" style="margin-bottom:14px">← Kembali</button>
  <div class="card"><h2 class="ct" id="ak-nama">Akun Toko</h2><p class="hint" id="ak-info"></p></div>
+ <div class="card"><h2 class="ct">Tampilan</h2><p class="hint">Pilih warna layar. Otomatis mengikuti pengaturan HP Anda.</p><div class="mseg" id="tema-seg"><button type="button" data-v="auto">Otomatis</button><button type="button" data-v="light">Terang</button><button type="button" data-v="dark">Gelap</button></div></div>
+ <div class="card"><h2 class="ct">Bantuan</h2><p class="hint">Panduan memakai Tipo, langkah demi langkah.</p><button class="btn sec" type="button" id="hp-btn2">Buka Panduan</button></div>
  <div class="card" id="tk-card" style="display:none"><h2 class="ct">Data Toko</h2><p class="hint">Dipakai pada nota. Rekening hanya tampil di nota Transfer. Kosongkan nomor rekening bila tidak ingin menampilkannya.</p>
  <label>Nama toko<input id="tk-nama" maxlength="80"></label><label>Keterangan di bawah nama<input id="tk-tagline" maxlength="80"></label>
  <label>Alamat<input id="tk-alamat" maxlength="80"></label><label>Telepon<input id="tk-telepon" inputmode="tel" maxlength="40"></label>
@@ -485,6 +535,11 @@ main{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px
  <div class="qrr"><h2 id="qr-nm"></h2><div class="amt" id="qr-amt"></div><p>Minta pembeli scan QR ini dengan aplikasi e-wallet atau mobile banking. Nominal sudah terisi otomatis. Tekan <b>Sudah Dibayar</b> setelah dana masuk di aplikasi pembayaran toko.</p>
   <button class="btn" id="qr-ok" type="button">Sudah Dibayar</button><button class="btn sec" id="qr-x" type="button">Batal</button></div>
 </div></div>
+
+<div id="hp" aria-hidden="true"><div class="hpbox"><div class="cohd"><button class="btn sec" id="hp-x" type="button">← Kembali</button><h2>Bantuan</h2></div>
+<p class="hint">Panduan singkat memakai Tipo. Ketuk judul untuk membuka. Tipo cocok untuk toko yang menjual barang jadi, seperti toko grosir, toko bangunan, dan toko baju.</p>
+<input id="hp-q" type="search" placeholder="Cari bantuan, misalnya: printer, QRIS, stok" autocomplete="off">
+<div id="hp-l"><details class="hp-i"><summary>Mulai dari mana?</summary><div class="hp-b"><p>Urutan yang disarankan untuk toko baru:</p><ol><li>Buka <b>Akun</b> (ketuk nama toko di kiri atas), isi nama dan alamat toko untuk struk.</li><li>Masukkan barang lewat menu <b>Beli</b>: ketuk <b>Barang Baru</b>, isi nama, jumlah, harga beli, dan harga eceran.</li><li>Mulai berjualan di menu <b>Jual</b>.</li><li>Di akhir hari, cek <b>Laporan</b> dan lakukan <b>Tutup Kasir</b>.</li></ol><p>Tipo bisa dipasang di layar utama HP: buka lewat browser, lalu pilih "Tambahkan ke layar utama".</p></div></details><details class="hp-i"><summary>Berjualan di kasir</summary><div class="hp-b"><ol><li>Buka menu <b>Jual</b>. Ketuk kotak barang, ketik nama, atau pindai barcode.</li><li>Atur jumlah di keranjang. Ketuk barang di keranjang untuk mengubah jumlah atau harga.</li><li>Ketuk <b>Bayar</b>, pilih cara bayar, lalu <b>Simpan</b>.</li><li>Struk bisa dicetak, atau dikirim ke WhatsApp pembeli.</li></ol><p><b>Tahan:</b> bila pembeli belum selesai memilih, ketuk <b>Tahan</b> di layar pembayaran. Keranjang disimpan dan bisa dibuka lagi lewat tombol "Transaksi Tertahan".</p></div></details><details class="hp-i"><summary>Cara pembayaran</summary><div class="hp-b"><ul><li><b>Tunai:</b> isi uang yang diterima, kembalian dihitung otomatis.</li><li><b>Transfer:</b> untuk pembayaran lewat bank.</li><li><b>QRIS:</b> muncul kode QR dengan nominal sudah terisi. Setelah pembeli membayar dan uang masuk, ketuk <b>Sudah Dibayar</b>. Kasir yang memastikan uangnya masuk, karena Tipo tidak mengeceknya otomatis. QRIS toko diisi di menu Akun.</li><li><b>Kredit (utang):</b> isi nama pelanggan, uang muka (boleh kosong), dan tanggal jatuh tempo. Sisanya menjadi piutang.</li></ul></div></details><details class="hp-i"><summary>Barang diantar dan ongkos kirim</summary><div class="hp-b"><p>Di layar pembayaran pilih <b>Diantar</b>, isi ongkos kirim, nama pelanggan, dan alamat. Nota diberi tanda <b>Antar</b>. Setelah barang sampai, buka <b>Riwayat Nota</b> lalu ketuk <b>Tandai Terkirim</b>.</p><p>Ongkos kirim ikut dalam total yang dibayar pembeli, tetapi tidak dihitung sebagai omzet atau laba barang.</p></div></details><details class="hp-i"><summary>Nota salah, batal, dan retur</summary><div class="hp-b"><p>Buka <b>Riwayat Nota</b> di menu Jual. <b>Batalkan</b> untuk nota yang salah sama sekali, <b>Retur</b> bila pembeli mengembalikan sebagian barang. Stok menyesuaikan otomatis. Staf hanya bisa melakukannya bila diberi izin oleh pemilik.</p></div></details><details class="hp-i"><summary>Printer struk</summary><div class="hp-b"><p>Di menu <b>Akun</b> bagian Printer: ketuk <b>Sambungkan Printer</b>, pilih printer Bluetooth, dan atur lebar kertas (58 mm atau 80 mm). Aktifkan <b>cetak otomatis</b> agar struk langsung tercetak setelah transaksi. Printer yang pernah dipakai tersambung sendiri.</p><p>Penyambungan Bluetooth bekerja di Android (Chrome). Di iPhone, struk dicetak lewat jendela cetak biasa.</p></div></details><details class="hp-i"><summary>Memasukkan barang dan stok</summary><div class="hp-b"><ul><li><b>Beli:</b> dipakai saat barang datang dari supplier. Stok bertambah, dan bisa dicatat tunai atau hutang.</li><li><b>Stok:</b> melihat jumlah barang sekarang. Status <b>Menipis</b> atau <b>Habis</b> muncul berdasarkan batas minimum.</li><li><b>Opname:</b> hitung barang di rak, isi jumlah sebenarnya, dan Tipo menyesuaikan stok. Lakukan secara berkala.</li><li><b>Barang (Gudang):</b> mengubah data barang seperti harga, kategori, dan barcode.</li></ul></div></details><details class="hp-i"><summary>Daftar belanja restok</summary><div class="hp-b"><p>Di menu <b>Stok</b>, ketuk <b>Daftar Belanja Restok</b>. Barang yang menipis atau habis dikelompokkan per supplier, lengkap dengan jumlah yang disarankan. Kirim lewat WhatsApp, salin, atau masukkan ke keranjang Beli.</p></div></details><details class="hp-i"><summary>Cetak label barcode</summary><div class="hp-b"><p>Di menu <b>Gudang</b>, ketuk <b>Cetak Label Barcode</b>. Pilih barang yang dicetak, ukuran (lembar A4 atau stiker 50 x 30 mm), dan jumlah salinan. Label berisi kode QR yang bisa dipindai di kasir.</p></div></details><details class="hp-i"><summary>Piutang dan hutang</summary><div class="hp-b"><p>Menu <b>Keuangan</b> berisi <b>Piutang</b> (pelanggan yang berutang kepada toko) dan <b>Hutang</b> (toko berutang kepada supplier). Ketuk nama untuk mencatat cicilan. Yang sudah lewat jatuh tempo diberi tanda <b>Tagih</b>.</p></div></details><details class="hp-i"><summary>Biaya toko</summary><div class="hp-b"><p>Di <b>Keuangan > Biaya</b>, catat pengeluaran seperti listrik, gaji, sewa, atau bensin, lengkap dengan kategori. Biaya dipakai untuk menghitung laba bersih.</p></div></details><details class="hp-i"><summary>Laporan untung rugi</summary><div class="hp-b"><p>Pilih periode, lalu lihat omzet, laba, biaya, barang paling laku, laba tiap barang beserta persentasenya, pelanggan terbaik, dan penjualan harian. Laporan hanya terlihat oleh pemilik, atau staf yang diberi izin.</p></div></details><details class="hp-i"><summary>Tutup kasir harian</summary><div class="hp-b"><p>Di akhir hari buka <b>Riwayat Nota</b> lalu ketuk <b>Tutup Kasir</b>. Tipo merangkum penjualan hari itu per cara bayar. Isi <b>modal awal</b> dan <b>uang di laci</b>, lalu lihat selisihnya. Hasilnya bisa dicetak atau disalin. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Staf dan izin</summary><div class="hp-b"><p>Pemilik mengundang staf di <b>Akun > Anggota Toko</b> dengan kode sekali pakai (berlaku 7 hari). Staf mendaftar, memilih <b>Gabung</b>, lalu memasukkan kode.</p><p>Ketuk nama staf lalu <b>Atur Izin Staf</b> untuk mengizinkan: ubah harga jual, batalkan nota dan retur, catat biaya, atau lihat laporan. Tanpa izin, staf tetap bisa berjualan, mengurus stok, dan membeli barang.</p></div></details><details class="hp-i"><summary>Saat internet mati</summary><div class="hp-b"><p>Penjualan dan pencatatan tetap jalan. Data menunggu di HP dan terkirim otomatis begitu internet kembali. Tulisan di bawah judul menunjukkan jumlah transaksi yang masih menunggu. Jangan keluar akun atau menghapus data browser sebelum semuanya terkirim.</p></div></details><details class="hp-i"><summary>Cadangan data</summary><div class="hp-b"><p>Khusus pemilik: <b>Akun > Cadangan Data > Unduh Cadangan (Excel)</b>. Seluruh data toko tersimpan dalam satu file Excel. Simpan di tempat aman secara berkala. Memerlukan internet.</p></div></details><details class="hp-i"><summary>Masalah umum</summary><div class="hp-b"><ul><li><b>Printer tidak tersambung:</b> pastikan Bluetooth menyala dan printer dalam jarak dekat, lalu sambungkan ulang di Akun. Di iPhone gunakan jendela cetak.</li><li><b>Data tidak terbaru:</b> ketuk tombol segarkan di kanan atas.</li><li><b>Barang tidak ketemu saat dipindai:</b> pastikan barcode sudah didaftarkan pada barang di menu Gudang.</li><li><b>Transaksi menunggu terus:</b> cek internet. Bila masih gagal, buka Akun lalu Segarkan Data.</li></ul></div></details></div><p class="empty" id="hp-e" style="display:none">Tidak ada yang cocok. Coba kata lain.</p></div></div>
 <nav class="bnav" id="nv" aria-label="Menu utama"></nav>
 <datalist id="dl"></datalist><datalist id="dlp"></datalist><datalist id="dls"></datalist><div id="ts" role="status" aria-live="polite"></div>
 <div class="md" id="md" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true"><h2 id="md-t"></h2><p id="md-p"></p><div id="md-f"></div><div class="mb" id="md-b"></div></div></div>
@@ -1332,6 +1387,19 @@ $("#bk-btn").onclick=async function(){if(!K||!navigator.onLine)return toast("But
   const fn="Cadangan "+(tk.nama.replace(/[^A-Za-z0-9 ]/g,"").trim()||"Toko")+" "+today()+".xlsx";await unduhFile(buatXlsx(d,info),fn)}
  catch(e){if(e.code==="auth")fail(e);else toast(e.server?"Gagal: "+msg(e):"Gagal membuat cadangan.","err")}
  finally{setSpin(false);this.classList.remove("load");bn()}};
+
+/* tema */
+function temaPref(){try{return localStorage.getItem("tbtema")||"dark"}catch(e){return"dark"}}
+function temaTerap(){const v=temaPref(),mq=matchMedia("(prefers-color-scheme:dark)"),d=v==="auto"?(mq.matches?"dark":"light"):v;document.documentElement.dataset.theme=d;
+ $$("#tema-seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=d==="dark"?"#000000":"#f4f3f8"}
+$("#tema-seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;try{localStorage.setItem("tbtema",b.dataset.v)}catch(x){}temaTerap()};
+try{matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{if(temaPref()==="auto")temaTerap()})}catch(e){}
+temaTerap();
+/* bantuan */
+function hpBuka(b){$("#hp").classList.toggle("show",b);$("#hp").setAttribute("aria-hidden",b?"false":"true");if(b){$("#hp").scrollTop=0;$("#hp-q").value="";hpCari()}}
+function hpCari(){const q=$("#hp-q").value.trim().toLowerCase();let n=0;$$("#hp-l .hp-i").forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.style.display=ok?"":"none";if(ok)n++;if(q&&ok)d.open=true;else if(!q)d.open=false});$("#hp-e").style.display=n?"none":"block"}
+$("#hp-btn").onclick=$("#hp-btn2").onclick=()=>hpBuka(true);$("#hp-x").onclick=()=>hpBuka(false);$("#hp-q").oninput=hpCari;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hp").classList.contains("show"))hpBuka(false)});
 
 /* ----- menu akun toko (ketuk logo Tipo) ----- */
 function bukaAkun(){
